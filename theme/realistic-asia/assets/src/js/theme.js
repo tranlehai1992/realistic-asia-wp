@@ -227,10 +227,39 @@
 		});
 	}
 
+	/** Horizontal experience carousel controls (progressive enhancement). */
+	function initExperienceStrips() {
+		document.querySelectorAll('[data-strip]').forEach(function (wrap) {
+			var track = wrap.querySelector('[data-strip-track]');
+			var prev = wrap.querySelector('[data-strip-prev]');
+			var next = wrap.querySelector('[data-strip-next]');
+			if (!track || !prev || !next) {
+				return;
+			}
+
+			function sync() {
+				prev.disabled = track.scrollLeft <= 4;
+				next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+			}
+
+			function step(dir) {
+				var amount = Math.max(280, Math.round(track.clientWidth * 0.78));
+				track.scrollBy({ left: dir * amount, behavior: 'smooth' });
+			}
+
+			prev.addEventListener('click', function () { step(-1); });
+			next.addEventListener('click', function () { step(1); });
+			track.addEventListener('scroll', sync, { passive: true });
+			window.addEventListener('resize', sync, { passive: true });
+			sync();
+		});
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		initMegaMenus();
 		initDrawer();
 		initSearch();
 		initFaq();
+		initExperienceStrips();
 	});
 })();

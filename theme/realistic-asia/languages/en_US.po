@@ -888,7 +888,7 @@ msgstr "Duration"
 
 #: front-page.php
 msgid "Trải nghiệm bản địa độc quyền"
-msgstr "Exclusive Local Experiences"
+msgstr "Signature Experiences"
 
 #: front-page.php
 msgid "Những cuộc gặp gỡ thật cùng nghệ nhân, đầu bếp và cộng đồng bản địa mà bạn khó tìm thấy ở lịch trình đại trà."
@@ -997,3 +997,252 @@ msgstr "Read story"
 
 msgid "Ưu tiên nhà cung cấp địa phương, bảo tồn văn hóa và đồng hành cùng các dự án cộng đồng."
 msgstr "Prioritising locally-owned suppliers, cultural preservation, and community projects."
+
+msgid "4 văn phòng trực tiếp tại Đông Nam Á"
+msgstr "4 direct offices in Southeast Asia"
+
+msgid "Ba Vì · Việt Nam"
+msgstr "Ba Vi · Vietnam"
+
+msgid "Bộ sưu tập gợi ý"
+msgstr "Curated collection"
+
+msgid "Campuchia"
+msgstr "Cambodia"
+
+msgid "Châu Á qua góc nhìn bản địa"
+msgstr "Asia Through Local Eyes"
+
+msgid "Châu Á vượt xa những điểm quen thuộc"
+msgstr "Asia Beyond the Ordinary"
+
+msgid "Chính sách bảo mật"
+msgstr "Privacy Policy"
+
+msgid "Chúng tôi có thể hỗ trợ bạn điều gì?"
+msgstr "How can we help?"
+
+msgid "Chúng tôi là ai và cách làm việc"
+msgstr "Who we are, and how we work"
+
+msgid "Chúng tôi tin rằng những chuyến đi đáng nhớ nhất đến từ sự kết nối chân thành với con người, văn hóa và truyền thống địa phương."
+msgstr "We believe the most memorable journeys come from meaningful connections with local people, cultures, and traditions."
+
+msgid "Chăm sóc & Điều hành tại điểm đến"
+msgstr "On-the-Ground Concierge"
+
+msgid "Chương trình học tập thực địa, giao lưu cộng đồng với mục tiêu rõ ràng và an toàn."
+msgstr "Study tours with clear goals and careful on-the-ground supervision."
+
+msgid "Các chuyên gia sống và làm việc trực tiếp tại Hà Nội, Bangkok, Siem Reap và Luang Prabang, khảo sát từng điểm dừng bằng trải nghiệm thật."
+msgstr "Our specialists live and work directly in Hanoi, Bangkok, Siem Reap, and Luang Prabang, vetting every stop first-hand."
+
+msgid "Cách chúng tôi thiết kế"
+msgstr "How we design"
+
+msgid "Cân bằng chặng di chuyển, trải nghiệm đa thế hệ và một đầu mối điều phối trọn vẹn."
+msgstr "Balanced pacing for families and private groups, with one dedicated plan and contact."
+
+msgid "Câu chuyện"
+msgstr "Our Story"
+
+msgid "Câu chuyện & triết lý"
+msgstr "Our story & philosophy"
+
+msgid "Cùng kiến tạo hành trình giàu ý nghĩa"
+msgstr "Let's Create Meaningful Journeys Together"
+
+msgid "Du lịch gia đình & Nhóm riêng"
+msgstr "Private Group & Family Travel"
+
+msgid "Dù bạn đang lên kế hoạch cho chuyến đi trong mơ của gia đình hay tìm kiếm đối tác điều hành tin cậy tại châu Á, đội ngũ của chúng tôi luôn giúp mọi chặng đi nhẹ nhàng và trọn vẹn."
+msgstr "Whether you are planning a once-in-a-lifetime journey or looking for a trusted local partner in Asia, our team makes every step seamless, personal, and worry-free."
+
+msgid "Dù bạn đang thiết kế chuyến đi riêng cho gia đình hay tìm đối tác tổ chức hành trình cho khách hàng tại châu Á, đội ngũ của chúng tôi luôn sẵn sàng lắng nghe."
+msgstr "Whether you are designing a tailor-made journey for your clients or planning your own adventure, our team is ready to bring your ideas to life."
+
+msgid "Ghi nhận & Cam kết vận hành"
+msgstr "Recognised by the travel trade"
+
+msgid "Gọi điện"
+msgstr "Call"
+
+msgid "Hành trình mẫu"
+msgstr "Sample Itineraries"
+
+msgid "Hành trình mẫu tiêu biểu"
+msgstr "Featured sample itineraries"
+
+msgid "Hành trình riêng (Tailor-Made FIT)"
+msgstr "Tailor-Made FIT Travel"
+
+msgid "Hành trình văn hóa & Giáo dục"
+msgstr "Educational & School Trips"
+
+msgid "Hỗ trợ 24/7 tại điểm đến"
+msgstr "24/7 on-the-ground support"
+
+msgid "Hội nghị, du lịch khen thưởng và sự kiện trọn gói từ địa điểm đến vận hành tại chỗ."
+msgstr "Meetings, incentives, and events managed end-to-end from venue to on-site operations."
+
+msgid "Khách sạn di sản, du thuyền chọn lọc, hướng dẫn viên riêng và những điểm chạm kín đáo."
+msgstr "Fine heritage hotels, curated cruises, private guiding, and discreet local access."
+
+msgid "Khám phá hành trình thiết kế riêng"
+msgstr "Tailor-made FIT travel"
+
+msgid "Khám phá tất cả 15 điểm đến"
+msgstr "Explore all 15 destinations"
+
+msgid "Liên hệ nhanh"
+msgstr "Quick contact"
+
+msgid "Liên hệ trực tiếp"
+msgstr "Talk to us"
+
+msgid "Liên hệ tư vấn"
+msgstr "Get in Touch"
+
+msgid "Lào"
+msgstr "Laos"
+
+msgid "Lên kế hoạch cho gia đình hoặc nhóm riêng"
+msgstr "Plan a Group or Family Trip"
+
+msgid "Lịch trình cá nhân hóa minh bạch, xác nhận dịch vụ trực tiếp cùng nhà cung cấp địa phương và đường dây hỗ trợ 24/7 trong suốt hành trình."
+msgstr "Clear personalised proposals, direct local supplier confirmations, and 24/7 support throughout the trip."
+
+msgid "Lịch trình thiết kế từ đầu theo nhịp đi, sở thích và quỹ thời gian của từng du khách."
+msgstr "Every itinerary is crafted from scratch around each traveller's pace, interests, and schedule."
+
+msgid "MICE & Sự kiện doanh nghiệp"
+msgstr "MICE"
+
+msgid "Mọi hành trình chúng tôi dựng nên đều được tinh chỉnh kỹ lưỡng theo nhịp đi và mong muốn của bạn để đưa những kết nối ấy vào đời thực."
+msgstr "Every journey we create is thoughtfully tailored to bring those local connections to life."
+
+msgid "Mọi điều bạn cần biết về Realistic Asia — từ câu chuyện thương hiệu, hành trình mẫu đến các dự án cộng đồng chúng tôi trực tiếp đồng hành."
+msgstr "Everything you need to know about Realistic Asia, from our story and sample itineraries to how we give back."
+
+msgid "Mỗi điểm đến đều mang cá tính, văn hóa và câu chuyện riêng. Khám phá những vùng đất khơi nguồn cho các hành trình của chúng tôi khắp châu Á."
+msgstr "Each of our destinations offers its own unique character, culture, and story. Discover the places that inspire our journeys across Asia."
+
+msgid "Một chuyên gia đồng hành xuyên suốt"
+msgstr "One dedicated account manager"
+
+msgid "Một đối tác bản địa duy nhất cho mọi kiểu hành trình tại châu Á — từ cặp đôi, gia đình riêng đến đoàn doanh nghiệp."
+msgstr "One local partner for every type of traveller you send to Asia, from private couples to incentive groups."
+
+msgid "Nghệ thuật của hành trình thiết kế riêng"
+msgstr "The Art of Tailor-Made Travel"
+
+msgid "Nghệ thuật kiến tạo <em>hành trình riêng tại châu Á.</em>"
+msgstr "The art of creating <em>journeys through Asia.</em>"
+
+msgid "Nghỉ dưỡng cao cấp & Boutique"
+msgstr "Luxury & High-End Journeys"
+
+msgid "Những gì chúng tôi thiết kế cho bạn"
+msgstr "What we arrange for our partners"
+
+msgid "Thành lập từ 2011 · GPĐKKD 0105415322"
+msgstr "Established 2011 · License 0105415322"
+
+msgid "Thành viên Du lịch có trách nhiệm"
+msgstr "Member of Responsible Travel"
+
+msgid "Thái Lan"
+msgstr "Thailand"
+
+msgid "Thêm vào yêu cầu tư vấn"
+msgstr "Add this experience to my brief"
+
+msgid "Tiếp tục"
+msgstr "Continue"
+
+msgid "Trao đổi trực tiếp với chuyên gia"
+msgstr "Contact Our Team"
+
+msgid "Triết lý của chúng tôi"
+msgstr "Our philosophy"
+
+msgid "Trải nghiệm nổi bật khác"
+msgstr "More signature experiences"
+
+msgid "Trải nghiệm tiếp theo"
+msgstr "Next experiences"
+
+msgid "Trải nghiệm trước"
+msgstr "Previous experiences"
+
+msgid "Tìm điểm đến hoặc hành trình"
+msgstr "Search a destination or tour"
+
+msgid "Tìm điểm đến, thành phố hoặc hành trình..."
+msgstr "Search destinations, places or itineraries..."
+
+msgid "Tôi là đại lý du lịch / Travel Advisor"
+msgstr "I'm a Travel Advisor / Agency Partner"
+
+msgid "Tôi muốn thiết kế hành trình riêng"
+msgstr "Customize a Journey"
+
+msgid "Tại Realistic Asia, các chuyên gia bản địa thiết kế những hành trình riêng và trải nghiệm độc quyền giúp du khách chạm vào bản sắc thật của từng vùng đất — không vội vã, không rập khuôn."
+msgstr "At Realistic Asia, our local experts create tailor-made journeys and exclusive experiences that connect travellers with the true character of each destination."
+
+msgid "Từ cuộc trao đổi ý tưởng đầu tiên đến lúc kết thúc chuyến đi, một chuyên gia riêng theo sát từng yêu cầu và điều chỉnh linh hoạt theo nhịp của bạn."
+msgstr "From initial brief to final departure, one dedicated specialist follows every detail and adapts smoothly around your schedule."
+
+msgid "Việt Nam"
+msgstr "Vietnam"
+
+msgid "Việt Nam · Trải nghiệm riêng"
+msgstr "Vietnam · Signature Experience"
+
+msgid "Vì sao đồng hành cùng chúng tôi"
+msgstr "Why partner with us"
+
+msgid "Văn phòng bản địa"
+msgstr "Our offices"
+
+msgid "Về Realistic Asia"
+msgstr "About Realistic Asia"
+
+msgid "Xem chi tiết"
+msgstr "View details"
+
+msgid "© %1$s %2$s · GPĐKKD: 0105415322 (Cấp ngày 20/07/2011 tại Hà Nội)"
+msgstr "© %1$s %2$s · Business License: 0105415322 (Issued 20/07/2011, Hanoi)"
+
+msgid "Đi xa hơn những điểm check-in quen thuộc bằng các cuộc gặp gỡ chọn lọc với con người, truyền thống và câu chuyện bản địa khắp châu Á."
+msgstr "Go beyond the highlights with carefully curated encounters that connect travellers with local people, traditions, and stories across Asia."
+
+msgid "Điều hành du lịch thiết kế riêng từ năm 2011. Hà Nội · Bangkok · Siem Reap · Luang Prabang."
+msgstr "Destination management since 2011. Hanoi · Bangkok · Siem Reap · Luang Prabang."
+
+msgid "Điều khoản và điều kiện"
+msgstr "Terms & Conditions"
+
+msgid "Đề xuất nhanh, hỗ trợ 24/7 tại điểm đến"
+msgstr "Fast proposals, local support"
+
+msgid "Đối tác lữ hành quốc tế & FIT cao cấp"
+msgstr "Tailor-made FIT & Trade DMC"
+
+msgid "Đối tác điều hành bản địa tại Đông Nam Á từ năm 2011 — thiết kế hành trình riêng dựa trên am hiểu thực tế, những kết nối chân thành và trải nghiệm chọn lọc."
+msgstr "Your destination management partner in Southeast Asia since 2011, crafting tailor-made journeys through deep local expertise, meaningful connections, and curated experiences."
+
+msgid "Độc quyền tại Realistic Asia"
+msgstr "Exclusive to Realistic Asia"
+
+msgid "Đội ngũ bản địa như cánh tay nối dài cho hành trình của bạn"
+msgstr "A DMC that works as an extension of your team"
+
+msgid "Đội ngũ bản địa, am hiểu thực tế"
+msgstr "Local teams, first-hand knowledge"
+
+msgid "Đội ngũ địa phương đồng hành 24/7 từ lúc đón sân bay cho tới khi kết thúc hành trình."
+msgstr "Local teams looking after travellers from airport arrival to final departure."
+
+msgid "Ẩm thực & Đời sống làng quê"
+msgstr "Food & Rural Life"

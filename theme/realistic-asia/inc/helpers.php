@@ -554,6 +554,7 @@ function ra_flush_theme_caches(): void {
 		delete_transient( 'ra_tour_filters_' . $lang );
 	}
 	delete_transient( 'ra_home_hero_id' );
+	delete_transient( 'ra_home_editorial_imgs' );
 }
 add_action( 'save_post', 'ra_flush_theme_caches' );
 add_action( 'deleted_post', 'ra_flush_theme_caches' );
@@ -573,21 +574,25 @@ add_action( 'update_option_page_on_front', 'ra_flush_theme_caches' );
  */
 function ra_icon( string $name, string $class = 'ra-icon' ): string {
 	$paths = array(
-		'search'       => '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-		'x'            => '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-		'menu'         => '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
-		'chevron-down' => '<path d="m6 9 6 6 6-6"/>',
-		'plus'         => '<path d="M5 12h14"/><path d="M12 5v14"/>',
-		'clock'        => '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-		'map-pin'      => '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
-		'arrow-right'  => '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-		'compass'      => '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
-		'globe'        => '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
-		'leaf'         => '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
-		'shield-check' => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
-		'users'        => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-		'calendar'     => '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
-		'route'        => '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+		'search'         => '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+		'x'              => '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+		'menu'           => '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+		'chevron-down'   => '<path d="m6 9 6 6 6-6"/>',
+		'chevron-left'   => '<path d="m15 18-6-6 6-6"/>',
+		'chevron-right'  => '<path d="m9 18 6-6-6-6"/>',
+		'plus'           => '<path d="M5 12h14"/><path d="M12 5v14"/>',
+		'clock'          => '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+		'map-pin'        => '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+		'arrow-right'    => '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+		'compass'        => '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+		'globe'          => '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+		'leaf'           => '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+		'shield-check'   => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+		'users'          => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+		'calendar'       => '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+		'route'          => '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+		'phone'          => '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+		'message-circle' => '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
 	);
 
 	if ( ! isset( $paths[ $name ] ) ) {
@@ -599,6 +604,107 @@ function ra_icon( string $name, string $class = 'ra-icon' ): string {
 		esc_attr( $class ),
 		$paths[ $name ]
 	);
+}
+
+/**
+ * Short editorial tagline for flagship destination tiles on the homepage.
+ *
+ * Mirrors the uppercase taglines used in the "Asia Through Local Eyes" grid
+ * on realisticasia.com, localised cleanly for Vietnamese and English views.
+ *
+ * @param string $slug Destination post slug.
+ */
+function ra_destination_tagline( string $slug ): string {
+	$is_vi = ( 'vi' === ra_current_lang() );
+	$map   = array(
+		'viet-nam'       => $is_vi ? 'Vẻ đẹp vượt thời gian' : 'Timeless Charm',
+		'vietnam'        => $is_vi ? 'Vẻ đẹp vượt thời gian' : 'Timeless Charm',
+		'thai-lan'       => $is_vi ? 'Tinh thần phương Đông' : 'Golden Spirit',
+		'thailand'       => $is_vi ? 'Tinh thần phương Đông' : 'Golden Spirit',
+		'campuchia'      => $is_vi ? 'Kỳ quan cổ đại' : 'Ancient Wonder',
+		'cambodia'       => $is_vi ? 'Kỳ quan cổ đại' : 'Ancient Wonder',
+		'lao'            => $is_vi ? 'Nhịp sống an yên' : 'Gentle Rhythms',
+		'laos'           => $is_vi ? 'Nhịp sống an yên' : 'Gentle Rhythms',
+		'nhat-ban'       => $is_vi ? 'Nét đẹp tinh tế' : 'Quiet Elegance',
+		'japan'          => $is_vi ? 'Nét đẹp tinh tế' : 'Quiet Elegance',
+		'bali-indonesia' => $is_vi ? 'Bản sắc đảo ngọc' : 'Island Traditions',
+		'bali'           => $is_vi ? 'Bản sắc đảo ngọc' : 'Island Traditions',
+		'han-quoc'       => $is_vi ? 'Di sản chuyển động' : 'Heritage in Motion',
+		'south-korea'    => $is_vi ? 'Di sản chuyển động' : 'Heritage in Motion',
+		'trung-quoc'     => $is_vi ? 'Dấu ấn ngàn năm' : 'Enduring Legacy',
+		'china'          => $is_vi ? 'Dấu ấn ngàn năm' : 'Enduring Legacy',
+	);
+
+	return $map[ $slug ] ?? ( $is_vi ? 'Điểm đến châu Á' : 'Asian Destination' );
+}
+
+/**
+ * Resolve real attachment IDs for the homepage editorial bands without
+ * hardcoding local database IDs.
+ *
+ * @return array<string,int>
+ */
+function ra_get_home_editorial_images(): array {
+	$cached = get_transient( 'ra_home_editorial_imgs' );
+	if ( is_array( $cached ) ) {
+		return $cached;
+	}
+
+	$hero_id = ra_get_home_hero_image_id();
+	$pool    = array();
+
+	foreach ( array( 'ra_experience', 'ra_project', 'ra_tour', 'post', 'ra_destination' ) as $pt ) {
+		$ids = get_posts(
+			array(
+				'post_type'              => $pt,
+				'posts_per_page'         => 6,
+				'post_status'            => 'publish',
+				'fields'                 => 'ids',
+				'lang'                   => '',
+				'no_found_rows'          => true,
+				'update_post_term_cache' => false,
+				'meta_query'             => array(
+					array(
+						'key'     => '_thumbnail_id',
+						'compare' => 'EXISTS',
+					),
+				),
+			)
+		);
+		foreach ( $ids as $pid ) {
+			$tid = (int) get_post_thumbnail_id( (int) $pid );
+			if ( $tid && $tid !== $hero_id && ! in_array( $tid, $pool, true ) ) {
+				$pool[] = $tid;
+			}
+		}
+	}
+
+	$pick = static function ( int $index ) use ( $pool, $hero_id ): int {
+		if ( isset( $pool[ $index ] ) ) {
+			return (int) $pool[ $index ];
+		}
+		return $pool ? (int) $pool[ $index % count( $pool ) ] : $hero_id;
+	};
+
+	$about_thumb = (int) get_post_thumbnail_id( ra_get_translated_page_id( 'gioi-thieu' ) );
+	$resp_thumb  = (int) get_post_thumbnail_id( ra_get_translated_page_id( 'du-lich-co-trach-nhiem' ) );
+	$cont_thumb  = (int) get_post_thumbnail_id( ra_get_translated_page_id( 'lien-he' ) );
+
+	$result = array(
+		'philosophy' => $about_thumb ?: $pick( 0 ),
+		'tailor'     => $resp_thumb ?: $pick( 1 ),
+		'closing'    => $cont_thumb ?: $pick( 2 ),
+		'who_story'  => $about_thumb ?: $pick( 3 ),
+		'who_tours'  => $pick( 4 ),
+		'who_resp'   => $resp_thumb ?: $pick( 5 ),
+		'who_blog'   => $pick( 6 ),
+		'who_proj'   => $pick( 7 ),
+		'who_contact'=> $cont_thumb ?: $pick( 8 ),
+	);
+
+	set_transient( 'ra_home_editorial_imgs', $result, HOUR_IN_SECONDS );
+
+	return $result;
 }
 
 /**

@@ -1419,12 +1419,1059 @@ a:hover {
 }
 
 /* -------------------------------------------------------------------------
+   Editorial Homepage (10-band realisticasia.com architecture on DESIGN.md
+   tokens): alternating Ivory & Deep Forest bands, inline Hero search, 3-col
+   pillars, 55/45 split philosophy, cream-to-photo tailor band, 4x2 flush
+   destination mosaic, experience spotlight + horizontal strip, 6-col portrait
+   strip, 01-06 numbered service list, gold-ruled closing intent banner,
+   3-tier footer, and mobile sticky quick-contact dock.
+   ------------------------------------------------------------------------- */
+
+.home .site-footer {
+	margin-top: 0;
+}
+
+.eyebrow--gold {
+	color: var(--heritage-gold);
+}
+
+.eyebrow--gold-ink {
+	color: var(--heritage-gold-ink);
+}
+
+.hero--home {
+	min-height: clamp(540px, 76vh, 760px);
+	align-items: center;
+}
+
+.hero__title--editorial {
+	max-width: 19ch;
+	font-weight: 600;
+
+	em {
+		font-style: italic;
+		color: #e6c580;
+	}
+}
+
+.hero-search {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 620px;
+	margin-top: var(--space-lg);
+	padding: 6px 6px 6px 14px;
+	background: var(--paper);
+	border-radius: var(--radius-sm);
+	box-shadow: 0 18px 44px rgba(10, 27, 21, 0.28);
+}
+
+.hero-search__icon {
+	display: inline-flex;
+	color: var(--stone-muted);
+	flex-shrink: 0;
+}
+
+.hero-search__input {
+	flex: 1;
+	min-width: 0;
+	min-height: 44px;
+	border: 0;
+	background: transparent;
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	color: var(--charcoal);
+	padding: 8px 4px;
+}
+
+.hero-search__input:focus {
+	outline: none;
+}
+
+.hero-search__submit {
+	flex-shrink: 0;
+	min-height: 44px;
+	padding-inline: 18px;
+}
+
+@media (max-width: 559px) {
+	.hero-search {
+		flex-wrap: wrap;
+		padding: 10px;
+	}
+
+	.hero-search__submit {
+		width: 100%;
+	}
+}
+
+.hero__text-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 46px;
+	padding-inline: 6px;
+	color: var(--paper);
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-decoration: underline;
+	text-underline-offset: 6px;
+	text-decoration-color: color-mix(in srgb, var(--heritage-gold) 75%, transparent);
+}
+
+.hero__text-link:hover {
+	color: #e6c580;
+}
+
+// Editorial bands & subtle organic texture.
+.band {
+	padding-block: clamp(3.25rem, 2rem + 4.5vw, 5.75rem);
+}
+
+.band--ivory {
+	background-color: var(--ivory);
+	color: var(--charcoal);
+}
+
+.band--forest {
+	background-color: var(--forest-deep);
+	color: var(--ivory);
+
+	h2,
+	h3 {
+		color: var(--paper);
+	}
+
+	.lead,
+	p {
+		color: color-mix(in srgb, var(--paper) 80%, transparent);
+	}
+}
+
+.band--pattern {
+	background-image: radial-gradient(color-mix(in srgb, var(--heritage-gold) 14%, transparent) 1px, transparent 1px);
+	background-size: 28px 28px;
+}
+
+.band--pattern-dark {
+	background-image: radial-gradient(color-mix(in srgb, var(--paper) 7%, transparent) 1px, transparent 1px);
+	background-size: 32px 32px;
+}
+
+.band__head {
+	margin-bottom: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+
+	h2 {
+		margin-bottom: var(--space-sm);
+	}
+
+	.lead {
+		margin-bottom: 0;
+	}
+}
+
+.band__head--center {
+	text-align: center;
+	max-width: 70ch;
+	margin-inline: auto;
+
+	.lead {
+		margin-inline: auto;
+	}
+}
+
+.band__rule {
+	border: 0;
+	border-top: 1px solid var(--border);
+	margin: 0 0 clamp(2rem, 1.4rem + 2vw, 3rem);
+}
+
+.band__center-cta {
+	text-align: center;
+	margin: clamp(2rem, 1.5rem + 1.5vw, 2.75rem) 0 0;
+}
+
+.editorial-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--forest-deep);
+	text-decoration: underline;
+	text-underline-offset: 6px;
+	text-decoration-color: var(--heritage-gold);
+}
+
+.editorial-link:hover {
+	color: var(--clay);
+}
+
+.editorial-link--light {
+	color: var(--paper);
+}
+
+.editorial-link--light:hover {
+	color: #e6c580;
+}
+
+// 2. Three unboxed editorial pillars.
+.pillars-grid {
+	display: grid;
+	gap: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+	.pillars-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+	}
+}
+
+.pillar {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-sm);
+}
+
+@media (max-width: 767px) {
+	.pillar + .pillar {
+		padding-top: var(--space-lg);
+		border-top: 1px solid var(--border);
+	}
+}
+
+.pillar__icon {
+	display: inline-grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	border: 1px solid color-mix(in srgb, var(--heritage-gold) 65%, var(--border));
+	background: var(--paper);
+	color: var(--forest-deep);
+	margin-bottom: var(--space-xs);
+}
+
+.pillar__title {
+	font-size: 1.25rem;
+	margin: 0;
+}
+
+.pillar__text {
+	font-size: 0.9375rem;
+	color: var(--stone);
+	margin: 0;
+}
+
+// 3. Brand Philosophy 55/45 split on Deep Forest.
+.split-story {
+	display: grid;
+	gap: clamp(1.75rem, 1.2rem + 2vw, 3.5rem);
+	align-items: center;
+}
+
+@media (min-width: 860px) {
+	.split-story {
+		grid-template-columns: 1.2fr 1fr;
+	}
+}
+
+.split-story__media {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	background: var(--forest);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.split-story__body p {
+	margin-bottom: var(--space-lg);
+}
+
+// 4. Tailor-Made Design Band (cream fading smoothly into photo right).
+.tailor-band {
+	position: relative;
+	background: var(--ivory);
+	overflow: hidden;
+	min-height: 460px;
+	display: flex;
+	align-items: center;
+}
+
+.tailor-band__media {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	width: 100%;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.tailor-band__inner {
+	position: relative;
+	z-index: 2;
+	padding-block: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+}
+
+.tailor-band__body {
+	max-width: 52ch;
+}
+
+@media (max-width: 859px) {
+	.tailor-band {
+		flex-direction: column;
+		min-height: auto;
+	}
+}
+
+@media (min-width: 860px) {
+	.tailor-band__media {
+		position: absolute;
+		inset: 0 0 0 38%;
+		width: auto;
+		height: 100%;
+		aspect-ratio: auto;
+	}
+
+	.tailor-band__media::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: linear-gradient(90deg, var(--ivory) 0%, color-mix(in srgb, var(--ivory) 82%, transparent) 24%, transparent 62%);
+	}
+
+	.tailor-band__body {
+		max-width: 48%;
+	}
+}
+
+// 5. Asia Through Local Eyes — 4x2 flush photo-overlay mosaic (2x4 mobile).
+.dest-mosaic {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+@media (min-width: 960px) {
+	.dest-mosaic {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 10px;
+	}
+}
+
+.dest-tile {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	border-radius: var(--radius-sm);
+	background: var(--forest);
+	color: var(--paper);
+}
+
+.dest-tile::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(180deg, rgba(10, 27, 21, 0.04) 28%, rgba(10, 27, 21, 0.86) 100%);
+}
+
+.dest-tile__media {
+	position: absolute;
+	inset: 0;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.55s ease;
+	}
+}
+
+.dest-tile:hover .dest-tile__media img,
+.dest-tile:focus-within .dest-tile__media img {
+	transform: scale(1.05);
+}
+
+.dest-tile__content {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	padding: clamp(0.875rem, 0.6rem + 1vw, 1.35rem);
+}
+
+.dest-tile__tag {
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #e6c580;
+	margin: 0 0 2px;
+}
+
+.dest-tile__title {
+	font-size: clamp(1.125rem, 0.95rem + 0.7vw, 1.45rem);
+	color: var(--paper);
+	margin: 0;
+}
+
+.dest-tile__link {
+	color: inherit;
+	text-decoration: none;
+}
+
+.dest-tile__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.dest-tile__link:hover {
+	color: var(--paper);
+}
+
+// 6. Signature Experiences — Split Spotlight + Horizontal Strip.
+.exp-spotlight {
+	display: grid;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	background: var(--ivory-deep);
+}
+
+@media (min-width: 860px) {
+	.exp-spotlight {
+		grid-template-columns: 1.15fr 1fr;
+	}
+}
+
+.exp-spotlight__media {
+	position: relative;
+	min-height: 280px;
+	background: var(--forest-deep);
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.exp-spotlight__caption {
+	position: absolute;
+	left: 16px;
+	bottom: 14px;
+	margin: 0;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: rgba(23, 53, 43, 0.82);
+	color: var(--paper);
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.exp-spotlight__body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: clamp(1.5rem, 1rem + 2.2vw, 3rem);
+}
+
+.exp-spotlight__title {
+	font-size: clamp(1.375rem, 1.1rem + 1vw, 1.85rem);
+	margin-bottom: var(--space-sm);
+
+	a {
+		color: var(--forest-deep);
+		text-decoration: none;
+	}
+
+	a:hover {
+		color: var(--clay);
+	}
+}
+
+.exp-spotlight__text {
+	color: var(--stone);
+	margin-bottom: var(--space-lg);
+}
+
+.exp-spotlight__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-md);
+}
+
+.exp-strip {
+	margin-top: clamp(2.25rem, 1.5rem + 2vw, 3.25rem);
+}
+
+.exp-strip__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-md);
+	margin-bottom: var(--space-md);
+}
+
+.exp-strip__heading {
+	font-family: var(--font-body);
+	font-size: 0.8125rem;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--stone-muted);
+	margin: 0;
+}
+
+.exp-strip__controls {
+	display: flex;
+	gap: 8px;
+}
+
+.strip-btn {
+	display: inline-grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	border: 1px solid var(--border-strong);
+	background: var(--paper);
+	color: var(--forest-deep);
+	cursor: pointer;
+	transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.strip-btn:hover:not(:disabled) {
+	background: var(--forest-deep);
+	border-color: var(--forest-deep);
+	color: var(--paper);
+}
+
+.strip-btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.exp-strip__track {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(250px, 78%);
+	gap: var(--space-md);
+	overflow-x: auto;
+	scroll-snap-type: x proximity;
+	padding-bottom: 8px;
+	scrollbar-width: thin;
+}
+
+@media (min-width: 640px) {
+	.exp-strip__track {
+		grid-auto-columns: calc((100% - var(--space-md)) / 2);
+	}
+}
+
+@media (min-width: 1024px) {
+	.exp-strip__track {
+		grid-auto-columns: calc((100% - (var(--space-md) * 3)) / 4);
+	}
+}
+
+.exp-mini {
+	scroll-snap-align: start;
+	display: flex;
+	flex-direction: column;
+}
+
+.exp-mini__media {
+	display: block;
+	aspect-ratio: 3 / 2;
+	border-radius: var(--radius-sm);
+	overflow: hidden;
+	background: var(--surface-muted);
+	margin-bottom: var(--space-sm);
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.45s ease;
+	}
+}
+
+.exp-mini:hover .exp-mini__media img {
+	transform: scale(1.04);
+}
+
+.exp-mini__loc {
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--heritage-gold-ink);
+	margin: 0 0 4px;
+}
+
+.exp-mini__title {
+	font-size: 1.0625rem;
+	margin: 0;
+
+	a {
+		color: var(--forest-deep);
+		text-decoration: none;
+	}
+
+	a:hover {
+		color: var(--clay);
+	}
+}
+
+// 7. Who We Are — 6-column portrait card row (2x3 on mobile).
+.who-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-md);
+}
+
+@media (min-width: 768px) {
+	.who-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1100px) {
+	.who-grid {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+}
+
+.who-card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	text-decoration: none;
+	color: var(--paper);
+}
+
+.who-card__label {
+	display: flex;
+	align-items: flex-end;
+	min-height: 2.8em;
+	font-size: 0.72rem;
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: color-mix(in srgb, var(--paper) 88%, transparent);
+	transition: color 0.16s ease;
+}
+
+.who-card:hover .who-card__label {
+	color: #e6c580;
+}
+
+.who-card__media {
+	display: block;
+	aspect-ratio: 3 / 4;
+	border-radius: var(--radius-sm);
+	overflow: hidden;
+	background: var(--forest);
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.5s ease;
+	}
+}
+
+.who-card:hover .who-card__media img {
+	transform: scale(1.05);
+}
+
+// 8. What We Arrange — Numbered 01-06 service list + sample tours showcase.
+.services-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-lg);
+	margin-bottom: clamp(2rem, 1.4rem + 1.8vw, 2.75rem);
+
+	h2 {
+		margin-bottom: var(--space-xs);
+	}
+
+	.lead {
+		margin-bottom: 0;
+	}
+}
+
+.services-head__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm);
+}
+
+.services-list {
+	display: grid;
+	border-top: 1px solid var(--border);
+}
+
+@media (min-width: 820px) {
+	.services-list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+	}
+}
+
+.service-row {
+	display: grid;
+	grid-template-columns: 36px minmax(0, 1fr) 24px;
+	gap: var(--space-md);
+	align-items: start;
+	padding-block: clamp(1.15rem, 0.9rem + 0.9vw, 1.65rem);
+	border-bottom: 1px solid var(--border);
+	text-decoration: none;
+	color: inherit;
+	transition: background-color 0.16s ease;
+}
+
+.service-row__num {
+	font-family: var(--font-body);
+	font-size: 0.8125rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	color: var(--heritage-gold-ink);
+	padding-top: 6px;
+	font-variant-numeric: tabular-nums;
+}
+
+.service-row__body {
+	display: block;
+}
+
+.service-row__title {
+	font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+	color: var(--forest-deep);
+	margin: 0 0 4px;
+	transition: color 0.16s ease;
+}
+
+.service-row__text {
+	display: block;
+	font-size: 0.9375rem;
+	color: var(--stone);
+}
+
+.service-row__arrow {
+	color: var(--heritage-gold-ink);
+	padding-top: 6px;
+	transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.service-row:hover .service-row__title,
+.service-row:hover .service-row__arrow {
+	color: var(--clay);
+}
+
+.service-row:hover .service-row__arrow {
+	transform: translateX(4px);
+}
+
+.tours-showcase {
+	margin-top: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+	padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+	border-top: 1px solid var(--border);
+
+	h3 {
+		font-size: clamp(1.375rem, 1.15rem + 1vw, 1.85rem);
+		margin-bottom: 0;
+	}
+}
+
+// 9. Closing Conversion / Intent Banner (full-bleed Halong Bay + gold rules).
+.closing-band {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: clamp(420px, 52vh, 560px);
+	background: var(--forest-deep);
+	color: var(--paper);
+	border-top: 2px solid var(--heritage-gold);
+	border-bottom: 2px solid var(--heritage-gold);
+	overflow: hidden;
+}
+
+.closing-band__media {
+	position: absolute;
+	inset: 0;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(14, 34, 27, 0.72) 0%, rgba(14, 34, 27, 0.84) 100%);
+	}
+}
+
+.closing-band__inner {
+	position: relative;
+	z-index: 2;
+	text-align: center;
+	padding-block: clamp(3rem, 2rem + 3vw, 4.75rem);
+
+	h2 {
+		color: var(--paper);
+		margin-inline: auto;
+		max-width: 24ch;
+	}
+}
+
+.closing-band__lead {
+	color: color-mix(in srgb, var(--paper) 86%, transparent);
+	margin: 0 auto var(--space-xl);
+	max-width: 58ch;
+}
+
+.intent-form {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--space-sm);
+	max-width: 620px;
+	margin-inline: auto;
+}
+
+.intent-form__select {
+	flex: 1 1 320px;
+	min-height: 50px;
+	padding: 12px 16px;
+	border: 1px solid color-mix(in srgb, var(--heritage-gold) 70%, var(--paper));
+	border-radius: var(--radius-sm);
+	background: var(--paper);
+	color: var(--charcoal);
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.intent-form__submit {
+	min-height: 50px;
+	padding-inline: 26px;
+}
+
+@media (max-width: 559px) {
+	.intent-form__select,
+	.intent-form__submit {
+		width: 100%;
+	}
+}
+
+// 10. Travel Trade Recognition Strip.
+.trust-band {
+	background: var(--ivory);
+	padding-block: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+	text-align: center;
+}
+
+.trust-band__title {
+	font-family: var(--font-body);
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--stone-muted);
+	margin: 0 0 var(--space-lg);
+}
+
+.trust-band__list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		padding: 10px 16px;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--paper);
+		color: var(--forest-deep);
+		font-size: 0.8125rem;
+		font-weight: 700;
+	}
+}
+
+// 3-Tier Footer (4 columns + 4 offices + legal bar).
+.site-footer__offices {
+	display: grid;
+	gap: var(--space-xl);
+	padding-block: var(--space-xl);
+	border-top: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+}
+
+@media (min-width: 960px) {
+	.site-footer__offices {
+		grid-template-columns: 1fr 2.2fr;
+	}
+}
+
+.office-grid {
+	display: grid;
+	gap: var(--space-md) var(--space-lg);
+
+	strong {
+		display: block;
+		color: var(--paper);
+		font-size: 0.875rem;
+		margin-bottom: 4px;
+	}
+
+	p {
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: color-mix(in srgb, var(--paper) 74%, transparent);
+		margin: 0;
+	}
+}
+
+@media (min-width: 640px) {
+	.office-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.office-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.site-footer__bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-sm) var(--space-lg);
+	padding-top: var(--space-lg);
+	border-top: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+}
+
+.site-footer__bottom .site-footer__copyright {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.site-footer__legal-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-md);
+	font-size: 0.875rem;
+	margin: 0;
+}
+
+// Mobile Sticky Quick-Contact Dock (matches realisticasia.com mobile dock).
+.mobile-dock {
+	position: fixed;
+	z-index: 30;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: grid;
+	grid-template-columns: auto auto 1fr;
+	gap: 8px;
+	padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+	background: var(--paper);
+	border-top: 1px solid var(--border);
+	box-shadow: 0 -8px 24px rgba(23, 53, 43, 0.12);
+}
+
+.mobile-dock__btn {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	min-width: 68px;
+	min-height: 46px;
+	padding: 4px 10px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--ivory);
+	color: var(--forest-deep);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.mobile-dock__cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 46px;
+	padding: 10px 14px;
+	border-radius: var(--radius-sm);
+	background: var(--forest-deep);
+	color: var(--paper);
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.mobile-dock__cta:hover {
+	background: var(--clay);
+	color: var(--paper);
+}
+
+@media (max-width: 767px) {
+	body {
+		padding-bottom: 66px;
+	}
+}
+
+@media (min-width: 768px) {
+	.mobile-dock {
+		display: none;
+	}
+}
+
+/* -------------------------------------------------------------------------
    Print. Travellers print itineraries; the design system requires this.
    ------------------------------------------------------------------------- */
 
 @media print {
 	.site-header,
 	.site-footer,
+	.mobile-dock,
 	.skip-link,
 	.drawer,
 	.drawer-backdrop,
