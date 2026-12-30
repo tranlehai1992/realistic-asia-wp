@@ -85,10 +85,10 @@ $ra_pillars = array(
 	array(
 		'icon'  => 'compass',
 		'title' => __( 'Đội ngũ bản địa, am hiểu thực tế', 'realistic-asia' ),
-		'text'  => __( 'Các chuyên gia sống và làm việc trực tiếp tại Hà Nội, Bangkok, Siem Reap và Luang Prabang, khảo sát từng điểm dừng bằng trải nghiệm thật.', 'realistic-asia' ),
+		'text'  => __( 'Mỗi hành trình được thiết kế theo sở thích, phong cách và kỳ vọng riêng bởi những chuyên gia sống và làm việc trực tiếp tại Hà Nội, Bangkok, Siem Reap và Luang Prabang — kết hợp sáng tạo với trải nghiệm thực địa để vượt xa lối mòn thông thường.', 'realistic-asia' ),
 	),
 	array(
-		'icon'  => 'users',
+		'icon'  => 'user',
 		'title' => __( 'Một chuyên gia đồng hành xuyên suốt', 'realistic-asia' ),
 		'text'  => __( 'Từ cuộc trao đổi ý tưởng đầu tiên đến lúc kết thúc chuyến đi, một chuyên gia riêng theo sát từng yêu cầu và điều chỉnh linh hoạt theo nhịp của bạn.', 'realistic-asia' ),
 	),
@@ -245,8 +245,8 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 		</div>
 	</section>
 
-	<!-- 2. Value Proposition Band — 3 centered unboxed editorial pillars -->
-	<section class="band band--ivory band--pattern">
+	<!-- 2. Value Proposition Band — 3 centered editorial pillars with circular khaki icons -->
+	<section class="band band--ivory band--pat-arches">
 		<div class="container">
 			<header class="band__head band__head--center">
 				<p class="eyebrow eyebrow--gold-ink"><?php esc_html_e( 'Vì sao đồng hành cùng chúng tôi', 'realistic-asia' ); ?></p>
@@ -269,7 +269,7 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 	</section>
 
 	<!-- 3. Brand Philosophy Band — Deep Forest 55/45 split -->
-	<section class="band band--forest band--pattern-dark">
+	<section class="band band--forest band--pat-scales">
 		<div class="container">
 			<div class="split-story">
 				<div class="split-story__media">
@@ -283,7 +283,6 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 					<p><?php esc_html_e( 'Tại Realistic Asia, các chuyên gia bản địa thiết kế những hành trình riêng và trải nghiệm độc quyền giúp du khách chạm vào bản sắc thật của từng vùng đất — không vội vã, không rập khuôn.', 'realistic-asia' ); ?></p>
 					<a class="editorial-link editorial-link--light" href="<?php echo esc_url( $ra_about ); ?>">
 						<?php esc_html_e( 'Câu chuyện & triết lý', 'realistic-asia' ); ?>
-						<?php echo ra_icon( 'arrow-right', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 					</a>
 				</div>
 			</div>
@@ -305,7 +304,6 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 				<p><?php esc_html_e( 'Mọi hành trình chúng tôi dựng nên đều được tinh chỉnh kỹ lưỡng theo nhịp đi và mong muốn của bạn để đưa những kết nối ấy vào đời thực.', 'realistic-asia' ); ?></p>
 				<a class="editorial-link" href="<?php echo esc_url( $ra_nav['tour_archive'] ?: $ra_contact ); ?>">
 					<?php esc_html_e( 'Khám phá hành trình thiết kế riêng', 'realistic-asia' ); ?>
-					<?php echo ra_icon( 'arrow-right', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 				</a>
 			</div>
 		</div>
@@ -313,7 +311,7 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 
 	<!-- 5. Destinations Grid — 4x2 edge-to-edge photo tiles on Deep Forest -->
 	<?php if ( $ra_destinations->have_posts() ) : ?>
-		<section class="band band--forest band--pattern-dark">
+		<section class="band band--forest band--pat-lattice">
 			<div class="container">
 				<header class="band__head band__head--center">
 					<h2><?php esc_html_e( 'Châu Á qua góc nhìn bản địa', 'realistic-asia' ); ?></h2>
@@ -377,7 +375,7 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 						<p class="exp-spotlight__caption"><?php esc_html_e( 'Ba Vì · Việt Nam', 'realistic-asia' ); ?></p>
 					</div>
 					<div class="exp-spotlight__body">
-						<p class="eyebrow eyebrow--gold-ink">— <?php esc_html_e( 'Ẩm thực & Đời sống làng quê', 'realistic-asia' ); ?></p>
+						<p class="eyebrow eyebrow--gold-ink"><?php esc_html_e( 'Ẩm thực & Đời sống làng quê', 'realistic-asia' ); ?></p>
 						<h3 class="exp-spotlight__title">
 							<a href="<?php echo esc_url( (string) get_permalink( $ra_spotlight->ID ) ); ?>">
 								<?php echo esc_html( get_the_title( $ra_spotlight->ID ) ); ?>
@@ -432,7 +430,6 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 					<p class="band__center-cta">
 						<a class="editorial-link" href="<?php echo esc_url( $ra_nav['experience_archive'] ); ?>">
 							<?php esc_html_e( 'Xem tất cả trải nghiệm', 'realistic-asia' ); ?>
-							<?php echo ra_icon( 'arrow-right', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 						</a>
 					</p>
 				<?php endif; ?>
@@ -441,7 +438,7 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 	<?php endif; ?>
 
 	<!-- 7. Who We Are, and How We Work — 6-column portrait card row on Deep Forest -->
-	<section class="band band--forest">
+	<section class="band band--forest band--pat-scales">
 		<div class="container">
 			<header class="band__head band__head--center">
 				<h2><?php esc_html_e( 'Chúng tôi là ai và cách làm việc', 'realistic-asia' ); ?></h2>
@@ -464,7 +461,7 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 	</section>
 
 	<!-- 8. What We Arrange (01-06 numbered service list) + Curated Sample Tours -->
-	<section class="band band--ivory band--pattern">
+	<section class="band band--stone band--pat-rings">
 		<div class="container">
 			<div class="services-head">
 				<div>
@@ -541,12 +538,17 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 				<label class="screen-reader-text" for="home-intent-select">
 					<?php esc_html_e( 'Chúng tôi có thể hỗ trợ bạn điều gì?', 'realistic-asia' ); ?>
 				</label>
-				<select id="home-intent-select" class="intent-form__select" name="nhu-cau">
-					<option value="tailor-made"><?php esc_html_e( 'Tôi muốn thiết kế hành trình riêng', 'realistic-asia' ); ?></option>
-					<option value="group"><?php esc_html_e( 'Lên kế hoạch cho gia đình hoặc nhóm riêng', 'realistic-asia' ); ?></option>
-					<option value="partner"><?php esc_html_e( 'Tôi là đại lý du lịch / Travel Advisor', 'realistic-asia' ); ?></option>
-					<option value="contact"><?php esc_html_e( 'Trao đổi trực tiếp với chuyên gia', 'realistic-asia' ); ?></option>
-				</select>
+				<div class="intent-form__select-wrap">
+					<select id="home-intent-select" class="intent-form__select" name="nhu-cau">
+						<option value="tailor-made"><?php esc_html_e( 'Tôi muốn thiết kế hành trình riêng', 'realistic-asia' ); ?></option>
+						<option value="group"><?php esc_html_e( 'Lên kế hoạch cho gia đình hoặc nhóm riêng', 'realistic-asia' ); ?></option>
+						<option value="partner"><?php esc_html_e( 'Tôi là đại lý du lịch / Travel Advisor', 'realistic-asia' ); ?></option>
+						<option value="contact"><?php esc_html_e( 'Trao đổi trực tiếp với chuyên gia', 'realistic-asia' ); ?></option>
+					</select>
+					<span class="intent-form__chevron" aria-hidden="true">
+						<?php echo ra_icon( 'chevron-down', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
+					</span>
+				</div>
 				<button type="submit" class="button button--gold intent-form__submit">
 					<?php esc_html_e( 'Tiếp tục', 'realistic-asia' ); ?>
 				</button>
@@ -554,16 +556,42 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 		</div>
 	</section>
 
-	<!-- 10. Travel Trade & Sustainability Commitment Band -->
-	<section class="trust-band">
+	<!-- 10. Travel Trade Recognition Band -->
+	<section class="trust-band" aria-labelledby="trust-title">
 		<div class="container">
-			<h2 class="trust-band__title"><?php esc_html_e( 'Ghi nhận & Cam kết vận hành', 'realistic-asia' ); ?></h2>
-			<ul class="trust-band__list">
-				<li><?php esc_html_e( 'Thành lập từ 2011 · GPĐKKD 0105415322', 'realistic-asia' ); ?></li>
-				<li><?php esc_html_e( '4 văn phòng trực tiếp tại Đông Nam Á', 'realistic-asia' ); ?></li>
-				<li><?php esc_html_e( 'Thành viên Du lịch có trách nhiệm', 'realistic-asia' ); ?></li>
-				<li><?php esc_html_e( 'Đối tác lữ hành quốc tế & FIT cao cấp', 'realistic-asia' ); ?></li>
-				<li><?php esc_html_e( 'Hỗ trợ 24/7 tại điểm đến', 'realistic-asia' ); ?></li>
+			<h2 id="trust-title" class="trust-band__title"><?php esc_html_e( 'Được ghi nhận bởi ngành lữ hành quốc tế', 'realistic-asia' ); ?></h2>
+			<ul class="trust-logos">
+				<li>
+					<a class="badge-ta" href="https://www.tripadvisor.com/Attraction_Review-g293924-d8540658-Reviews-Realistic_Asia-Hanoi.html" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Được đề xuất trên Tripadvisor', 'realistic-asia' ); ?>">
+						<span class="badge-ta__top"><?php esc_html_e( 'Đề xuất trên', 'realistic-asia' ); ?></span>
+						<span class="badge-ta__brand">
+							<img src="<?php echo esc_url( RA_URI . '/assets/img/trade/tripadvisor-mark.svg' ); ?>" alt="" width="28" height="28" loading="lazy" decoding="async">
+							Tripadvisor
+						</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://ensembletravel.com/" target="_blank" rel="noopener">
+						<img src="<?php echo esc_url( RA_URI . '/assets/img/trade/ensemble.png' ); ?>" alt="Ensemble" width="240" height="63" loading="lazy" decoding="async">
+					</a>
+				</li>
+				<li>
+					<a href="https://www.travelife.info/index_new.php?menu=certifiedcompanies&amp;lang=en" target="_blank" rel="noopener">
+						<img src="<?php echo esc_url( RA_URI . '/assets/img/trade/travelife.webp' ); ?>" alt="Travelife Certified" width="230" height="89" loading="lazy" decoding="async">
+					</a>
+				</li>
+				<li>
+					<a class="badge-rt" href="https://www.responsibletravel.com/member/product.asp?member=9669" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Thành viên Du lịch có trách nhiệm', 'realistic-asia' ); ?>">
+						<span class="badge-rt__top"><?php esc_html_e( 'Thành viên', 'realistic-asia' ); ?></span>
+						<span class="badge-rt__sub">Responsible</span>
+						<span class="badge-rt__main">Travel</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.xoprivate.com/realistic-asia/" target="_blank" rel="noopener">
+						<img src="<?php echo esc_url( RA_URI . '/assets/img/trade/xo.jpg' ); ?>" alt="XO Private" width="100" height="100" loading="lazy" decoding="async">
+					</a>
+				</li>
 			</ul>
 		</div>
 	</section>

@@ -162,11 +162,11 @@ $ra_terms_url        = ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-
 
 <div class="mobile-dock" data-mobile-dock aria-hidden="true" aria-label="<?php esc_attr_e( 'Liên hệ nhanh', 'realistic-asia' ); ?>">
 	<a class="mobile-dock__btn" href="https://wa.me/84977860338" target="_blank" rel="noopener">
-		<?php echo ra_icon( 'message-circle', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
+		<?php echo ra_icon( 'whatsapp', 'mobile-dock__icon mobile-dock__icon--wa' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 		<span>WhatsApp</span>
 	</a>
 	<a class="mobile-dock__btn" href="tel:+84977860338">
-		<?php echo ra_icon( 'phone', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
+		<?php echo ra_icon( 'phone', 'mobile-dock__icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 		<span><?php esc_html_e( 'Gọi điện', 'realistic-asia' ); ?></span>
 	</a>
 	<a class="mobile-dock__cta" href="<?php echo esc_url( $ra_contact_url ); ?>">

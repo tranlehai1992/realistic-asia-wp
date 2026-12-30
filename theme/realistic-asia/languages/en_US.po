@@ -1249,3 +1249,18 @@ msgstr "Food & Rural Life"
 
 msgid "Giới thiệu"
 msgstr "About"
+
+msgid "Mỗi hành trình được thiết kế theo sở thích, phong cách và kỳ vọng riêng bởi những chuyên gia sống và làm việc trực tiếp tại Hà Nội, Bangkok, Siem Reap và Luang Prabang — kết hợp sáng tạo với trải nghiệm thực địa để vượt xa lối mòn thông thường."
+msgstr "Every journey is designed around your interests, travel style and expectations by specialists who live and work in Hanoi, Bangkok, Siem Reap and Luang Prabang, combining creativity with first-hand knowledge to go beyond the standard route."
+
+msgid "Được ghi nhận bởi ngành lữ hành quốc tế"
+msgstr "Recognised by the travel trade"
+
+msgid "Được đề xuất trên Tripadvisor"
+msgstr "Recommended on Tripadvisor"
+
+msgid "Đề xuất trên"
+msgstr "Recommended on"
+
+msgid "Thành viên"
+msgstr "Member of"

@@ -14,7 +14,7 @@ colors:
   ivory-deep: "#eceae2"
   charcoal: "#171d19"
   stone-strong: "#26302a"
-  stone: "#4a534c"
+  stone: "#363d37"
   stone-muted: "#596158"
   border: "#d9d6ca"
   border-strong: "#7c7a70"
