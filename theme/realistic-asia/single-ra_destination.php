@@ -25,15 +25,26 @@ while ( have_posts() ) :
 	 * than by a stored relationship: the source links tours to cities, and
 	 * cities to countries, but never tours to destinations directly.
 	 */
+	$ra_lang          = ra_current_lang();
 	$ra_related_tours = new WP_Query(
 		array(
 			'post_type'          => 'ra_tour',
 			'post_status'        => 'publish',
 			'posts_per_page'     => 6,
 			's'                  => ra_destination_search_term( $ra_destination_id ),
-			'lang'               => '',
-			'ra_untranslated_ok' => true,
+			'lang'               => 'en' === $ra_lang ? 'en' : '',
+			'ra_untranslated_ok' => 'en' !== $ra_lang,
 			'no_found_rows'      => false,
+		)
+	);
+
+	$ra_related_experiences = new WP_Query(
+		array(
+			'post_type'      => 'ra_experience',
+			'post_status'    => 'publish',
+			'posts_per_page' => 3,
+			'lang'           => $ra_lang,
+			'no_found_rows'  => true,
 		)
 	);
 	?>
@@ -43,6 +54,7 @@ while ( have_posts() ) :
 			<header class="hero">
 				<div class="hero__media"><?php ra_hero_thumbnail(); ?></div>
 				<div class="container hero__inner">
+					<p class="eyebrow"><?php esc_html_e( 'Điểm đến', 'realistic-asia' ); ?></p>
 					<h1 class="hero__title"><?php the_title(); ?></h1>
 					<?php if ( has_excerpt() ) : ?>
 						<p class="hero__lead"><?php echo esc_html( get_the_excerpt() ); ?></p>
@@ -63,18 +75,26 @@ while ( have_posts() ) :
 			<?php endif; ?>
 		</div>
 
+		<?php if ( '' !== trim( (string) get_the_content() ) ) : ?>
+			<div class="container section">
+				<div class="prose"><?php the_content(); ?></div>
+			</div>
+		<?php endif; ?>
+
 		<?php if ( $ra_related_tours->have_posts() ) : ?>
 			<section class="section section--muted">
 				<div class="container">
-					<h2>
-						<?php
-						printf(
-							/* translators: %s: destination name. */
-							esc_html__( 'Hành trình tại %s', 'realistic-asia' ),
-							esc_html( $ra_destination )
-						);
-						?>
-					</h2>
+					<div class="section__head">
+						<h2>
+							<?php
+							printf(
+								/* translators: %s: destination name. */
+								esc_html__( 'Hành trình tại %s', 'realistic-asia' ),
+								esc_html( $ra_destination )
+							);
+							?>
+						</h2>
+					</div>
 
 					<div class="grid grid--3">
 						<?php
@@ -106,17 +126,15 @@ while ( have_posts() ) :
 			</section>
 		<?php endif; ?>
 
-		<div class="container section">
-			<div class="prose"><?php the_content(); ?></div>
-		</div>
-
 		<?php
 		$ra_highlights = ra_get_group( 'ra_highlights', $ra_destination_id );
 		if ( $ra_highlights ) :
 			?>
 			<section class="section">
 				<div class="container">
-					<h2><?php esc_html_e( 'Điểm nhấn', 'realistic-asia' ); ?></h2>
+					<div class="section__head">
+						<h2><?php esc_html_e( 'Điểm nhấn', 'realistic-asia' ); ?></h2>
+					</div>
 					<div class="grid grid--3">
 						<?php foreach ( $ra_highlights as $ra_item ) : ?>
 							<div class="highlight">
@@ -126,6 +144,25 @@ while ( have_posts() ) :
 								<?php endif; ?>
 							</div>
 						<?php endforeach; ?>
+					</div>
+				</div>
+			</section>
+		<?php endif; ?>
+
+		<?php if ( $ra_related_experiences->have_posts() ) : ?>
+			<section class="section section--muted">
+				<div class="container">
+					<div class="section__head">
+						<h2><?php esc_html_e( 'Trải nghiệm bản địa độc quyền', 'realistic-asia' ); ?></h2>
+					</div>
+					<div class="grid grid--3">
+						<?php
+						while ( $ra_related_experiences->have_posts() ) :
+							$ra_related_experiences->the_post();
+							get_template_part( 'template-parts/cards/generic', null, array( 'heading' => 'h3' ) );
+						endwhile;
+						wp_reset_postdata();
+						?>
 					</div>
 				</div>
 			</section>

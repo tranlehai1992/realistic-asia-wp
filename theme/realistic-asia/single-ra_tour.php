@@ -42,8 +42,14 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<div class="container hero__inner">
-				<?php if ( $ra_styles && ! is_wp_error( $ra_styles ) ) : ?>
-					<p class="eyebrow"><?php echo esc_html( $ra_styles[0]->name ); ?></p>
+				<?php
+				$ra_style_label = ( $ra_styles && ! is_wp_error( $ra_styles ) )
+					? ra_translate_style_name( (string) $ra_styles[0]->slug, (string) $ra_styles[0]->name )
+					: '';
+				$ra_dest_label  = ra_tour_destination_label( (int) $ra_id );
+				?>
+				<?php if ( '' !== $ra_style_label ) : ?>
+					<p class="eyebrow"><?php echo esc_html( $ra_style_label ); ?></p>
 				<?php endif; ?>
 
 				<h1 class="hero__title"><?php the_title(); ?></h1>
@@ -64,11 +70,54 @@ while ( have_posts() ) :
 					<a class="button button--primary" href="#lien-he">
 						<?php esc_html_e( 'Thiết kế hành trình', 'realistic-asia' ); ?>
 					</a>
+					<?php if ( $ra_itinerary ) : ?>
+						<a class="button button--on-dark" href="#hanh-trinh">
+							<?php esc_html_e( 'Xem lịch trình', 'realistic-asia' ); ?>
+						</a>
+					<?php endif; ?>
 				</div>
 			</div>
 		</header>
 
 		<?php get_template_part( 'template-parts/global/breadcrumb' ); ?>
+
+		<section class="tour-facts" aria-label="<?php esc_attr_e( 'Tóm tắt hành trình', 'realistic-asia' ); ?>">
+			<div class="container">
+				<dl class="tour-facts__grid">
+					<?php if ( $ra_duration ) : ?>
+						<div class="tour-facts__item">
+							<dt><?php esc_html_e( 'Thời lượng', 'realistic-asia' ); ?></dt>
+							<dd>
+								<?php
+								printf(
+									/* translators: %d: number of days. */
+									esc_html( _n( '%d ngày', '%d ngày', $ra_duration, 'realistic-asia' ) ),
+									(int) $ra_duration
+								);
+								?>
+							</dd>
+						</div>
+					<?php endif; ?>
+
+					<div class="tour-facts__item">
+						<dt><?php esc_html_e( 'Điểm đến', 'realistic-asia' ); ?></dt>
+						<dd><?php echo esc_html( $ra_dest_label ); ?></dd>
+					</div>
+
+					<?php if ( '' !== $ra_style_label ) : ?>
+						<div class="tour-facts__item">
+							<dt><?php esc_html_e( 'Phong cách', 'realistic-asia' ); ?></dt>
+							<dd><?php echo esc_html( $ra_style_label ); ?></dd>
+						</div>
+					<?php endif; ?>
+
+					<div class="tour-facts__item">
+						<dt><?php esc_html_e( 'Hình thức', 'realistic-asia' ); ?></dt>
+						<dd><?php esc_html_e( 'Tour riêng thiết kế theo yêu cầu', 'realistic-asia' ); ?></dd>
+					</div>
+				</dl>
+			</div>
+		</section>
 
 		<?php if ( get_the_content() ) : ?>
 			<section class="section">
@@ -203,7 +252,7 @@ while ( have_posts() ) :
 					<?php if ( $ra_traveller && ! is_wp_error( $ra_traveller ) ) : ?>
 						<ul class="chip-list">
 							<?php foreach ( $ra_traveller as $ra_term ) : ?>
-								<li class="chip"><?php echo esc_html( $ra_term->name ); ?></li>
+								<li class="chip"><?php echo esc_html( ra_translate_traveller_name( (string) $ra_term->slug, (string) $ra_term->name ) ); ?></li>
 							<?php endforeach; ?>
 						</ul>
 					<?php endif; ?>
@@ -257,6 +306,39 @@ while ( have_posts() ) :
 			get_template_part( 'template-parts/sections/reviews' );
 		}
 		?>
+
+		<?php
+		$ra_related = new WP_Query(
+			array(
+				'post_type'      => 'ra_tour',
+				'post_status'    => 'publish',
+				'posts_per_page' => 3,
+				'post__not_in'   => array( (int) $ra_id ),
+				'lang'           => ra_current_lang(),
+				'no_found_rows'  => true,
+				'orderby'        => 'menu_order date',
+				'order'          => 'ASC',
+			)
+		);
+		if ( $ra_related->have_posts() ) :
+			?>
+			<section class="section section--muted related">
+				<div class="container">
+					<div class="section__head">
+						<h2><?php esc_html_e( 'Hành trình tương tự', 'realistic-asia' ); ?></h2>
+					</div>
+					<div class="grid grid--3">
+						<?php
+						while ( $ra_related->have_posts() ) :
+							$ra_related->the_post();
+							get_template_part( 'template-parts/cards/tour', null, array( 'heading' => 'h3' ) );
+						endwhile;
+						wp_reset_postdata();
+						?>
+					</div>
+				</div>
+			</section>
+		<?php endif; ?>
 
 		<section class="section" id="lien-he">
 			<div class="container">

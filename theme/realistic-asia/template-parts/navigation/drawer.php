@@ -66,6 +66,22 @@ $ra_drawer_tours        = $ra_nav['tour_archive'];
 				</li>
 			<?php endif; ?>
 
+			<?php if ( ! empty( $ra_nav['experience_archive'] ) ) : ?>
+				<li>
+					<a href="<?php echo esc_url( $ra_nav['experience_archive'] ); ?>"<?php echo is_post_type_archive( 'ra_experience' ) ? ' aria-current="page"' : ''; ?>>
+						<?php esc_html_e( 'Trải nghiệm', 'realistic-asia' ); ?>
+					</a>
+				</li>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $ra_nav['responsible_url'] ) ) : ?>
+				<li>
+					<a href="<?php echo esc_url( $ra_nav['responsible_url'] ); ?>">
+						<?php esc_html_e( 'Du lịch có trách nhiệm', 'realistic-asia' ); ?>
+					</a>
+				</li>
+			<?php endif; ?>
+
 			<?php if ( $ra_nav['stories_id'] ) : ?>
 				<li>
 					<a href="<?php echo esc_url( $ra_nav['stories_url'] ); ?>"<?php echo is_home() ? ' aria-current="page"' : ''; ?>>

@@ -919,3 +919,81 @@ msgid "© %1$s %2$s · GPĐKKD: 0105415322"
 msgstr "© %1$s %2$s · Business License No.: 0105415322"
 
 
+
+msgid "15 điểm đến châu Á"
+msgstr "15 Asian destinations"
+
+msgid "Cam kết bền vững"
+msgstr "Sustainable commitment"
+
+msgid "Chuyên gia bản địa từ 2011"
+msgstr "Local specialists since 2011"
+
+msgid "Góc nhìn chuyên gia"
+msgstr "Expert perspectives"
+
+msgid "Hành trình thiết kế riêng"
+msgstr "100% tailor-made journeys"
+
+msgid "Hành trình tương tự"
+msgstr "Similar journeys"
+
+msgid "Hình thức"
+msgstr "Trip format"
+
+msgid "Khám phá thêm"
+msgstr "Explore more"
+
+msgid "Khám phá điểm đến"
+msgstr "Explore destinations"
+
+msgid "Kết nối trực tiếp cùng nghệ nhân, đầu bếp và cộng đồng bản địa thay vì lịch trình đại trà."
+msgstr "Direct connections with local artisans, chefs, and communities beyond mass itineraries."
+
+msgid "Lịch trình gợi ý"
+msgstr "Curated itineraries"
+
+msgid "Mọi lịch trình được xây dựng theo nhịp đi, sở thích và quỹ thời gian của riêng bạn."
+msgstr "Every itinerary is crafted around your pace, interests, and schedule."
+
+msgid "Nhịp đi của riêng bạn"
+msgstr "Your own pace"
+
+msgid "Tour riêng thiết kế theo yêu cầu"
+msgstr "Private tailor-made journey"
+
+msgid "Trải nghiệm bản địa"
+msgstr "Local experience"
+
+msgid "Trải nghiệm chọn lọc"
+msgstr "Curated experiences"
+
+msgid "Trải nghiệm địa phương thật"
+msgstr "Authentic local immersion"
+
+msgid "Tóm tắt hành trình"
+msgstr "Journey summary"
+
+msgid "Từ Việt Nam, Thái Lan, Campuchia, Lào đến Nhật Bản và Bali — mỗi vùng đất là một nhịp sống riêng."
+msgstr "From Vietnam, Thailand, Cambodia, and Laos to Japan and Bali — each destination carries its own rhythm."
+
+msgid "Vì sao chọn Realistic Asia"
+msgstr "Why Realistic Asia"
+
+msgid "Văn phòng trực tiếp tại Hà Nội, Bangkok, Siem Reap và Luang Prabang khắp 15 điểm đến châu Á."
+msgstr "Direct offices in Hanoi, Bangkok, Siem Reap, and Luang Prabang across 15 Asian destinations."
+
+msgid "Văn phòng tại Hà Nội · Bangkok · Siem Reap · Luang Prabang"
+msgstr "Offices in Hanoi · Bangkok · Siem Reap · Luang Prabang"
+
+msgid "Xem lịch trình"
+msgstr "View itinerary"
+
+msgid "Điểm đến nổi bật"
+msgstr "Featured destinations"
+
+msgid "Đọc bài viết"
+msgstr "Read story"
+
+msgid "Ưu tiên nhà cung cấp địa phương, bảo tồn văn hóa và đồng hành cùng các dự án cộng đồng."
+msgstr "Prioritising locally-owned suppliers, cultural preservation, and community projects."

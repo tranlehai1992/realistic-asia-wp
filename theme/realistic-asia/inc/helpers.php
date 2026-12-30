@@ -176,7 +176,133 @@ function ra_destination_search_term( int $destination_id ): string {
 }
 
 /**
- * Cached navigation data shared between desktop mega menu and mobile drawer.
+ * Translate travel style display labels into natural Vietnamese on VI views.
+ *
+ * Taxonomies remain shared across languages so archive URLs stay stable, while
+ * visitors on the Vietnamese site read natural Vietnamese labels instead of
+ * English taxonomy slugs.
+ *
+ * @param string $slug     Term slug.
+ * @param string $fallback Default term name.
+ */
+function ra_translate_style_name( string $slug, string $fallback ): string {
+	if ( 'vi' !== ra_current_lang() ) {
+		return $fallback;
+	}
+
+	$map = array(
+		'adventure'           => 'Khám phá & Vận động',
+		'beach'               => 'Nghỉ dưỡng biển',
+		'culinary'            => 'Ẩm thực bản địa',
+		'culture-and-history' => 'Văn hóa & Lịch sử',
+		'family'              => 'Du lịch gia đình',
+		'local-immersion'     => 'Trải nghiệm bản địa',
+		'luxury'              => 'Nghỉ dưỡng cao cấp',
+		'mice'                => 'MICE & Doanh nghiệp',
+		'romantic'            => 'Lãng mạn & Tuần trăng mật',
+		'slow-travel'         => 'Du lịch chậm',
+		'sustainable-tours'   => 'Du lịch bền vững',
+		'wellness'            => 'Chăm sóc sức khỏe',
+	);
+
+	return $map[ $slug ] ?? $fallback;
+}
+
+/**
+ * Translate duration bucket display labels for EN views.
+ *
+ * @param string $slug     Term slug.
+ * @param string $fallback Default term name.
+ */
+function ra_translate_duration_name( string $slug, string $fallback ): string {
+	if ( 'en' !== ra_current_lang() ) {
+		return $fallback;
+	}
+
+	$map = array(
+		'1-5-ngay'     => '1–5 days',
+		'6-10-ngay'    => '6–10 days',
+		'tren-10-ngay' => 'Over 10 days',
+	);
+
+	return $map[ $slug ] ?? $fallback;
+}
+
+/**
+ * Resolve a scannable destination badge label for a tour card.
+ *
+ * @param int $tour_id Tour post ID.
+ */
+function ra_tour_destination_label( int $tour_id ): string {
+	$title   = mb_strtolower( (string) get_the_title( $tour_id ), 'UTF-8' );
+	$is_vi   = ( 'vi' === ra_current_lang() );
+	$matches = array(
+		'đông dương' => $is_vi ? 'Đông Dương' : 'Indochina',
+		'indochina'  => $is_vi ? 'Đông Dương' : 'Indochina',
+		'mekong'     => $is_vi ? 'Việt Nam & Campuchia' : 'Vietnam & Cambodia',
+		'việt nam và bali' => $is_vi ? 'Việt Nam & Bali' : 'Vietnam & Bali',
+		'vietnam and bali' => $is_vi ? 'Việt Nam & Bali' : 'Vietnam & Bali',
+		'việt nam'   => $is_vi ? 'Việt Nam' : 'Vietnam',
+		'vietnam'    => $is_vi ? 'Việt Nam' : 'Vietnam',
+		'thái lan'   => $is_vi ? 'Thái Lan' : 'Thailand',
+		'thailand'   => $is_vi ? 'Thái Lan' : 'Thailand',
+		'campuchia'  => $is_vi ? 'Campuchia' : 'Cambodia',
+		'cambodia'   => $is_vi ? 'Campuchia' : 'Cambodia',
+		'lào'        => $is_vi ? 'Lào' : 'Laos',
+		'laos'       => $is_vi ? 'Lào' : 'Laos',
+		'bali'       => 'Bali (Indonesia)',
+		'nhật bản'   => $is_vi ? 'Nhật Bản' : 'Japan',
+		'japan'      => $is_vi ? 'Nhật Bản' : 'Japan',
+		'hàn quốc'   => $is_vi ? 'Hàn Quốc' : 'South Korea',
+		'korea'      => $is_vi ? 'Hàn Quốc' : 'South Korea',
+		'trung quốc' => $is_vi ? 'Trung Quốc' : 'China',
+		'china'      => $is_vi ? 'Trung Quốc' : 'China',
+		'sri lanka'  => 'Sri Lanka',
+		'ấn độ'      => $is_vi ? 'Ấn Độ' : 'India',
+		'india'      => $is_vi ? 'Ấn Độ' : 'India',
+		'myanmar'    => 'Myanmar',
+		'nepal'      => 'Nepal',
+		'malaysia'   => 'Malaysia',
+		'singapore'  => 'Singapore',
+		'philippines'=> 'Philippines',
+	);
+
+	foreach ( $matches as $needle => $label ) {
+		if ( false !== mb_strpos( $title, $needle ) ) {
+			return $label;
+		}
+	}
+
+	return $is_vi ? 'Châu Á' : 'Asia';
+}
+
+/**
+ * Translate traveller-type taxonomy labels into natural Vietnamese on VI views.
+ *
+ * @param string $slug     Term slug.
+ * @param string $fallback Default term name.
+ */
+function ra_translate_traveller_name( string $slug, string $fallback ): string {
+	if ( 'vi' !== ra_current_lang() ) {
+		return $fallback;
+	}
+
+	$map = array(
+		'couple'      => 'Cặp đôi',
+		'family-kids' => 'Gia đình có trẻ nhỏ',
+		'family'      => 'Gia đình',
+		'lgbt'        => 'LGBT+',
+		'senior'      => 'Người lớn tuổi',
+		'solo'        => 'Đi một mình',
+		'youth'       => 'Giới trẻ',
+		'group'       => 'Nhóm bạn',
+	);
+
+	return $map[ $slug ] ?? $fallback;
+}
+
+/**
+ * Cached navigation data shared between desktop mega menu, mobile drawer, and footer.
  *
  * Eliminates duplicate destination, travel-style, and page queries that
  * previously ran twice on every single page load.
@@ -204,15 +330,31 @@ function ra_get_nav_data(): array {
 			'post_type'              => 'ra_destination',
 			'posts_per_page'         => 15,
 			'post_status'            => 'publish',
-			'orderby'                => 'title',
+			'orderby'                => 'menu_order title',
 			'order'                  => 'ASC',
-			'lang'                   => '',
-			'ra_untranslated_ok'     => true,
+			'lang'                   => $lang,
 			'no_found_rows'          => true,
 			'update_post_meta_cache' => false,
 			'update_post_term_cache' => false,
 		)
 	);
+
+	if ( empty( $destinations_raw ) ) {
+		$destinations_raw = get_posts(
+			array(
+				'post_type'              => 'ra_destination',
+				'posts_per_page'         => 15,
+				'post_status'            => 'publish',
+				'orderby'                => 'menu_order title',
+				'order'                  => 'ASC',
+				'lang'                   => '',
+				'ra_untranslated_ok'     => true,
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+			)
+		);
+	}
 
 	$destinations = array();
 	foreach ( $destinations_raw as $dest ) {
@@ -229,7 +371,7 @@ function ra_get_nav_data(): array {
 		array(
 			'taxonomy'   => 'ra_travel_style',
 			'hide_empty' => true,
-			'number'     => 8,
+			'number'     => 10,
 			'lang'       => '',
 		)
 	);
@@ -240,7 +382,7 @@ function ra_get_nav_data(): array {
 			$link = get_term_link( $style );
 			if ( ! is_wp_error( $link ) ) {
 				$styles[] = array(
-					'name' => (string) $style->name,
+					'name' => ra_translate_style_name( (string) $style->slug, (string) $style->name ),
 					'slug' => (string) $style->slug,
 					'url'  => (string) $link,
 				);
@@ -264,6 +406,9 @@ function ra_get_nav_data(): array {
 		'styles'             => $styles,
 		'tour_archive'       => (string) ( get_post_type_archive_link( 'ra_tour' ) ?: '' ),
 		'dest_archive'       => (string) ( get_post_type_archive_link( 'ra_destination' ) ?: '' ),
+		'experience_archive' => (string) ( get_post_type_archive_link( 'ra_experience' ) ?: '' ),
+		'project_archive'    => (string) ( get_post_type_archive_link( 'ra_project' ) ?: '' ),
+		'responsible_url'    => ra_get_page_url( 'du-lich-co-trach-nhiem', '/du-lich-co-trach-nhiem/' ),
 		'stories_id'         => $stories_id,
 		'stories_title'      => $stories_id ? (string) get_post_field( 'post_title', $stories_id ) : '',
 		'stories_url'        => $stories_id ? (string) get_permalink( $stories_id ) : '',
@@ -290,6 +435,12 @@ function ra_get_nav_data(): array {
  */
 function ra_get_home_hero_image_id(): int {
 	$front_id = (int) get_option( 'page_on_front' );
+	if ( $front_id && function_exists( 'pll_get_post' ) ) {
+		$translated = pll_get_post( $front_id, ra_current_lang() );
+		if ( $translated && has_post_thumbnail( (int) $translated ) ) {
+			return (int) get_post_thumbnail_id( (int) $translated );
+		}
+	}
 	if ( $front_id && has_post_thumbnail( $front_id ) ) {
 		return (int) get_post_thumbnail_id( $front_id );
 	}
@@ -306,12 +457,11 @@ function ra_get_home_hero_image_id(): int {
 			'posts_per_page'         => 1,
 			'post_status'            => 'publish',
 			'orderby'                => 'menu_order title',
-			'order'                  => 'DESC',
+			'order'                  => 'ASC',
 			'fields'                 => 'ids',
 			'no_found_rows'          => true,
 			'update_post_term_cache' => false,
 			'lang'                   => '',
-			'ra_untranslated_ok'     => true,
 			'meta_query'             => array(
 				array( 'key' => '_thumbnail_id', 'compare' => 'EXISTS' ),
 			),
@@ -355,7 +505,7 @@ function ra_get_tour_filter_options(): array {
 		foreach ( $durations_raw as $term ) {
 			$durations[] = array(
 				'slug' => (string) $term->slug,
-				'name' => (string) $term->name,
+				'name' => ra_translate_duration_name( (string) $term->slug, (string) $term->name ),
 			);
 		}
 	}
@@ -372,7 +522,7 @@ function ra_get_tour_filter_options(): array {
 		foreach ( $styles_raw as $term ) {
 			$styles[] = array(
 				'slug' => (string) $term->slug,
-				'name' => (string) $term->name,
+				'name' => ra_translate_style_name( (string) $term->slug, (string) $term->name ),
 			);
 		}
 	}
@@ -430,6 +580,13 @@ function ra_icon( string $name, string $class = 'ra-icon' ): string {
 		'clock'        => '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
 		'map-pin'      => '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
 		'arrow-right'  => '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+		'compass'      => '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+		'globe'        => '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+		'leaf'         => '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+		'shield-check' => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+		'users'        => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+		'calendar'     => '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+		'route'        => '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
 	);
 
 	if ( ! isset( $paths[ $name ] ) ) {
@@ -437,7 +594,7 @@ function ra_icon( string $name, string $class = 'ra-icon' ): string {
 	}
 
 	return sprintf(
-		'<svg class="%s" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>',
+		'<svg class="%s" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>',
 		esc_attr( $class ),
 		$paths[ $name ]
 	);

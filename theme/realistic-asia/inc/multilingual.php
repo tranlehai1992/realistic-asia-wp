@@ -43,25 +43,29 @@ function ra_show_untranslated_in_archives( WP_Query $query ): void {
 		return;
 	}
 
+	if ( $query->is_post_type_archive( 'ra_destination' ) ) {
+		$query->set( 'orderby', 'menu_order title' );
+		$query->set( 'order', 'ASC' );
+		$query->set( 'posts_per_page', 15 );
+		return;
+	}
+
 	if ( ! ra_translation_fallback_active() ) {
 		return;
 	}
 
-	$applies = $query->is_post_type_archive( array( 'ra_tour', 'ra_destination', 'ra_experience', 'ra_project', 'ra_job' ) )
+	$applies = $query->is_post_type_archive( array( 'ra_tour', 'ra_job' ) )
 		|| $query->is_tax( array( 'ra_travel_style', 'ra_region', 'ra_duration', 'ra_traveller_type', 'ra_experience_theme' ) )
 		|| $query->is_category();
 
-	// Note: the static posts page and search run their own queries, in
-	// home.php and search.php. Polylang narrows the main query for both before
-	// a theme hook can reach it.
+	// Destinations, experiences, and projects have complete VI/EN pairs so they
+	// remain cleanly scoped to the active language. Tours, jobs, and shared
+	// taxonomies keep the untranslated fallback while the backlog clears.
 
 	if ( ! $applies ) {
 		return;
 	}
 
-	// An empty lang tells Polylang not to filter by language. This works for
-	// post type and taxonomy archives; the static posts page needs its own
-	// query in home.php, because Polylang has already narrowed that one.
 	$query->set( 'lang', '' );
 	$query->set( 'ra_untranslated_ok', true );
 }

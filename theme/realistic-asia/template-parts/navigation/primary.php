@@ -93,6 +93,14 @@ $ra_dest_archive = $ra_nav['dest_archive'];
 			</li>
 		<?php endif; ?>
 
+		<?php if ( ! empty( $ra_nav['experience_archive'] ) ) : ?>
+			<li class="nav-primary__item">
+				<a href="<?php echo esc_url( $ra_nav['experience_archive'] ); ?>"<?php echo is_post_type_archive( 'ra_experience' ) ? ' aria-current="page"' : ''; ?>>
+					<?php esc_html_e( 'Trải nghiệm', 'realistic-asia' ); ?>
+				</a>
+			</li>
+		<?php endif; ?>
+
 		<?php if ( $ra_nav['stories_id'] ) : ?>
 			<li class="nav-primary__item">
 				<a href="<?php echo esc_url( $ra_nav['stories_url'] ); ?>"<?php echo is_home() ? ' aria-current="page"' : ''; ?>>

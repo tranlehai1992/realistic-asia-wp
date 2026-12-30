@@ -1,19 +1,13 @@
 <?php
 /**
- * Blog card.
+ * Blog / Travel Story card.
  *
  * @package RealisticAsia
  */
 
 declare( strict_types = 1 );
 
-/*
- * Heading level follows context: h3 under a section h2 on the homepage, h2 when
- * the card grid sits directly under the page h1 on an archive. Skipping a level
- * breaks the document outline for screen reader users.
- */
-$ra_heading = in_array( $args['heading'] ?? '', array( 'h2', 'h3', 'h4' ), true ) ? $args['heading'] : 'h3';
-
+$ra_heading    = in_array( $args['heading'] ?? '', array( 'h2', 'h3', 'h4' ), true ) ? $args['heading'] : 'h3';
 $ra_categories = get_the_category();
 ?>
 <article class="card">
@@ -26,9 +20,14 @@ $ra_categories = get_the_category();
 	<?php endif; ?>
 
 	<div class="card__body">
-		<?php if ( $ra_categories ) : ?>
-			<p class="eyebrow"><?php echo esc_html( $ra_categories[0]->name ); ?></p>
-		<?php endif; ?>
+		<div class="card__meta-row">
+			<?php if ( $ra_categories ) : ?>
+				<span class="eyebrow"><?php echo esc_html( $ra_categories[0]->name ); ?></span>
+			<?php endif; ?>
+			<time class="card__date" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
+				<?php echo esc_html( get_the_date() ); ?>
+			</time>
+		</div>
 
 		<?php ra_untranslated_badge(); ?>
 
@@ -36,14 +35,15 @@ $ra_categories = get_the_category();
 			<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 		</<?php echo esc_html( $ra_heading ); ?>>
 
-		<p class="card__meta">
-			<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
-				<?php echo esc_html( get_the_date() ); ?>
-			</time>
-		</p>
-
 		<?php if ( has_excerpt() ) : ?>
-			<p class="card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 22 ) ); ?></p>
+			<p class="card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
 		<?php endif; ?>
+
+		<div class="card__footer">
+			<a class="card__action" href="<?php the_permalink(); ?>">
+				<?php esc_html_e( 'Đọc bài viết', 'realistic-asia' ); ?>
+				<?php echo ra_icon( 'arrow-right', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
+			</a>
+		</div>
 	</div>
 </article>
