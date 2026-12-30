@@ -13,6 +13,11 @@ declare( strict_types = 1 );
 			<div>
 				<p class="site-footer__heading"><?php bloginfo( 'name' ); ?></p>
 				<p><?php esc_html_e( 'Chuyên gia bản địa thiết kế những hành trình châu Á riêng biệt, có trách nhiệm và đáng nhớ.', 'realistic-asia' ); ?></p>
+				<ul class="site-footer__list">
+					<li><a href="tel:+84977860338">+84-977-860-338</a></li>
+					<li><a href="mailto:enquiry@realisticasia.com">enquiry@realisticasia.com</a></li>
+					<li><?php esc_html_e( '51 Galaxy 4, Galaxy Tố Hữu, Hà Đông, Hà Nội', 'realistic-asia' ); ?></li>
+				</ul>
 			</div>
 
 			<?php if ( has_nav_menu( 'footer' ) ) : ?>
@@ -52,7 +57,7 @@ declare( strict_types = 1 );
 			<?php
 			printf(
 				/* translators: 1: year, 2: site name. */
-				esc_html__( '© %1$s %2$s', 'realistic-asia' ),
+				esc_html__( '© %1$s %2$s · GPĐKKD: 0105415322', 'realistic-asia' ),
 				esc_html( (string) gmdate( 'Y' ) ),
 				esc_html( get_bloginfo( 'name' ) )
 			);

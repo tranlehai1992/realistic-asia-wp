@@ -58,6 +58,30 @@ $ra_posts = new WP_Query(
  * control it from WordPress, falling back deterministically (cached, no SQL
  * ORDER BY RAND()) to a destination image outside the first 6 cards.
  */
+$ra_experiences = new WP_Query(
+	array(
+		'post_type'              => 'ra_experience',
+		'posts_per_page'         => 6,
+		'post_status'            => 'publish',
+		'no_found_rows'          => true,
+		'update_post_term_cache' => false,
+		'lang'                   => '',
+		'ra_untranslated_ok'     => true,
+	)
+);
+
+$ra_projects = new WP_Query(
+	array(
+		'post_type'              => 'ra_project',
+		'posts_per_page'         => 3,
+		'post_status'            => 'publish',
+		'no_found_rows'          => true,
+		'update_post_term_cache' => false,
+		'lang'                   => '',
+		'ra_untranslated_ok'     => true,
+	)
+);
+
 $ra_hero_image = ra_get_home_hero_image_id();
 $ra_nav        = ra_get_nav_data();
 $ra_styles     = $ra_nav['styles'];
@@ -153,8 +177,36 @@ $ra_styles     = $ra_nav['styles'];
 		</section>
 	<?php endif; ?>
 
-	<?php if ( $ra_styles ) : ?>
+	<?php if ( $ra_experiences->have_posts() ) : ?>
 		<section class="section">
+			<div class="container">
+				<div class="section__head">
+					<div>
+						<h2><?php esc_html_e( 'Trải nghiệm bản địa độc quyền', 'realistic-asia' ); ?></h2>
+						<p class="lead"><?php esc_html_e( 'Những cuộc gặp gỡ thật cùng nghệ nhân, đầu bếp và cộng đồng bản địa mà bạn khó tìm thấy ở lịch trình đại trà.', 'realistic-asia' ); ?></p>
+					</div>
+					<?php if ( get_post_type_archive_link( 'ra_experience' ) ) : ?>
+						<a class="section__more" href="<?php echo esc_url( (string) get_post_type_archive_link( 'ra_experience' ) ); ?>">
+							<?php esc_html_e( 'Xem tất cả trải nghiệm', 'realistic-asia' ); ?>
+							<?php echo ra_icon( 'arrow-right', 'ra-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
+						</a>
+					<?php endif; ?>
+				</div>
+				<div class="grid grid--3">
+					<?php
+					while ( $ra_experiences->have_posts() ) :
+						$ra_experiences->the_post();
+						get_template_part( 'template-parts/cards/generic' );
+					endwhile;
+					wp_reset_postdata();
+					?>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( $ra_styles ) : ?>
+		<section class="section section--muted">
 			<div class="container">
 				<h2><?php esc_html_e( 'Khám phá theo phong cách', 'realistic-asia' ); ?></h2>
 				<ul class="chip-list">
@@ -166,6 +218,32 @@ $ra_styles     = $ra_nav['styles'];
 						</li>
 					<?php endforeach; ?>
 				</ul>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( $ra_projects->have_posts() ) : ?>
+		<section class="section">
+			<div class="container">
+				<div class="section__head">
+					<div>
+						<h2><?php esc_html_e( 'Du lịch có trách nhiệm', 'realistic-asia' ); ?></h2>
+						<p class="lead"><?php esc_html_e( 'Các dự án cộng đồng và bảo tồn môi trường chúng tôi trực tiếp đồng hành tại điểm đến.', 'realistic-asia' ); ?></p>
+					</div>
+					<a class="section__more" href="<?php echo esc_url( ra_get_page_url( 'du-lich-co-trach-nhiem', '/du-lich-co-trach-nhiem/' ) ); ?>">
+						<?php esc_html_e( 'Tìm hiểu thêm', 'realistic-asia' ); ?>
+						<?php echo ra_icon( 'arrow-right', 'ra-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
+					</a>
+				</div>
+				<div class="grid grid--3">
+					<?php
+					while ( $ra_projects->have_posts() ) :
+						$ra_projects->the_post();
+						get_template_part( 'template-parts/cards/generic' );
+					endwhile;
+					wp_reset_postdata();
+					?>
+				</div>
 			</div>
 		</section>
 	<?php endif; ?>

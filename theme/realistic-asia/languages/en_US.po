@@ -886,3 +886,36 @@ msgstr "View all stories"
 msgid "Số ngày"
 msgstr "Duration"
 
+#: front-page.php
+msgid "Trải nghiệm bản địa độc quyền"
+msgstr "Exclusive Local Experiences"
+
+#: front-page.php
+msgid "Những cuộc gặp gỡ thật cùng nghệ nhân, đầu bếp và cộng đồng bản địa mà bạn khó tìm thấy ở lịch trình đại trà."
+msgstr "Authentic encounters with artisans, chefs, and local communities far beyond standard itineraries."
+
+#: front-page.php
+msgid "Xem tất cả trải nghiệm"
+msgstr "View all experiences"
+
+#: front-page.php
+msgid "Du lịch có trách nhiệm"
+msgstr "Responsible Travel"
+
+#: front-page.php
+msgid "Các dự án cộng đồng và bảo tồn môi trường chúng tôi trực tiếp đồng hành tại điểm đến."
+msgstr "Community and conservation initiatives we actively support across our destinations."
+
+#: front-page.php
+msgid "Tìm hiểu thêm"
+msgstr "Learn more"
+
+#: footer.php
+msgid "51 Galaxy 4, Galaxy Tố Hữu, Hà Đông, Hà Nội"
+msgstr "51 Galaxy 4, Galaxy To Huu, Ha Dong, Hanoi"
+
+#: footer.php
+msgid "© %1$s %2$s · GPĐKKD: 0105415322"
+msgstr "© %1$s %2$s · Business License No.: 0105415322"
+
+
