@@ -22,7 +22,7 @@ $ra_styles   = get_the_terms( $ra_id, 'ra_travel_style' );
 	<?php if ( has_post_thumbnail() ) : ?>
 		<div class="card__media">
 			<a href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-				<?php the_post_thumbnail( 'ra-card', array( 'loading' => 'lazy' ) ); ?>
+				<?php ra_card_thumbnail(); ?>
 			</a>
 		</div>
 	<?php endif; ?>

@@ -50,7 +50,7 @@ add_action( 'init', 'ra_register_enquiry_post_type' );
  */
 function ra_enquiry_redirect_url( string $state ): string {
 	$referer = wp_get_referer();
-	$target  = $referer ? remove_query_arg( 'enquiry', $referer ) : home_url( '/lien-he/' );
+	$target  = $referer ? remove_query_arg( 'enquiry', $referer ) : ra_get_page_url( 'lien-he', '/lien-he/' );
 
 	return add_query_arg( 'enquiry', $state, $target ) . '#enquiry-status';
 }

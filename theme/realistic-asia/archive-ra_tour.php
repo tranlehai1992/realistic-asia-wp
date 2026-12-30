@@ -86,16 +86,20 @@ if ( $ra_tax_query ) {
 if ( '' !== $ra_destination ) {
 	$ra_destination_post = get_posts(
 		array(
-			'post_type'      => 'ra_destination',
-			'name'           => $ra_destination,
-			'posts_per_page' => 1,
-			'post_status'    => 'publish',
-			'lang'           => '',
+			'post_type'              => 'ra_destination',
+			'name'                   => $ra_destination,
+			'posts_per_page'         => 1,
+			'post_status'            => 'publish',
+			'fields'                 => 'ids',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+			'lang'                   => '',
 		)
 	);
 
 	if ( $ra_destination_post ) {
-		$ra_args['s'] = get_the_title( $ra_destination_post[0] );
+		$ra_args['s'] = ra_destination_search_term( (int) $ra_destination_post[0] );
 	} else {
 		$ra_bad_filter = true;
 	}

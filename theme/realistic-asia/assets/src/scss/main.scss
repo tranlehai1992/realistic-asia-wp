@@ -294,7 +294,7 @@ a:hover {
 	border-bottom: 1px solid var(--border);
 	position: sticky;
 	top: 0;
-	z-index: 100;
+	z-index: 20;
 }
 
 .site-header__inner {
@@ -407,6 +407,7 @@ a:hover {
 	flex-wrap: wrap;
 	gap: var(--space-sm);
 	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
 	color: var(--stone-muted);
 	margin: 0;
 }
@@ -724,8 +725,23 @@ a:hover {
 	padding-bottom: var(--space-md);
 }
 
-.faq__panel[hidden] {
+.faq__panel[hidden],
+.js .faq__panel:not([data-ready]) {
 	display: none;
+}
+
+.ra-icon,
+.nav-icon-button__icon {
+	display: block;
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+}
+
+// Defer layout/paint of long below-the-fold itinerary blocks on 15-20 day tours.
+.itinerary__day {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 260px;
 }
 
 /* -------------------------------------------------------------------------
@@ -905,6 +921,63 @@ a:hover {
 	height: 1px;
 	overflow: hidden;
 	margin: 0;
+}
+
+// Section header links, interactive style chips, and tabular numerals.
+.section__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-sm) var(--space-lg);
+	margin-bottom: var(--space-lg);
+
+	h2 {
+		margin-bottom: var(--space-xs);
+	}
+
+	.lead {
+		margin-bottom: 0;
+	}
+}
+
+.section__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	font-size: 0.875rem;
+	font-weight: 700;
+	color: var(--forest);
+	text-decoration: none;
+}
+
+.section__more:hover {
+	color: var(--clay);
+}
+
+.chip--link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 10px 16px;
+	font-weight: 600;
+	color: var(--forest-deep);
+	text-decoration: none;
+	transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.chip--link:hover,
+.chip--link:focus-visible {
+	background: var(--forest-soft);
+	border-color: var(--forest);
+	color: var(--forest-deep);
+}
+
+.results-count,
+.page-numbers,
+.itinerary__label {
+	font-variant-numeric: tabular-nums;
 }
 
 /* -------------------------------------------------------------------------

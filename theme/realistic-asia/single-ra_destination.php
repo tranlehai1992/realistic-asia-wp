@@ -18,6 +18,7 @@ while ( have_posts() ) :
 
 	$ra_destination_id = (int) get_the_ID();
 	$ra_destination    = get_the_title();
+	$ra_dest_slug      = (string) get_post_field( 'post_name', $ra_destination_id );
 
 	/*
 	 * Tours are related to destinations by name in the imported content rather
@@ -29,17 +30,18 @@ while ( have_posts() ) :
 			'post_type'          => 'ra_tour',
 			'post_status'        => 'publish',
 			'posts_per_page'     => 6,
-			's'                  => $ra_destination,
+			's'                  => ra_destination_search_term( $ra_destination_id ),
 			'lang'               => '',
 			'ra_untranslated_ok' => true,
 			'no_found_rows'      => false,
 		)
 	);
 	?>
+	<main id="main" class="site-main" tabindex="-1">
 	<article class="entry">
 		<?php if ( has_post_thumbnail() ) : ?>
 			<header class="hero">
-				<div class="hero__media"><?php the_post_thumbnail( 'ra-hero', array( 'fetchpriority' => 'high' ) ); ?></div>
+				<div class="hero__media"><?php ra_hero_thumbnail(); ?></div>
 				<div class="container hero__inner">
 					<h1 class="hero__title"><?php the_title(); ?></h1>
 					<?php if ( has_excerpt() ) : ?>
@@ -51,105 +53,103 @@ while ( have_posts() ) :
 
 		<?php get_template_part( 'template-parts/global/breadcrumb' ); ?>
 
-		<main id="main" class="site-main" tabindex="-1">
-			<div class="container">
-				<?php if ( ! has_post_thumbnail() ) : ?>
-					<h1><?php the_title(); ?></h1>
-				<?php endif; ?>
+		<div class="container">
+			<?php if ( ! has_post_thumbnail() ) : ?>
+				<h1><?php the_title(); ?></h1>
+			<?php endif; ?>
 
-				<?php if ( has_excerpt() && has_post_thumbnail() ) : ?>
-					<p class="lead"><?php echo esc_html( get_the_excerpt() ); ?></p>
-				<?php endif; ?>
-			</div>
+			<?php if ( has_excerpt() && ! has_post_thumbnail() ) : ?>
+				<p class="lead"><?php echo esc_html( get_the_excerpt() ); ?></p>
+			<?php endif; ?>
+		</div>
 
-			<?php if ( $ra_related_tours->have_posts() ) : ?>
-				<section class="section section--muted">
-					<div class="container">
-						<h2>
-							<?php
-							printf(
-								/* translators: %s: destination name. */
-								esc_html__( 'Hành trình tại %s', 'realistic-asia' ),
-								esc_html( $ra_destination )
-							);
-							?>
-						</h2>
-
-						<div class="grid grid--3">
-							<?php
-							while ( $ra_related_tours->have_posts() ) :
-								$ra_related_tours->the_post();
-								get_template_part( 'template-parts/cards/tour', null, array( 'heading' => 'h3' ) );
-							endwhile;
-							wp_reset_postdata();
-							?>
-						</div>
-
+		<?php if ( $ra_related_tours->have_posts() ) : ?>
+			<section class="section section--muted">
+				<div class="container">
+					<h2>
 						<?php
-						$ra_archive = get_post_type_archive_link( 'ra_tour' );
-						if ( $ra_archive && $ra_related_tours->found_posts > 6 ) :
-							?>
-							<p class="section__action">
-								<a class="button button--secondary" href="<?php echo esc_url( add_query_arg( 's', rawurlencode( $ra_destination ), $ra_archive ) ); ?>">
-									<?php
-									printf(
-										/* translators: %d: total number of tours. */
-										esc_html__( 'Xem tất cả %d hành trình', 'realistic-asia' ),
-										(int) $ra_related_tours->found_posts
-									);
-									?>
-								</a>
-							</p>
-						<?php endif; ?>
-					</div>
-				</section>
-			<?php endif; ?>
-
-
-			<div class="container section">
-				<div class="prose"><?php the_content(); ?></div>
-			</div>
-
-			<?php
-			$ra_highlights = ra_get_group( 'ra_highlights', $ra_destination_id );
-			if ( $ra_highlights ) :
-				?>
-				<section class="section">
-					<div class="container">
-						<h2><?php esc_html_e( 'Điểm nhấn', 'realistic-asia' ); ?></h2>
-						<div class="grid grid--3">
-							<?php foreach ( $ra_highlights as $ra_item ) : ?>
-								<div class="highlight">
-									<h3><?php echo esc_html( $ra_item['title'] ?? '' ); ?></h3>
-									<?php if ( ! empty( $ra_item['text'] ) ) : ?>
-										<p><?php echo esc_html( $ra_item['text'] ); ?></p>
-									<?php endif; ?>
-								</div>
-							<?php endforeach; ?>
-						</div>
-					</div>
-				</section>
-			<?php endif; ?>
-
-			<?php get_template_part( 'template-parts/global/faq' ); ?>
-
-			<div class="container section">
-				<?php
-				get_template_part(
-					'template-parts/global/cta',
-					null,
-					array(
-						'title' => sprintf(
+						printf(
 							/* translators: %s: destination name. */
-							__( 'Muốn đi %s theo cách của bạn?', 'realistic-asia' ),
-							$ra_destination
-						),
-					)
-				);
-				?>
-			</div>
-		</main>
+							esc_html__( 'Hành trình tại %s', 'realistic-asia' ),
+							esc_html( $ra_destination )
+						);
+						?>
+					</h2>
+
+					<div class="grid grid--3">
+						<?php
+						while ( $ra_related_tours->have_posts() ) :
+							$ra_related_tours->the_post();
+							get_template_part( 'template-parts/cards/tour', null, array( 'heading' => 'h3' ) );
+						endwhile;
+						wp_reset_postdata();
+						?>
+					</div>
+
+					<?php
+					$ra_archive = get_post_type_archive_link( 'ra_tour' );
+					if ( $ra_archive && $ra_related_tours->found_posts > 6 ) :
+						?>
+						<p class="section__action">
+							<a class="button button--secondary" href="<?php echo esc_url( add_query_arg( 'diem-den', rawurlencode( $ra_dest_slug ), $ra_archive ) ); ?>">
+								<?php
+								printf(
+									/* translators: %d: total number of tours. */
+									esc_html__( 'Xem tất cả %d hành trình', 'realistic-asia' ),
+									(int) $ra_related_tours->found_posts
+								);
+								?>
+							</a>
+						</p>
+					<?php endif; ?>
+				</div>
+			</section>
+		<?php endif; ?>
+
+		<div class="container section">
+			<div class="prose"><?php the_content(); ?></div>
+		</div>
+
+		<?php
+		$ra_highlights = ra_get_group( 'ra_highlights', $ra_destination_id );
+		if ( $ra_highlights ) :
+			?>
+			<section class="section">
+				<div class="container">
+					<h2><?php esc_html_e( 'Điểm nhấn', 'realistic-asia' ); ?></h2>
+					<div class="grid grid--3">
+						<?php foreach ( $ra_highlights as $ra_item ) : ?>
+							<div class="highlight">
+								<h3><?php echo esc_html( $ra_item['title'] ?? '' ); ?></h3>
+								<?php if ( ! empty( $ra_item['text'] ) ) : ?>
+									<p><?php echo esc_html( $ra_item['text'] ); ?></p>
+								<?php endif; ?>
+							</div>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			</section>
+		<?php endif; ?>
+
+		<?php get_template_part( 'template-parts/global/faq' ); ?>
+
+		<div class="container section">
+			<?php
+			get_template_part(
+				'template-parts/global/cta',
+				null,
+				array(
+					'title' => sprintf(
+						/* translators: %s: destination name. */
+						__( 'Muốn đi %s theo cách của bạn?', 'realistic-asia' ),
+						$ra_destination
+					),
+				)
+			);
+			?>
+		</div>
 	</article>
+	</main>
 	<?php
 endwhile;
 

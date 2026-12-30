@@ -131,7 +131,7 @@ typography:
     fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
     fontSize: "20px"
     fontWeight: 700
-    lineHeight: 1.3
+    lineHeight: 1.38
     letterSpacing: "0"
   lead:
     fontFamily: "Be Vietnam Pro, system-ui, Segoe UI, sans-serif"
@@ -179,7 +179,7 @@ typography:
     fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
     fontSize: "38px"
     fontWeight: 700
-    lineHeight: 1.1
+    lineHeight: 1.38
     letterSpacing: "0"
   mobile-h2:
     fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
@@ -197,7 +197,7 @@ typography:
     fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
     fontSize: "19px"
     fontWeight: 700
-    lineHeight: 1.3
+    lineHeight: 1.38
     letterSpacing: "0"
 rounded:
   xs: "4px"

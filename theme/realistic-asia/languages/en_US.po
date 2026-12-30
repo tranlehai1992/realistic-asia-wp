@@ -869,3 +869,20 @@ msgstr "Remove"
 #: inc/meta-boxes/repeatable-group.php
 msgid "Bỏ ảnh"
 msgstr "Clear image"
+
+#: front-page.php
+msgid "Xem tất cả hành trình"
+msgstr "View all journeys"
+
+#: front-page.php
+msgid "Khám phá theo phong cách"
+msgstr "Explore by travel style"
+
+#: front-page.php
+msgid "Xem tất cả bài viết"
+msgstr "View all stories"
+
+#: inc/post-types/register.php
+msgid "Số ngày"
+msgstr "Duration"
+

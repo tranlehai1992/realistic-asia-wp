@@ -19,6 +19,15 @@ function ra_setup(): void {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'responsive-embeds' );
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 80,
+			'width'       => 280,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
 
 	add_theme_support(
 		'html5',
@@ -74,10 +83,32 @@ function ra_selectable_image_sizes( array $sizes ): array {
 add_filter( 'image_size_names_choose', 'ra_selectable_image_sizes' );
 
 /**
- * Remove the emoji script. It costs a request and this theme does not use it.
+ * Remove unused WordPress head bloat and scripts that add HTTP requests or
+ * expose metadata without serving this custom theme.
  */
 function ra_disable_emoji(): void {
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+	remove_action( 'admin_print_styles', 'print_emoji_styles' );
+	remove_action( 'wp_head', 'wp_generator' );
+	remove_action( 'wp_head', 'rsd_link' );
+	remove_action( 'wp_head', 'wlwmanifest_link' );
+	remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
+	remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+	remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
+	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
 }
 add_action( 'init', 'ra_disable_emoji' );
+
+/**
+ * Drop the legacy wp-embed script on the front end.
+ */
+function ra_disable_embeds_script(): void {
+	if ( ! is_admin() ) {
+		wp_deregister_script( 'wp-embed' );
+	}
+}
+add_action( 'wp_footer', 'ra_disable_embeds_script' );

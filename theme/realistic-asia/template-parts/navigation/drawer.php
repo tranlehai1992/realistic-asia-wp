@@ -11,22 +11,9 @@
 
 declare( strict_types = 1 );
 
-$ra_drawer_destinations = get_posts(
-	array(
-		'post_type'          => 'ra_destination',
-		'posts_per_page'     => 12,
-		'post_status'        => 'publish',
-		'orderby'            => 'title',
-		'order'              => 'ASC',
-		'lang'               => '',
-		'ra_untranslated_ok' => true,
-	)
-);
-
-$ra_drawer_tours   = get_post_type_archive_link( 'ra_tour' );
-$ra_drawer_stories = (int) get_option( 'page_for_posts' );
-$ra_drawer_about   = ra_find_page( 'gioi-thieu' );
-$ra_drawer_contact = ra_find_page( 'lien-he' );
+$ra_nav                 = ra_get_nav_data();
+$ra_drawer_destinations = $ra_nav['destinations'];
+$ra_drawer_tours        = $ra_nav['tour_archive'];
 ?>
 <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
 
@@ -42,7 +29,7 @@ $ra_drawer_contact = ra_find_page( 'lien-he' );
 		<span class="drawer__title"><?php esc_html_e( 'Menu', 'realistic-asia' ); ?></span>
 		<button type="button" class="drawer__close" data-drawer-close>
 			<span class="screen-reader-text"><?php esc_html_e( 'Đóng menu', 'realistic-asia' ); ?></span>
-			<span aria-hidden="true">×</span>
+			<?php echo ra_icon( 'x', 'ra-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 		</button>
 	</div>
 
@@ -61,8 +48,8 @@ $ra_drawer_contact = ra_find_page( 'lien-he' );
 				<ul class="drawer__list" id="drawer-destinations" hidden>
 					<?php foreach ( $ra_drawer_destinations as $ra_item ) : ?>
 						<li>
-							<a href="<?php echo esc_url( (string) get_permalink( $ra_item ) ); ?>">
-								<?php echo esc_html( get_the_title( $ra_item ) ); ?>
+							<a href="<?php echo esc_url( $ra_item['url'] ); ?>">
+								<?php echo esc_html( $ra_item['title'] ); ?>
 							</a>
 						</li>
 					<?php endforeach; ?>
@@ -79,18 +66,18 @@ $ra_drawer_contact = ra_find_page( 'lien-he' );
 				</li>
 			<?php endif; ?>
 
-			<?php if ( $ra_drawer_stories ) : ?>
+			<?php if ( $ra_nav['stories_id'] ) : ?>
 				<li>
-					<a href="<?php echo esc_url( (string) get_permalink( $ra_drawer_stories ) ); ?>"<?php echo is_home() ? ' aria-current="page"' : ''; ?>>
-						<?php echo esc_html( (string) get_post_field( 'post_title', $ra_drawer_stories ) ); ?>
+					<a href="<?php echo esc_url( $ra_nav['stories_url'] ); ?>"<?php echo is_home() ? ' aria-current="page"' : ''; ?>>
+						<?php echo esc_html( $ra_nav['stories_title'] ); ?>
 					</a>
 				</li>
 			<?php endif; ?>
 
-			<?php if ( $ra_drawer_about ) : ?>
+			<?php if ( $ra_nav['about_id'] ) : ?>
 				<li>
-					<a href="<?php echo esc_url( (string) get_permalink( $ra_drawer_about ) ); ?>"<?php echo is_page( $ra_drawer_about ) ? ' aria-current="page"' : ''; ?>>
-						<?php echo esc_html( (string) get_post_field( 'post_title', $ra_drawer_about ) ); ?>
+					<a href="<?php echo esc_url( $ra_nav['about_url'] ); ?>"<?php echo is_page( $ra_nav['about_id'] ) ? ' aria-current="page"' : ''; ?>>
+						<?php echo esc_html( $ra_nav['about_title'] ); ?>
 					</a>
 				</li>
 			<?php endif; ?>
@@ -98,8 +85,8 @@ $ra_drawer_contact = ra_find_page( 'lien-he' );
 	</nav>
 
 	<div class="drawer__foot">
-		<?php if ( $ra_drawer_contact ) : ?>
-			<a class="button button--primary button--block" href="<?php echo esc_url( (string) get_permalink( $ra_drawer_contact ) ); ?>">
+		<?php if ( $ra_nav['contact_id'] ) : ?>
+			<a class="button button--primary button--block" href="<?php echo esc_url( $ra_nav['contact_url'] ); ?>">
 				<?php esc_html_e( 'Thiết kế hành trình', 'realistic-asia' ); ?>
 			</a>
 		<?php endif; ?>

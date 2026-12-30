@@ -48,7 +48,7 @@ declare( strict_types = 1 );
 
 		<button type="button" class="search-overlay__close" data-search-close>
 			<span class="screen-reader-text"><?php esc_html_e( 'Đóng tìm kiếm', 'realistic-asia' ); ?></span>
-			<span aria-hidden="true">×</span>
+			<?php echo ra_icon( 'x', 'ra-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 		</button>
 	</div>
 </div>

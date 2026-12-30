@@ -37,7 +37,7 @@ while ( have_posts() ) :
 		<header class="hero">
 			<?php if ( has_post_thumbnail() ) : ?>
 				<div class="hero__media">
-					<?php the_post_thumbnail( 'ra-hero', array( 'fetchpriority' => 'high' ) ); ?>
+					<?php ra_hero_thumbnail(); ?>
 				</div>
 			<?php endif; ?>
 

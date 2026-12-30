@@ -55,38 +55,49 @@ function ra_demo_badge( string $context = '' ): void {
 
 /**
  * Count everything currently marked as demo.
+ *
+ * Cached in a transient and evaluated with a single SQL query instead of six
+ * unbounded WP_Query(-1) calls on every wp-admin page load.
  */
 function ra_demo_count(): int {
-	$posts = get_posts(
-		array(
-			'post_type'      => 'any',
-			'post_status'    => 'any',
-			'posts_per_page' => -1,
-			'fields'         => 'ids',
-			'meta_key'       => 'ra_is_demo',
-			'lang'           => '',
+	$cached = get_transient( 'ra_demo_count' );
+	if ( false !== $cached ) {
+		return (int) $cached;
+	}
+
+	global $wpdb;
+
+	$keys         = array(
+		'ra_is_demo',
+		'ra_gallery_is_demo',
+		'ra_faq_is_demo',
+		'ra_highlights_is_demo',
+		'ra_inclusions_is_demo',
+		'ra_reviews_is_demo',
+	);
+	$placeholders = implode( ', ', array_fill( 0, count( $keys ), '%s' ) );
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- cached via transient above.
+	$count = (int) $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key IN ({$placeholders}) AND meta_value != '' AND meta_value != '0'", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			...$keys
 		)
 	);
 
-	$groups = 0;
+	set_transient( 'ra_demo_count', $count, 10 * MINUTE_IN_SECONDS );
 
-	foreach ( array( 'ra_gallery', 'ra_faq', 'ra_highlights', 'ra_inclusions', 'ra_reviews' ) as $group ) {
-		$groups += count(
-			get_posts(
-				array(
-					'post_type'      => 'any',
-					'post_status'    => 'any',
-					'posts_per_page' => -1,
-					'fields'         => 'ids',
-					'meta_key'       => $group . '_is_demo',
-					'lang'           => '',
-				)
-			)
-		);
-	}
-
-	return count( $posts ) + $groups;
+	return $count;
 }
+
+/**
+ * Invalidate the cached demo count when posts or demo meta flags change.
+ */
+function ra_flush_demo_count_cache(): void {
+	delete_transient( 'ra_demo_count' );
+}
+add_action( 'save_post', 'ra_flush_demo_count_cache' );
+add_action( 'deleted_post', 'ra_flush_demo_count_cache' );
 
 /**
  * Warn in the admin while demo content exists.

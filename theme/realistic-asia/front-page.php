@@ -14,23 +14,24 @@ get_header();
 
 $ra_destinations = new WP_Query(
 	array(
-		'post_type'      => 'ra_destination',
-		'posts_per_page' => 6,
-		'post_status'    => 'publish',
-		'no_found_rows'  => true,
+		'post_type'              => 'ra_destination',
+		'posts_per_page'         => 6,
+		'post_status'            => 'publish',
+		'no_found_rows'          => true,
+		'update_post_term_cache' => false,
 		// Show untranslated records while the translation backlog is worked
 		// through; see inc/multilingual.php.
-		'lang'               => '',
-		'ra_untranslated_ok' => true,
+		'lang'                   => '',
+		'ra_untranslated_ok'     => true,
 	)
 );
 
 $ra_tours = new WP_Query(
 	array(
-		'post_type'      => 'ra_tour',
-		'posts_per_page' => 6,
-		'post_status'    => 'publish',
-		'no_found_rows'  => true,
+		'post_type'          => 'ra_tour',
+		'posts_per_page'     => 6,
+		'post_status'        => 'publish',
+		'no_found_rows'      => true,
 		// Show untranslated records while the translation backlog is worked
 		// through; see inc/multilingual.php.
 		'lang'               => '',
@@ -40,50 +41,43 @@ $ra_tours = new WP_Query(
 
 $ra_posts = new WP_Query(
 	array(
-		'post_type'      => 'post',
-		'posts_per_page' => 3,
-		'post_status'    => 'publish',
-		'no_found_rows'  => true,
+		'post_type'              => 'post',
+		'posts_per_page'         => 3,
+		'post_status'            => 'publish',
+		'no_found_rows'          => true,
+		'update_post_meta_cache' => false,
 		// Show untranslated records while the translation backlog is worked
 		// through; see inc/multilingual.php.
-		'lang'               => '',
-		'ra_untranslated_ok' => true,
+		'lang'                   => '',
+		'ra_untranslated_ok'     => true,
 	)
 );
 /*
  * PRODUCT.md calls the experience image-led, so the hero carries real
- * photography. Falls back to a plain forest panel when no destination has an
- * image yet, rather than showing a grey placeholder.
+ * photography. Prefers the static front page's Featured Image so editors
+ * control it from WordPress, falling back deterministically (cached, no SQL
+ * ORDER BY RAND()) to a destination image outside the first 6 cards.
  */
-$ra_hero_image = 0;
-
-$ra_hero_source = get_posts(
-	array(
-		'post_type'          => 'ra_destination',
-		'posts_per_page'     => 1,
-		'post_status'        => 'publish',
-		'orderby'            => 'rand',
-		'offset'             => 6,
-		'lang'               => '',
-		'ra_untranslated_ok' => true,
-		'meta_query'         => array(
-			array( 'key' => '_thumbnail_id', 'compare' => 'EXISTS' ),
-		),
-	)
-);
-
-// Deliberately not one of the six destinations shown in the grid below; the
-// same photograph twice on one screen reads as a mistake.
-if ( $ra_hero_source ) {
-	$ra_hero_image = (int) get_post_thumbnail_id( $ra_hero_source[0] );
-}
+$ra_hero_image = ra_get_home_hero_image_id();
+$ra_nav        = ra_get_nav_data();
+$ra_styles     = $ra_nav['styles'];
 ?>
 
 <main id="main" class="site-main" tabindex="-1">
 	<section class="hero">
 		<?php if ( $ra_hero_image ) : ?>
 			<div class="hero__media">
-				<?php ra_image( $ra_hero_image, 'ra-hero', array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
+				<?php
+				ra_image(
+					$ra_hero_image,
+					'ra-hero',
+					array(
+						'fetchpriority' => 'high',
+						'loading'       => 'eager',
+						'decoding'      => 'sync',
+					)
+				);
+				?>
 			</div>
 		<?php endif; ?>
 
@@ -94,7 +88,7 @@ if ( $ra_hero_source ) {
 				<?php esc_html_e( 'Chúng tôi lắng nghe nhịp đi, sở thích và quỹ thời gian của bạn, rồi dựng nên một lịch trình không giống bất kỳ ai khác.', 'realistic-asia' ); ?>
 			</p>
 			<div class="hero__actions">
-				<a class="button button--primary" href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>">
+				<a class="button button--primary" href="<?php echo esc_url( ra_get_page_url( 'lien-he', '/lien-he/' ) ); ?>">
 					<?php esc_html_e( 'Thiết kế hành trình', 'realistic-asia' ); ?>
 				</a>
 				<?php if ( $ra_tours->have_posts() ) : ?>
@@ -109,7 +103,15 @@ if ( $ra_hero_source ) {
 	<?php if ( $ra_destinations->have_posts() ) : ?>
 		<section class="section">
 			<div class="container">
-				<h2><?php esc_html_e( 'Điểm đến', 'realistic-asia' ); ?></h2>
+				<div class="section__head">
+					<h2><?php esc_html_e( 'Điểm đến', 'realistic-asia' ); ?></h2>
+					<?php if ( $ra_nav['dest_archive'] ) : ?>
+						<a class="section__more" href="<?php echo esc_url( $ra_nav['dest_archive'] ); ?>">
+							<?php esc_html_e( 'Xem tất cả điểm đến', 'realistic-asia' ); ?>
+							<?php echo ra_icon( 'arrow-right', 'ra-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
+						</a>
+					<?php endif; ?>
+				</div>
 				<div class="grid grid--3">
 					<?php
 					while ( $ra_destinations->have_posts() ) :
@@ -126,8 +128,18 @@ if ( $ra_hero_source ) {
 	<?php if ( $ra_tours->have_posts() ) : ?>
 		<section class="section section--muted">
 			<div class="container">
-				<h2><?php esc_html_e( 'Hành trình gợi ý', 'realistic-asia' ); ?></h2>
-				<p class="lead"><?php esc_html_e( 'Những lịch trình mẫu để bắt đầu. Mọi hành trình đều có thể điều chỉnh theo ý bạn.', 'realistic-asia' ); ?></p>
+				<div class="section__head">
+					<div>
+						<h2><?php esc_html_e( 'Hành trình gợi ý', 'realistic-asia' ); ?></h2>
+						<p class="lead"><?php esc_html_e( 'Những lịch trình mẫu để bắt đầu. Mọi hành trình đều có thể điều chỉnh theo ý bạn.', 'realistic-asia' ); ?></p>
+					</div>
+					<?php if ( $ra_nav['tour_archive'] ) : ?>
+						<a class="section__more" href="<?php echo esc_url( $ra_nav['tour_archive'] ); ?>">
+							<?php esc_html_e( 'Xem tất cả hành trình', 'realistic-asia' ); ?>
+							<?php echo ra_icon( 'arrow-right', 'ra-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
+						</a>
+					<?php endif; ?>
+				</div>
 				<div class="grid grid--3">
 					<?php
 					while ( $ra_tours->have_posts() ) :
@@ -141,10 +153,35 @@ if ( $ra_hero_source ) {
 		</section>
 	<?php endif; ?>
 
-	<?php if ( $ra_posts->have_posts() ) : ?>
+	<?php if ( $ra_styles ) : ?>
 		<section class="section">
 			<div class="container">
-				<h2><?php esc_html_e( 'Câu chuyện hành trình', 'realistic-asia' ); ?></h2>
+				<h2><?php esc_html_e( 'Khám phá theo phong cách', 'realistic-asia' ); ?></h2>
+				<ul class="chip-list">
+					<?php foreach ( $ra_styles as $ra_style ) : ?>
+						<li>
+							<a class="chip chip--link" href="<?php echo esc_url( $ra_style['url'] ); ?>">
+								<?php echo esc_html( $ra_style['name'] ); ?>
+							</a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( $ra_posts->have_posts() ) : ?>
+		<section class="section section--muted">
+			<div class="container">
+				<div class="section__head">
+					<h2><?php esc_html_e( 'Câu chuyện hành trình', 'realistic-asia' ); ?></h2>
+					<?php if ( $ra_nav['stories_url'] ) : ?>
+						<a class="section__more" href="<?php echo esc_url( $ra_nav['stories_url'] ); ?>">
+							<?php esc_html_e( 'Xem tất cả bài viết', 'realistic-asia' ); ?>
+							<?php echo ra_icon( 'arrow-right', 'ra-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
+						</a>
+					<?php endif; ?>
+				</div>
 				<div class="grid grid--3">
 					<?php
 					while ( $ra_posts->have_posts() ) :

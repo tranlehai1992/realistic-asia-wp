@@ -13,11 +13,33 @@ declare( strict_types = 1 );
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Preconnect to the font hosts so the request starts early.
+ * Preconnect to the font hosts so the request starts early, and preload the
+ * LCP hero image on singular pages that carry a featured photograph.
  */
 function ra_font_preconnect(): void {
 	echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
 	echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+
+	$thumb_id = 0;
+	if ( is_front_page() ) {
+		$thumb_id = ra_get_home_hero_image_id();
+	} elseif ( is_singular() && has_post_thumbnail() ) {
+		$thumb_id = (int) get_post_thumbnail_id();
+	}
+
+	if ( $thumb_id ) {
+		$src    = wp_get_attachment_image_url( $thumb_id, 'ra-hero' );
+		$srcset = wp_get_attachment_image_srcset( $thumb_id, 'ra-hero' );
+
+		if ( is_string( $src ) && '' !== $src ) {
+			printf(
+				'<link rel="preload" as="image" href="%s"%s imagesizes="%s" fetchpriority="high">' . "\n",
+				esc_url( $src ),
+				is_string( $srcset ) && '' !== $srcset ? ' imagesrcset="' . esc_attr( $srcset ) . '"' : '',
+				esc_attr( ra_hero_image_sizes() )
+			);
+		}
+	}
 }
 add_action( 'wp_head', 'ra_font_preconnect', 1 );
 
@@ -26,9 +48,19 @@ add_action( 'wp_head', 'ra_font_preconnect', 1 );
  */
 function ra_enqueue_assets(): void {
 	/*
-	 * Brand typefaces. DESIGN.md specifies these, but nothing was loading them:
-	 * on a machine with the fonts installed the site looked correct, and on a
-	 * phone it fell back to Times New Roman.
+	 * Dequeue core block-editor stylesheets on the front end. This custom theme
+	 * owns all typography and layout in main.css and does not use block-theme
+	 * layouts; removing wp-block-library, classic-theme-styles, and global-styles
+	 * saves ~100 KB of unused CSS and eliminates extra render-blocking requests.
+	 */
+	wp_dequeue_style( 'wp-block-library' );
+	wp_dequeue_style( 'wp-block-library-theme' );
+	wp_dequeue_style( 'classic-theme-styles' );
+	wp_dequeue_style( 'global-styles' );
+
+	/*
+	 * Brand typefaces. DESIGN.md specifies Be Vietnam Pro (400, 600, 700, 800)
+	 * and Noto Serif (400, 700, italic 400).
 	 *
 	 * Combined into a single CSS2 request to avoid a second render-blocking
 	 * stylesheet round-trip on first paint.
@@ -38,7 +70,7 @@ function ra_enqueue_assets(): void {
 	 */
 	wp_enqueue_style(
 		'ra-fonts',
-		'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap',
+		'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap',
 		array(),
 		null
 	);
@@ -93,7 +125,7 @@ function ra_enqueue_assets(): void {
 		);
 	}
 }
-add_action( 'wp_enqueue_scripts', 'ra_enqueue_assets' );
+add_action( 'wp_enqueue_scripts', 'ra_enqueue_assets', 20 );
 
 /**
  * Enqueue hashed assets from a Vite manifest.
@@ -128,12 +160,40 @@ function ra_enqueue_from_manifest( array $manifest ): void {
 }
 
 /**
- * Load the admin styles and script for the repeatable group meta box.
+ * Whether a post type has at least one registered repeatable group meta box.
+ */
+function ra_post_type_has_repeatable_groups( string $post_type ): bool {
+	global $ra_repeatable_groups;
+
+	if ( ! is_array( $ra_repeatable_groups ) || '' === $post_type ) {
+		return false;
+	}
+
+	foreach ( $ra_repeatable_groups as $group ) {
+		if ( in_array( $post_type, (array) ( $group['post_types'] ?? array() ), true ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Load the admin styles and script for the repeatable group meta box, only on
+ * post types that actually register repeatable groups.
+ *
+ * Avoids loading the full wp.media Backbone bundle on standard posts, pages,
+ * and enquiry records.
  *
  * @param string $hook_suffix Current admin page.
  */
 function ra_enqueue_admin_assets( string $hook_suffix ): void {
 	if ( ! in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) ) {
+		return;
+	}
+
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( $screen && ! ra_post_type_has_repeatable_groups( (string) $screen->post_type ) ) {
 		return;
 	}
 

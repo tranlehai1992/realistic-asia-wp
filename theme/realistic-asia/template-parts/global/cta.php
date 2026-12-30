@@ -25,7 +25,7 @@ $ra_variant = $args['variant'] ?? 'band';
 $ra_actions = $args['actions'] ?? array(
 	array(
 		'label'   => __( 'Thiết kế hành trình', 'realistic-asia' ),
-		'url'     => home_url( '/lien-he/' ),
+		'url'     => ra_get_page_url( 'lien-he', '/lien-he/' ),
 		'variant' => 'primary',
 	),
 );

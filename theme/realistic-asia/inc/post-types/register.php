@@ -132,3 +132,46 @@ function ra_register_post_types(): void {
 	}
 }
 add_action( 'init', 'ra_register_post_types' );
+
+/**
+ * Add duration and itinerary summary columns to the Tour admin list.
+ *
+ * @param array<string,string> $columns Existing columns.
+ * @return array<string,string>
+ */
+function ra_tour_admin_columns( array $columns ): array {
+	$updated = array();
+	foreach ( $columns as $key => $label ) {
+		$updated[ $key ] = $label;
+		if ( 'title' === $key ) {
+			$updated['ra_duration_days'] = __( 'Số ngày', 'realistic-asia' );
+		}
+	}
+
+	return $updated;
+}
+add_filter( 'manage_ra_tour_posts_columns', 'ra_tour_admin_columns' );
+
+/**
+ * Render the custom Tour admin column.
+ *
+ * @param string $column  Column key.
+ * @param int    $post_id Post ID.
+ */
+function ra_tour_admin_column_content( string $column, int $post_id ): void {
+	if ( 'ra_duration_days' !== $column ) {
+		return;
+	}
+
+	$days = (int) get_post_meta( $post_id, 'ra_duration_days', true );
+	if ( $days > 0 ) {
+		printf(
+			/* translators: %d: number of days. */
+			esc_html( _n( '%d ngày', '%d ngày', $days, 'realistic-asia' ) ),
+			$days
+		);
+	} else {
+		echo '—';
+	}
+}
+add_action( 'manage_ra_tour_posts_custom_column', 'ra_tour_admin_column_content', 10, 2 );

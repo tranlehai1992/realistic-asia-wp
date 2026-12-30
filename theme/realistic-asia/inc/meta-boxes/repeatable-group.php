@@ -116,9 +116,11 @@ function ra_render_repeatable_group( WP_Post $post, array $meta_box ): void {
 		esc_attr( $group['label_key'] )
 	);
 
+	$collapse_by_default = count( $rows ) > 3;
+
 	echo '<div class="ra-group__rows">';
 	foreach ( $rows as $index => $row ) {
-		ra_render_repeatable_row( $key, $group, (int) $index, is_array( $row ) ? $row : array() );
+		ra_render_repeatable_row( $key, $group, (int) $index, is_array( $row ) ? $row : array(), $collapse_by_default );
 	}
 	echo '</div>';
 
@@ -135,7 +137,7 @@ function ra_render_repeatable_group( WP_Post $post, array $meta_box ): void {
 
 	// Template for new rows. Rendered with an __INDEX__ placeholder the script swaps out.
 	echo '<script type="text/html" class="ra-group__template">';
-	ra_render_repeatable_row( $key, $group, -1, array() );
+	ra_render_repeatable_row( $key, $group, -1, array(), false );
 	echo '</script>';
 
 	echo '</div>';
@@ -144,12 +146,13 @@ function ra_render_repeatable_group( WP_Post $post, array $meta_box ): void {
 /**
  * Render a single row.
  *
- * @param string              $key   Meta key.
- * @param array<string,mixed> $group Group definition.
- * @param int                 $index Row index, or -1 for the JS template.
- * @param array<string,mixed> $row   Stored row values.
+ * @param string              $key       Meta key.
+ * @param array<string,mixed> $group     Group definition.
+ * @param int                 $index     Row index, or -1 for the JS template.
+ * @param array<string,mixed> $row       Stored row values.
+ * @param bool                $collapsed Whether the row renders collapsed initially.
  */
-function ra_render_repeatable_row( string $key, array $group, int $index, array $row ): void {
+function ra_render_repeatable_row( string $key, array $group, int $index, array $row, bool $collapsed = false ): void {
 	$position = -1 === $index ? '__INDEX__' : (string) $index;
 	$label    = '';
 
@@ -157,12 +160,16 @@ function ra_render_repeatable_row( string $key, array $group, int $index, array 
 		$label = (string) $row[ $group['label_key'] ];
 	}
 
-	echo '<div class="ra-group__row">';
+	printf(
+		'<div class="ra-group__row%s">',
+		$collapsed ? ' is-collapsed' : ''
+	);
 
 	echo '<div class="ra-group__row-head">';
 	echo '<span class="ra-group__handle" aria-hidden="true">⠿</span>';
 	printf(
-		'<button type="button" class="ra-group__toggle" aria-expanded="false"><span class="ra-group__row-number"></span> <span class="ra-group__row-label">%s</span></button>',
+		'<button type="button" class="ra-group__toggle" aria-expanded="%1$s"><span class="ra-group__row-number"></span> <span class="ra-group__row-label">%2$s</span></button>',
+		$collapsed ? 'false' : 'true',
 		esc_html( $label )
 	);
 
@@ -308,11 +315,17 @@ function ra_render_repeatable_field( string $key, string $position, string $fiel
 function ra_save_repeatable_groups( int $post_id ): void {
 	global $ra_repeatable_groups;
 
-	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+	if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) ) {
 		return;
 	}
 
+	$post_type = get_post_type( $post_id );
+
 	foreach ( $ra_repeatable_groups as $key => $group ) {
+		if ( ! in_array( $post_type, (array) ( $group['post_types'] ?? array() ), true ) ) {
+			continue;
+		}
+
 		$nonce = isset( $_POST[ 'ra_nonce_' . $key ] )
 			? sanitize_text_field( wp_unslash( $_POST[ 'ra_nonce_' . $key ] ) )
 			: '';

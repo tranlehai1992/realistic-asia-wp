@@ -18,7 +18,7 @@ $ra_heading = in_array( $args['heading'] ?? '', array( 'h2', 'h3', 'h4' ), true 
 	<?php if ( has_post_thumbnail() ) : ?>
 		<div class="card__media">
 			<a href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-				<?php the_post_thumbnail( 'ra-card', array( 'loading' => 'lazy' ) ); ?>
+				<?php ra_card_thumbnail(); ?>
 			</a>
 		</div>
 	<?php endif; ?>

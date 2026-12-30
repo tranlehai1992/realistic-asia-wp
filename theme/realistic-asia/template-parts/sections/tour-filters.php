@@ -17,25 +17,10 @@ $ra_selected_style       = isset( $_GET['phong-cach'] ) ? sanitize_title( wp_uns
 
 $ra_has_filters = '' !== $ra_selected_destination || '' !== $ra_selected_duration || '' !== $ra_selected_style;
 
-$ra_filter_destinations = get_posts(
-	array(
-		'post_type'          => 'ra_destination',
-		'posts_per_page'     => -1,
-		'post_status'        => 'publish',
-		'orderby'            => 'title',
-		'order'              => 'ASC',
-		'lang'               => '',
-		'ra_untranslated_ok' => true,
-	)
-);
-
-$ra_filter_durations = get_terms(
-	array( 'taxonomy' => 'ra_duration', 'hide_empty' => true, 'lang' => '' )
-);
-
-$ra_filter_styles = get_terms(
-	array( 'taxonomy' => 'ra_travel_style', 'hide_empty' => true, 'lang' => '' )
-);
+$ra_filter_options      = ra_get_tour_filter_options();
+$ra_filter_destinations = $ra_filter_options['destinations'];
+$ra_filter_durations    = $ra_filter_options['durations'];
+$ra_filter_styles       = $ra_filter_options['styles'];
 
 $ra_action = (string) ( get_post_type_archive_link( 'ra_tour' ) ?: home_url( '/' ) );
 ?>
@@ -49,37 +34,37 @@ $ra_action = (string) ( get_post_type_archive_link( 'ra_tour' ) ?: home_url( '/'
 				<option value=""><?php esc_html_e( 'Tất cả điểm đến', 'realistic-asia' ); ?></option>
 				<?php foreach ( $ra_filter_destinations as $ra_option ) : ?>
 					<option
-						value="<?php echo esc_attr( $ra_option->post_name ); ?>"
-						<?php selected( $ra_selected_destination, $ra_option->post_name ); ?>
+						value="<?php echo esc_attr( $ra_option['slug'] ); ?>"
+						<?php selected( $ra_selected_destination, $ra_option['slug'] ); ?>
 					>
-						<?php echo esc_html( get_the_title( $ra_option ) ); ?>
+						<?php echo esc_html( $ra_option['title'] ); ?>
 					</option>
 				<?php endforeach; ?>
 			</select>
 		</p>
 
-		<?php if ( $ra_filter_durations && ! is_wp_error( $ra_filter_durations ) ) : ?>
+		<?php if ( $ra_filter_durations ) : ?>
 			<p class="field">
 				<label class="field__label" for="filter-duration"><?php esc_html_e( 'Thời lượng', 'realistic-asia' ); ?></label>
 				<select id="filter-duration" name="thoi-luong">
 					<option value=""><?php esc_html_e( 'Mọi thời lượng', 'realistic-asia' ); ?></option>
 					<?php foreach ( $ra_filter_durations as $ra_option ) : ?>
-						<option value="<?php echo esc_attr( $ra_option->slug ); ?>" <?php selected( $ra_selected_duration, $ra_option->slug ); ?>>
-							<?php echo esc_html( $ra_option->name ); ?>
+						<option value="<?php echo esc_attr( $ra_option['slug'] ); ?>" <?php selected( $ra_selected_duration, $ra_option['slug'] ); ?>>
+							<?php echo esc_html( $ra_option['name'] ); ?>
 						</option>
 					<?php endforeach; ?>
 				</select>
 			</p>
 		<?php endif; ?>
 
-		<?php if ( $ra_filter_styles && ! is_wp_error( $ra_filter_styles ) ) : ?>
+		<?php if ( $ra_filter_styles ) : ?>
 			<p class="field">
 				<label class="field__label" for="filter-style"><?php esc_html_e( 'Phong cách', 'realistic-asia' ); ?></label>
 				<select id="filter-style" name="phong-cach">
 					<option value=""><?php esc_html_e( 'Mọi phong cách', 'realistic-asia' ); ?></option>
 					<?php foreach ( $ra_filter_styles as $ra_option ) : ?>
-						<option value="<?php echo esc_attr( $ra_option->slug ); ?>" <?php selected( $ra_selected_style, $ra_option->slug ); ?>>
-							<?php echo esc_html( $ra_option->name ); ?>
+						<option value="<?php echo esc_attr( $ra_option['slug'] ); ?>" <?php selected( $ra_selected_style, $ra_option['slug'] ); ?>>
+							<?php echo esc_html( $ra_option['name'] ); ?>
 						</option>
 					<?php endforeach; ?>
 				</select>

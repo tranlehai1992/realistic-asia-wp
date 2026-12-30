@@ -217,6 +217,7 @@
 
 			trigger.setAttribute('aria-expanded', 'false');
 			panel.hidden = true;
+			panel.setAttribute('data-ready', 'true');
 
 			trigger.addEventListener('click', function () {
 				var expanded = trigger.getAttribute('aria-expanded') === 'true';

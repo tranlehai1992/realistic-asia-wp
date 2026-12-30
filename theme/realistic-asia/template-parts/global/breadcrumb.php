@@ -19,16 +19,34 @@ $ra_trail = array(
 );
 
 if ( is_singular() ) {
-	$ra_type = get_post_type_object( get_post_type() );
+	$ra_post_type = (string) get_post_type();
 
-	if ( $ra_type && $ra_type->has_archive ) {
-		$ra_archive = get_post_type_archive_link( get_post_type() );
-
-		if ( $ra_archive ) {
+	if ( 'post' === $ra_post_type ) {
+		$ra_blog_id = (int) get_option( 'page_for_posts' );
+		if ( $ra_blog_id && function_exists( 'pll_get_post' ) ) {
+			$ra_translated_blog = pll_get_post( $ra_blog_id, ra_current_lang() );
+			if ( $ra_translated_blog && 'publish' === get_post_status( (int) $ra_translated_blog ) ) {
+				$ra_blog_id = (int) $ra_translated_blog;
+			}
+		}
+		if ( $ra_blog_id ) {
 			$ra_trail[] = array(
-				'label' => $ra_type->labels->name,
-				'url'   => $ra_archive,
+				'label' => (string) get_post_field( 'post_title', $ra_blog_id ),
+				'url'   => (string) get_permalink( $ra_blog_id ),
 			);
+		}
+	} else {
+		$ra_type = get_post_type_object( $ra_post_type );
+
+		if ( $ra_type && $ra_type->has_archive ) {
+			$ra_archive = get_post_type_archive_link( $ra_post_type );
+
+			if ( $ra_archive ) {
+				$ra_trail[] = array(
+					'label' => $ra_type->labels->name,
+					'url'   => $ra_archive,
+				);
+			}
 		}
 	}
 
@@ -38,6 +56,12 @@ if ( is_singular() ) {
 } elseif ( is_tax() || is_category() ) {
 	$ra_term = get_queried_object();
 	$ra_trail[] = array( 'label' => $ra_term->name ?? '', 'url' => '' );
+} elseif ( is_home() ) {
+	$ra_blog_id = (int) get_option( 'page_for_posts' );
+	$ra_trail[] = array(
+		'label' => $ra_blog_id ? (string) get_post_field( 'post_title', $ra_blog_id ) : __( 'Câu chuyện hành trình', 'realistic-asia' ),
+		'url'   => '',
+	);
 } elseif ( is_search() ) {
 	$ra_trail[] = array( 'label' => __( 'Kết quả tìm kiếm', 'realistic-asia' ), 'url' => '' );
 }
