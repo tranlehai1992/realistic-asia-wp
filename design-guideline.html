@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Realistic Asia Design Guideline</title>
@@ -336,17 +337,19 @@
     }
 
     .rule-list li {
-      display: grid;
-      grid-template-columns: 18px 1fr;
-      gap: 10px;
+      position: relative;
+      padding-left: 20px;
       color: var(--stone-700);
+      overflow-wrap: anywhere;
     }
 
     .rule-list li::before {
       content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
       width: 7px;
       height: 7px;
-      margin-top: 9px;
       border-radius: 50%;
       background: var(--clay-700);
     }
@@ -1244,6 +1247,15 @@
       background: var(--gold-600);
       color: var(--white);
     }
+
+    .compare-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .doc-block { min-width: 0; }
+    .doc-block code { overflow-wrap: anywhere; word-break: break-word; }
 
     @media (max-width: 1050px) {
       .app { grid-template-columns: 1fr; }
@@ -2549,103 +2561,121 @@
         <section class="panel" id="panel-compare" role="tabpanel" data-panel="compare">
           <header class="page-head">
             <p class="eyebrow">13 / Đối chiếu giao diện</p>
-            <h1>Đối chiếu trực tiếp: Bản WordPress mới ↔ Design Guideline ↔ Site gốc.</h1>
-            <p class="lead">Mở song song từng cặp URL giữa bản preview theme WordPress mới (GitHub Pages, gắn <code>noindex</code>) và website gốc <code>realisticasia.com</code>, đối chiếu trực tiếp với đặc tả trong Design Guideline này.</p>
+            <h1>Đối chiếu 1-1 cùng nội dung: Bản WordPress mới ↔ Design Guideline ↔ Site gốc.</h1>
+            <p class="lead">Mỗi dòng trỏ tới <strong>đúng cùng một trang/bài viết</strong> trên cả bản mới (Tiếng Việt &amp; Tiếng Anh, gắn <code>noindex</code>) và website gốc <code>realisticasia.com</code> để bạn đánh giá trực tiếp bố cục, hình ảnh và chất lượng bản dịch.</p>
           </header>
 
           <div class="section">
             <div class="section-head">
-              <h2>Bảng cặp URL đối chiếu các trang chính</h2>
-              <p class="section-note">Tất cả đường dẫn bên dưới mở trong tab mới để tiện so sánh trên cả mobile và desktop.</p>
+              <h2>Bảng cặp URL đối chiếu 1-1 (cùng nội dung)</h2>
+              <p class="section-note">Tất cả đường dẫn mở trong tab mới; cuộn ngang bảng nếu xem trên màn hình nhỏ.</p>
             </div>
             <div class="table-scroll">
               <table class="token-table">
                 <thead>
                   <tr>
-                    <th>Trang</th>
-                    <th>Giao diện WordPress mới (Preview)</th>
-                    <th>Website gốc (realisticasia.com)</th>
-                    <th>Mục đối chiếu trong Guideline</th>
+                    <th>Trang / Nội dung đối chiếu</th>
+                    <th>Giao diện WordPress mới (VI &amp; EN)</th>
+                    <th>Website gốc (cùng trang/bài)</th>
+                    <th>Mục đối chiếu Guideline</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Trang chủ (VI)</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/" target="_blank" rel="noopener">Mở bản mới (VI)</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/" target="_blank" rel="noopener">Mở site gốc</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Trang chủ</button></td>
+                    <td><strong>Trang chủ</strong></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/" target="_blank" rel="noopener">Bản mới (VI)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/" target="_blank" rel="noopener">Bản mới (EN)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/" target="_blank" rel="noopener">Site gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Trang chủ</button></td>
                   </tr>
                   <tr>
-                    <td><strong>Trang chủ (EN)</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/" target="_blank" rel="noopener">Mở bản mới (EN)</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/" target="_blank" rel="noopener">Mở site gốc</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="qa">10 / SEO &amp; QA — Song ngữ</button></td>
+                    <td><strong>Danh sách 15 Điểm đến</strong></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/diem-den/" target="_blank" rel="noopener">Điểm đến (VI)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/diem-den/" target="_blank" rel="noopener">Destinations (EN)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/destinations" target="_blank" rel="noopener">Destinations gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="components">06 / Destination Cards</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Điểm đến: Việt Nam</strong></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/diem-den/viet-nam/" target="_blank" rel="noopener">Việt Nam (VI)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/diem-den/vietnam/" target="_blank" rel="noopener">Vietnam (EN)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/destinations/vietnam" target="_blank" rel="noopener">Vietnam gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Destination</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Điểm đến: Thái Lan</strong></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/diem-den/thai-lan/" target="_blank" rel="noopener">Thái Lan (VI)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/diem-den/thailand/" target="_blank" rel="noopener">Thailand (EN)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/destinations/thailand" target="_blank" rel="noopener">Thailand gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Destination</button></td>
                   </tr>
                   <tr>
                     <td><strong>Danh sách Hành trình</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/hanh-trinh/" target="_blank" rel="noopener">Mở Hành trình</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/ready-to-book-tours" target="_blank" rel="noopener">Mở Ready-to-book Tours</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="components">06 / Components — Tour Card</button></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/hanh-trinh/" target="_blank" rel="noopener">Hành trình (VI)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/hanh-trinh/" target="_blank" rel="noopener">Tours (EN)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/ready-to-book-tours" target="_blank" rel="noopener">Ready-to-book Tours</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="components">06 / Tour Card</button></td>
                   </tr>
                   <tr>
-                    <td><strong>Chi tiết Tour 17 ngày</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/hanh-trinh/adventure-vietnam-in-17-days/" target="_blank" rel="noopener">Mở Tour 17 ngày</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/tour-item/adventure-vietnam-in-17-days" target="_blank" rel="noopener">Mở Tour gốc</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Tour detail</button></td>
+                    <td><strong>Tour: Việt Nam 14 ngày (Signature)</strong></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/hanh-trinh/viet-nam-nhung-noi-lam-nen-ten-tuoi-14-ngay/" target="_blank" rel="noopener">Bản Việt (14 ngày)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/hanh-trinh/vietnam-signature-tour-in-14-days/" target="_blank" rel="noopener">Bản Anh (14 ngày)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/tour-item/vietnam-signature-tour-in-14-days" target="_blank" rel="noopener">Vietnam Signature 14d</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Tour detail</button></td>
                   </tr>
                   <tr>
-                    <td><strong>Danh sách Điểm đến</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/diem-den/" target="_blank" rel="noopener">Mở Điểm đến</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/destinations" target="_blank" rel="noopener">Mở Destinations</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="components">06 / Components — Destination Cards</button></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Điểm đến Việt Nam</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/diem-den/viet-nam/" target="_blank" rel="noopener">Mở Việt Nam</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/destinations/vietnam" target="_blank" rel="noopener">Mở Vietnam gốc</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Destination</button></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Điểm đến Thái Lan</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/diem-den/thai-lan/" target="_blank" rel="noopener">Mở Thái Lan</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/destinations/thailand" target="_blank" rel="noopener">Mở Thailand gốc</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Destination</button></td>
+                    <td><strong>Tour: Thái Lan 13 ngày (Private)</strong></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/hanh-trinh/thai-lan-trong-13-ngay-di-rieng/" target="_blank" rel="noopener">Bản Việt (13 ngày)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/hanh-trinh/perfect-thailand-in-13-days-private-tour/" target="_blank" rel="noopener">Bản Anh (13 ngày)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/tour-item/perfect-thailand-in-13-days-private-tour" target="_blank" rel="noopener">Perfect Thailand 13d</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Tour detail</button></td>
                   </tr>
                   <tr>
                     <td><strong>Trải nghiệm độc bản</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/trai-nghiem/" target="_blank" rel="noopener">Mở Trải nghiệm</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/travel-experiences" target="_blank" rel="noopener">Mở Travel Experiences</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Experience</button></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/trai-nghiem/" target="_blank" rel="noopener">Trải nghiệm (VI)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/trai-nghiem/" target="_blank" rel="noopener">Experiences (EN)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/travel-experiences" target="_blank" rel="noopener">Travel Experiences</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Experience</button></td>
                   </tr>
                   <tr>
                     <td><strong>Du lịch có trách nhiệm</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/du-lich-co-trach-nhiem/" target="_blank" rel="noopener">Mở Du lịch có trách nhiệm</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/responsible" target="_blank" rel="noopener">Mở Responsible Travel</a></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/du-lich-co-trach-nhiem/" target="_blank" rel="noopener">Bản Việt</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/responsible-travel/" target="_blank" rel="noopener">Bản Anh</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/responsible" target="_blank" rel="noopener">Responsible Travel</a></td>
                     <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="brand">02 / Thương hiệu</button></td>
                   </tr>
                   <tr>
                     <td><strong>Dự án cộng đồng</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/du-an-cong-dong/" target="_blank" rel="noopener">Mở Dự án cộng đồng</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/our-project" target="_blank" rel="noopener">Mở Our Project</a></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/du-an-cong-dong/" target="_blank" rel="noopener">Dự án (VI)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/du-an-cong-dong/" target="_blank" rel="noopener">Projects (EN)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/our-project" target="_blank" rel="noopener">Our Project</a></td>
                     <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="brand">02 / Thương hiệu</button></td>
                   </tr>
                   <tr>
-                    <td><strong>Câu chuyện / Blog</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/cau-chuyen/" target="_blank" rel="noopener">Mở Câu chuyện</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/travel-blogs" target="_blank" rel="noopener">Mở Travel Blogs</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Blog</button></td>
+                    <td><strong>Danh sách Câu chuyện / Blog</strong></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/cau-chuyen/" target="_blank" rel="noopener">Câu chuyện (VI)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/stories/" target="_blank" rel="noopener">Stories (EN)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/travel-blogs" target="_blank" rel="noopener">Travel Blogs</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Blog</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bài viết: Thời điểm đẹp nhất đi Việt Nam</strong></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/thoi-diem-dep-nhat-de-du-lich-viet-nam-theo-tung-thang/" target="_blank" rel="noopener">Bản Việt</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/best-time-to-visit-vietnam-a-month-by-month-guide-for-travel-advisors/" target="_blank" rel="noopener">Bản Anh</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/travel-blogs/238-best-time-to-visit-vietnam-a-month-by-month-guide-for-travel-advisors" target="_blank" rel="noopener">Best Time Vietnam gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Blog detail</button></td>
                   </tr>
                   <tr>
                     <td><strong>Giới thiệu</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/gioi-thieu/" target="_blank" rel="noopener">Mở Giới thiệu</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/about-us" target="_blank" rel="noopener">Mở About Us</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — About / Team</button></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/gioi-thieu/" target="_blank" rel="noopener">Giới thiệu (VI)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/about-us/" target="_blank" rel="noopener">About Us (EN)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/about-us" target="_blank" rel="noopener">About Us gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / About / Team</button></td>
                   </tr>
                   <tr>
                     <td><strong>Liên hệ / Tư vấn</strong></td>
-                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/lien-he/" target="_blank" rel="noopener">Mở Liên hệ</a></td>
-                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/contact-us" target="_blank" rel="noopener">Mở Contact Us</a></td>
-                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="components">06 / Components — Lead Form</button></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/lien-he/" target="_blank" rel="noopener">Liên hệ (VI)</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/contact-us/" target="_blank" rel="noopener">Contact Us (EN)</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/contact-us" target="_blank" rel="noopener">Contact Us gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="components">06 / Lead Form</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chính sách bảo mật</strong></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/chinh-sach-bao-mat/" target="_blank" rel="noopener">Bản Việt</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/privacy-policy/" target="_blank" rel="noopener">Bản Anh</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/pages/Privacy-Policy" target="_blank" rel="noopener">Privacy Policy gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Legal</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Điều khoản &amp; Điều kiện</strong></td>
+                    <td><div class="compare-links"><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/dieu-khoan-va-dieu-kien/" target="_blank" rel="noopener">Bản Việt</a><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/terms-and-conditions/" target="_blank" rel="noopener">Bản Anh</a></div></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/pages/realistic-asia-terms-and-conditions" target="_blank" rel="noopener">Terms gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Legal</button></td>
                   </tr>
                 </tbody>
               </table>
@@ -2656,16 +2686,16 @@
             <div class="doc-block">
               <h3>Trạng thái đồng bộ giao diện &amp; nội dung</h3>
               <ul class="rule-list">
-                <li><strong>Destination Cards</strong> đã chuẩn hóa sang dạng ảnh full-bleed phủ gradient nhẹ + chữ trắng trên ảnh khớp <code>06 / Components → Destination Cards</code> (áp dụng cả Trang chủ và <code>/diem-den/</code>).</li>
-                <li><strong>Đồng bộ song ngữ 1-1 (VI ↔ EN)</strong>: Polylang bật cho toàn bộ CPT, 15 điểm đến sắp xếp từ Việt Nam → Thái Lan → Campuchia → Lào → Nhật Bản → Bali; 6 tour, 6 trải nghiệm, 3 dự án và 3 bài viết trang chủ khớp 1-1 giữa <code>/</code> và <code>/en/</code>.</li>
-                <li><strong>Dải Proof / Tín nhiệm</strong> đã bổ sung ngay dưới Hero theo thứ tự <code>Hero → Proof → Destinations → Tours → Experiences → Styles → Responsible Travel → Stories → Final CTA</code>.</li>
-                <li><strong>Tour Card &amp; trang chi tiết</strong> đã bổ sung pill badge (thời lượng, điểm đến, phong cách), thanh Quick Facts, Hành trình tương tự và Footer 4 cột chuẩn guideline.</li>
+                <li><strong>Destination Cards:</strong> đã chuẩn hóa sang dạng ảnh full-bleed phủ gradient nhẹ + chữ trắng trên ảnh khớp mục <code>06 / Components</code> (áp dụng cả Trang chủ và <code>/diem-den/</code>).</li>
+                <li><strong>Tách ngôn ngữ 100% (VI ↔ EN):</strong> bản tiếng Việt ở <code>/</code> và bản tiếng Anh ở <code>/en/</code> tách biệt hoàn toàn — từ Trang chủ, 15 điểm đến, 10 tour chủ lực (đã dịch trọn 141 ngày lịch trình và danh sách khách sạn), trải nghiệm, dự án, bài viết đến 2 trang pháp lý.</li>
+                <li><strong>Mạch Trang chủ chuẩn guideline:</strong> đã bổ sung dải Proof 4 cột ngay dưới Hero, kết nối đầy đủ 9 phần nội dung thực từ site gốc.</li>
+                <li><strong>Chi tiết Tour &amp; Footer:</strong> đã có pill badge (thời lượng, điểm đến, phong cách), thanh Quick Facts, Hành trình tương tự và Footer 4 cột.</li>
               </ul>
             </div>
             <div class="doc-block">
               <h3>Lưu ý phạm vi bản Preview tĩnh</h3>
               <ul class="rule-list">
-                <li>Toàn bộ trang preview đều gắn <code>noindex,nofollow,noarchive,nosnippet</code> và chặn <code>robots.txt</code>.</li>
+                <li>Toàn bộ trang preview đều gắn thẻ <code>noindex, nofollow</code> và chặn lập chỉ mục trong <code>robots.txt</code>.</li>
                 <li>Mega menu, mobile drawer, search overlay, FAQ accordion và ảnh thật hoạt động trực tiếp trên GitHub Pages.</li>
                 <li>Gửi form tư vấn và bộ lọc tour động bằng PHP sẽ chạy đầy đủ khi cài theme lên WordPress thật.</li>
               </ul>
