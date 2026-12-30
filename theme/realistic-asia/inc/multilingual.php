@@ -54,13 +54,10 @@ function ra_show_untranslated_in_archives( WP_Query $query ): void {
 		return;
 	}
 
-	$applies = $query->is_post_type_archive( array( 'ra_tour', 'ra_job' ) )
-		|| $query->is_tax( array( 'ra_travel_style', 'ra_region', 'ra_duration', 'ra_traveller_type', 'ra_experience_theme' ) )
-		|| $query->is_category();
+	$applies = $query->is_post_type_archive( array( 'ra_job' ) );
 
-	// Destinations, experiences, and projects have complete VI/EN pairs so they
-	// remain cleanly scoped to the active language. Tours, jobs, and shared
-	// taxonomies keep the untranslated fallback while the backlog clears.
+	// Core travel CPTs (destinations, tours, experiences, projects) and their
+	// taxonomies remain cleanly separated by active Polylang language.
 
 	if ( ! $applies ) {
 		return;

@@ -28,13 +28,14 @@ while ( have_posts() ) :
 	$ra_lang          = ra_current_lang();
 	$ra_related_tours = new WP_Query(
 		array(
-			'post_type'          => 'ra_tour',
-			'post_status'        => 'publish',
-			'posts_per_page'     => 6,
-			's'                  => ra_destination_search_term( $ra_destination_id ),
-			'lang'               => 'en' === $ra_lang ? 'en' : '',
-			'ra_untranslated_ok' => 'en' !== $ra_lang,
-			'no_found_rows'      => false,
+			'post_type'      => 'ra_tour',
+			'post_status'    => 'publish',
+			'posts_per_page' => 6,
+			's'              => ra_destination_search_term( $ra_destination_id ),
+			'lang'           => $ra_lang,
+			'orderby'        => 'menu_order date',
+			'order'          => 'ASC',
+			'no_found_rows'  => false,
 		)
 	);
 

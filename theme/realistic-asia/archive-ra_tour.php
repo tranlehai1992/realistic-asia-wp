@@ -22,12 +22,13 @@ $ra_style       = isset( $_GET['phong-cach'] ) ? sanitize_title( wp_unslash( $_G
 $ra_lang = ra_current_lang();
 
 $ra_args = array(
-	'post_type'          => 'ra_tour',
-	'post_status'        => 'publish',
-	'posts_per_page'     => (int) get_option( 'posts_per_page' ),
-	'paged'              => $ra_paged,
-	'lang'               => 'en' === $ra_lang ? 'en' : '',
-	'ra_untranslated_ok' => 'en' !== $ra_lang,
+	'post_type'      => 'ra_tour',
+	'post_status'    => 'publish',
+	'posts_per_page' => (int) get_option( 'posts_per_page' ),
+	'paged'          => $ra_paged,
+	'lang'           => $ra_lang,
+	'orderby'        => 'menu_order date',
+	'order'          => 'ASC',
 );
 
 /*

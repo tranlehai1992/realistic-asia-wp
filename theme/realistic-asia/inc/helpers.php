@@ -162,17 +162,18 @@ function ra_get_page_url( string $slug, string $fallback_path = '/' ): string {
  * @param int $destination_id Destination post ID.
  */
 function ra_destination_search_term( int $destination_id ): string {
+	$lang = ra_current_lang();
 	if ( function_exists( 'pll_get_post' ) ) {
-		$en_id = pll_get_post( $destination_id, 'en' );
-		if ( $en_id && 'publish' === get_post_status( (int) $en_id ) ) {
-			$en_title = get_the_title( (int) $en_id );
-			if ( is_string( $en_title ) && '' !== $en_title ) {
-				return $en_title;
-			}
+		$translated = pll_get_post( $destination_id, $lang );
+		if ( $translated && 'publish' === get_post_status( (int) $translated ) ) {
+			$destination_id = (int) $translated;
 		}
 	}
 
-	return get_the_title( $destination_id );
+	$title = (string) get_the_title( $destination_id );
+	$clean = trim( (string) preg_replace( '/\s*\([^)]*\)/', '', $title ) );
+
+	return '' !== $clean ? $clean : $title;
 }
 
 /**
