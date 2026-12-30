@@ -2,23 +2,23 @@
 name: Realistic Asia
 description: A premium editorial travel system rooted in local warmth and practical trust.
 colors:
-  forest-deep: "#17352b"
-  forest: "#245346"
-  forest-soft: "#dfece4"
-  clay: "#ad5536"
-  clay-deep: "#96482d"
-  clay-soft: "#f3ded3"
-  heritage-gold: "#b9914b"
-  heritage-gold-ink: "#7a5c1f"
-  ivory: "#fbf8f1"
-  ivory-deep: "#f5efe3"
-  charcoal: "#24231f"
-  stone-strong: "#3b3933"
-  stone: "#514f49"
-  stone-muted: "#766f64"
-  border: "#d6d0c4"
-  border-strong: "#8e8678"
-  surface-muted: "#ebe5da"
+  forest-deep: "#1f2723"
+  forest: "#26302a"
+  forest-soft: "#eceae2"
+  clay: "#74663f"
+  clay-deep: "#5e5232"
+  clay-soft: "#eceae2"
+  heritage-gold: "#9b8961"
+  heritage-gold-ink: "#74663f"
+  ivory: "#f7f6f2"
+  ivory-deep: "#eceae2"
+  charcoal: "#171d19"
+  stone-strong: "#26302a"
+  stone: "#4a534c"
+  stone-muted: "#596158"
+  border: "#d9d6ca"
+  border-strong: "#7c7a70"
+  surface-muted: "#eceae2"
   paper: "#fffdf8"
   success: "#256b4d"
   success-soft: "#e3f1e9"
@@ -28,7 +28,7 @@ colors:
   danger-soft: "#f9e4de"
   info: "#245f78"
   info-soft: "#e3eff3"
-  media-overlay: "rgba(0, 0, 0, .72)"
+  media-overlay: "rgba(23, 29, 25, .74)"
 contrast:
   body-copy:
     fg: charcoal
@@ -92,19 +92,19 @@ contrast:
     note: form control outline on paper
 typography:
   display:
-    fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
+    fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
     fontSize: "68px"
     fontWeight: 700
     lineHeight: 1.38
     letterSpacing: "0"
   headline:
-    fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
+    fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
     fontSize: "56px"
     fontWeight: 700
     lineHeight: 1.38
     letterSpacing: "0"
   title:
-    fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
+    fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
     fontSize: "24px"
     fontWeight: 700
     lineHeight: 1.4
@@ -122,13 +122,13 @@ typography:
     lineHeight: 1.4
     letterSpacing: "0"
   h2:
-    fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
+    fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
     fontSize: "36px"
     fontWeight: 700
     lineHeight: 1.38
     letterSpacing: "0"
   h4:
-    fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
+    fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
     fontSize: "20px"
     fontWeight: 700
     lineHeight: 1.38
@@ -170,31 +170,31 @@ typography:
     lineHeight: 1.35
     letterSpacing: "0"
   mobile-display:
-    fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
+    fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
     fontSize: "44px"
     fontWeight: 700
     lineHeight: 1.38
     letterSpacing: "0"
   mobile-headline:
-    fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
+    fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
     fontSize: "38px"
     fontWeight: 700
     lineHeight: 1.38
     letterSpacing: "0"
   mobile-h2:
-    fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
+    fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
     fontSize: "28px"
     fontWeight: 700
     lineHeight: 1.38
     letterSpacing: "0"
   mobile-h3:
-    fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
+    fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
     fontSize: "23px"
     fontWeight: 700
     lineHeight: 1.38
     letterSpacing: "0"
   mobile-h4:
-    fontFamily: "Noto Serif, Georgia, Times New Roman, serif"
+    fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
     fontSize: "19px"
     fontWeight: 700
     lineHeight: 1.38

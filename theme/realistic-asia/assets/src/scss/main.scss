@@ -1429,13 +1429,14 @@ a:hover {
    mobile footer, and scroll-triggered mobile dock.
    ------------------------------------------------------------------------- */
 
-// Architectural header branding (gold-bordered dragonfly emblem + centered uppercase wordmark on mobile).
+// Architectural header branding (official sand-bordered dragonfly seal + slender REALISTIC ASIA wordmark).
 .site-header {
 	background: var(--ivory);
+	border-bottom: 1px solid var(--border);
 }
 
 .site-header__inner {
-	min-height: 62px;
+	min-height: 64px;
 	display: grid;
 	grid-template-columns: 1fr auto;
 	align-items: center;
@@ -1445,38 +1446,41 @@ a:hover {
 .branding {
 	display: flex;
 	align-items: center;
-	gap: 12px;
+	gap: 14px;
 	min-width: 0;
 }
 
 .branding__emblem {
-	display: inline-grid;
-	place-items: center;
-	width: 40px;
-	height: 40px;
-	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	padding: 4px;
 	border: 1px solid var(--heritage-gold);
-	border-radius: 2px;
-	background: var(--paper);
-	color: var(--heritage-gold-ink);
+	border-radius: 0;
+	flex-shrink: 0;
 	text-decoration: none;
-	transition: background-color 0.16s ease, color 0.16s ease;
-}
 
-.branding__emblem:hover {
-	background: var(--heritage-gold);
-	color: var(--charcoal);
+	img {
+		width: 100%;
+		height: 100%;
+		display: block;
+		object-fit: contain;
+	}
 }
 
 .branding__name {
-	font-family: var(--font-body);
-	font-size: 0.9375rem;
-	font-weight: 600;
-	letter-spacing: 0.15em;
-	text-transform: uppercase;
-	color: var(--forest-deep);
+	display: inline-flex;
+	align-items: center;
 	text-decoration: none;
 	white-space: nowrap;
+}
+
+.branding__wordmark {
+	display: block;
+	height: 18px;
+	width: auto;
 }
 
 @media (max-width: 1023px) {
@@ -1485,7 +1489,7 @@ a:hover {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		min-height: 62px;
+		min-height: 64px;
 	}
 
 	.branding {
@@ -1499,65 +1503,94 @@ a:hover {
 		left: 50%;
 		top: 50%;
 		transform: translate(-50%, -50%);
-		text-align: center;
-		white-space: nowrap;
-		font-size: 1rem;
-		letter-spacing: 0.16em;
+	}
+
+	.branding__wordmark {
+		height: 17px;
 	}
 
 	.nav-toggle {
 		width: 42px;
 		height: 42px;
-		background: var(--paper);
+		background: transparent;
 		border: 1px solid var(--border);
 		border-radius: 2px;
 		flex-shrink: 0;
+	}
+
+	.nav-toggle__bars,
+	.nav-toggle__bars::before,
+	.nav-toggle__bars::after {
+		width: 16px;
+		height: 1.5px;
+		background: var(--forest);
+		border-radius: 0;
+	}
+
+	.nav-toggle__bars::before {
+		top: -5px;
+	}
+
+	.nav-toggle__bars::after {
+		top: 5px;
 	}
 }
 
 @media (min-width: 1024px) {
 	.site-header__inner {
 		display: flex;
-		min-height: 76px;
+		min-height: 78px;
 		justify-content: space-between;
+	}
+
+	.branding__emblem,
+	.branding__emblem img {
+		width: 48px;
+		height: 48px;
+	}
+
+	.branding__wordmark {
+		height: 16px;
 	}
 }
 
-// Gold-fill CTA matching DESIGN.md contrast rule (charcoal ink on heritage-gold, >= 4.5:1).
+// Primary dark CTA & Khaki-gold CTA matching realisticasia.com (5.01:1 WCAG AA contrast).
 .button--gold {
 	background: var(--heritage-gold);
 	color: var(--charcoal);
 	border-color: var(--heritage-gold);
-	border-radius: 2px;
-	letter-spacing: 0.06em;
+	border-radius: 0;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
-	font-size: 0.8125rem;
-	font-weight: 700;
+	font-size: 0.75rem;
+	font-weight: 600;
+	min-height: 48px;
 }
 
 .button--gold:hover,
 .button--gold:focus-visible {
-	background: #cca55d;
-	border-color: #cca55d;
+	background: #cdbf98;
+	border-color: #cdbf98;
 	color: var(--charcoal);
 }
 
 .button--outline-light {
 	background: transparent;
-	color: var(--paper);
-	border: 1px solid color-mix(in srgb, var(--paper) 48%, transparent);
-	border-radius: 2px;
-	letter-spacing: 0.06em;
+	color: #fff;
+	border: 1px solid rgba(255, 255, 255, 0.52);
+	border-radius: 0;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
-	font-size: 0.8125rem;
-	font-weight: 700;
+	font-size: 0.75rem;
+	font-weight: 600;
+	min-height: 48px;
 }
 
 .button--outline-light:hover,
 .button--outline-light:focus-visible {
-	background: color-mix(in srgb, var(--paper) 12%, transparent);
-	border-color: var(--paper);
-	color: var(--paper);
+	background: #fff;
+	border-color: #fff;
+	color: var(--forest-deep);
 }
 
 .home .site-footer {
@@ -1565,96 +1598,128 @@ a:hover {
 }
 
 .eyebrow--gold {
-	color: #dfc07b;
+	color: #cdbf98;
 }
 
 .eyebrow--gold-ink {
 	color: var(--heritage-gold-ink);
 }
 
-// 1. Hero Banner: bright scenic upper half fading cleanly into solid Deep Forest bottom.
+// 1. Hero Banner: on mobile, clean top photo band fading completely into solid #1f2723
+//    ABOVE the headline (filling 100svh cleanly with zero background clutter behind text).
 .hero--home {
-	min-height: clamp(640px, 88svh, 820px);
-	align-items: flex-end;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: stretch;
+	min-height: calc(100svh - 64px);
 	background: var(--forest-deep);
 }
 
 .hero--home .hero__media {
-	height: 74%;
-	bottom: auto;
+	position: relative;
+	inset: auto;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	max-height: 38svh;
+	flex-shrink: 0;
+	-webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+	mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
 }
 
 .hero--home .hero__media::after {
 	background: linear-gradient(
-		to bottom,
-		rgba(10, 27, 21, 0.08) 0%,
-		rgba(10, 27, 21, 0.16) 42%,
-		rgba(23, 53, 43, 0.82) 76%,
+		180deg,
+		transparent 45%,
+		rgba(31, 39, 35, 0.52) 78%,
 		var(--forest-deep) 100%
 	);
 }
 
+.hero--home .hero__inner {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	margin-top: -1.5rem;
+	padding-block: 0.75rem 2rem;
+	z-index: 2;
+}
+
 @media (min-width: 960px) {
 	.hero--home {
-		min-height: clamp(620px, 82vh, 780px);
+		flex-direction: row;
+		min-height: clamp(620px, calc(100svh - 78px), 840px);
 		align-items: center;
 	}
 
 	.hero--home .hero__media {
+		position: absolute;
+		inset: 0;
 		height: 100%;
-		bottom: 0;
+		max-height: none;
+		aspect-ratio: auto;
+		-webkit-mask-image: none;
+		mask-image: none;
 	}
 
 	.hero--home .hero__media::after {
 		background:
-			linear-gradient(90deg, rgba(14, 34, 27, 0.88) 0%, rgba(14, 34, 27, 0.52) 52%, rgba(14, 34, 27, 0.14) 100%),
-			linear-gradient(to top, rgba(14, 34, 27, 0.72) 0%, transparent 55%);
+			linear-gradient(90deg, rgba(23, 29, 25, 0.86) 0%, rgba(23, 29, 25, 0.48) 52%, rgba(23, 29, 25, 0.14) 100%),
+			linear-gradient(to top, rgba(23, 29, 25, 0.72) 0%, transparent 55%);
 	}
-}
 
-.hero--home .hero__inner {
-	padding-block: clamp(14rem, 34svh, 19rem) clamp(2.5rem, 4vh, 3.5rem);
-}
-
-@media (min-width: 960px) {
 	.hero--home .hero__inner {
+		margin-top: 0;
 		padding-block: clamp(3rem, 5vh, 4.5rem);
 	}
 }
 
 .hero__title--editorial {
-	max-width: 18ch;
-	font-weight: 400;
-	font-size: clamp(2.125rem, 1.35rem + 3vw, 3.75rem);
-	letter-spacing: -0.005em;
+	max-width: 15ch;
+	font-family: var(--font-heading);
+	font-weight: 500;
+	font-size: clamp(2.65rem, 1.5rem + 4.2vw, 5rem);
+	line-height: 1.08;
+	letter-spacing: -0.01em;
+	font-variant-numeric: lining-nums;
 
 	em {
 		font-style: italic;
-		font-weight: 400;
-		color: #dfc07b;
+		font-weight: 500;
+		color: #cdbf98;
 	}
 }
 
-.hero--home .hero__lead {
-	font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.0625rem);
-	line-height: 1.65;
-	color: color-mix(in srgb, var(--paper) 84%, transparent);
-	max-width: 54ch;
+// Protect stacked Vietnamese diacritics without clipping while keeping EN razor-tight.
+:lang(vi) .hero__title--editorial {
+	line-height: 1.24;
+	font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.5rem);
 }
 
-// Single-line 52px sharp-cornered inline search bar (never stacks on mobile).
+.hero--home .hero__lead {
+	font-size: clamp(0.9375rem, 0.9rem + 0.25vw, 1.0625rem);
+	font-weight: 300;
+	line-height: 1.65;
+	color: #e9e7df;
+	max-width: 48ch;
+	margin-top: 0.75rem;
+	margin-bottom: 0;
+}
+
+// Single-line 52px sharp 0px inline search bar matching realisticasia.com.
 .hero-search {
 	display: flex;
 	flex-wrap: nowrap;
 	align-items: center;
 	gap: 8px;
-	max-width: 580px;
+	max-width: 560px;
 	height: 52px;
-	margin-top: var(--space-lg);
-	padding: 3px 3px 3px 14px;
-	background: var(--paper);
-	border-radius: 2px;
-	box-shadow: 0 14px 36px rgba(10, 27, 21, 0.28);
+	margin-top: 1.5rem;
+	padding: 4px 4px 4px 16px;
+	background: var(--ivory);
+	border-radius: 0;
+	box-shadow: none;
 }
 
 .hero-search__icon {
@@ -1671,12 +1736,14 @@ a:hover {
 	background: transparent;
 	font-family: var(--font-body);
 	font-size: 0.9375rem;
-	color: var(--charcoal);
+	font-weight: 300;
+	color: var(--forest);
 	padding: 0 4px;
 }
 
 .hero-search__input::placeholder {
 	color: var(--stone-muted);
+	font-weight: 300;
 }
 
 .hero-search__input:focus {
@@ -1688,24 +1755,24 @@ a:hover {
 	align-items: center;
 	justify-content: center;
 	gap: 6px;
-	width: 46px;
-	height: 46px;
+	width: 44px;
+	height: 44px;
 	flex-shrink: 0;
 	border: 0;
-	border-radius: 2px;
+	border-radius: 0;
 	background: var(--heritage-gold);
 	color: var(--charcoal);
 	font-family: var(--font-body);
-	font-size: 0.8125rem;
-	font-weight: 700;
-	letter-spacing: 0.06em;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	cursor: pointer;
 	transition: background-color 0.16s ease;
 }
 
 .hero-search__submit:hover {
-	background: #cca55d;
+	background: #cdbf98;
 }
 
 .hero-search__submit-label {
@@ -1724,7 +1791,7 @@ a:hover {
 }
 
 .hero--home .hero__actions {
-	margin-top: var(--space-md);
+	margin-top: 1.25rem;
 	gap: 10px;
 }
 
@@ -1739,66 +1806,89 @@ a:hover {
 	}
 }
 
-// Editorial bands & light-weight Noto Serif headings matching realisticasia.com.
+// Editorial bands & Cormorant Garamond headings matching realisticasia.com.
 .band {
-	padding-block: clamp(3.25rem, 2rem + 4.5vw, 5.75rem);
+	padding-block: clamp(3.5rem, 2.2rem + 4.5vw, 6rem);
 
 	h2,
 	h3 {
-		font-weight: 400;
+		font-family: var(--font-heading);
+		font-weight: 500;
+		font-variant-numeric: lining-nums;
+	}
+
+	p:not(.eyebrow):not(.kicker) {
+		font-weight: 300;
 	}
 }
 
 .band--ivory {
 	background-color: var(--ivory);
-	color: var(--charcoal);
+	color: var(--forest);
 }
 
 .band--forest {
 	background-color: var(--forest-deep);
-	color: var(--ivory);
+	color: #e9e7df;
 
 	h2,
 	h3 {
-		color: var(--paper);
+		color: #fff;
 	}
 
 	.lead,
 	p {
-		color: color-mix(in srgb, var(--paper) 80%, transparent);
+		color: #cfccc1;
 	}
 }
 
 // Subtle architectural curved-line pattern (tiny inline SVG data URI).
 .band--pattern {
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M0 60 Q60 0 120 60 Q60 120 0 60 Z' fill='none' stroke='%23b9914b' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M0 60 Q60 0 120 60 Q60 120 0 60 Z' fill='none' stroke='%239b8961' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
 	background-size: 120px 120px;
 }
 
 .band--pattern-dark {
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M0 60 Q60 0 120 60 Q60 120 0 60 Z' fill='none' stroke='%23fffdf8' stroke-opacity='0.045' stroke-width='1'/%3E%3C/svg%3E");
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M0 60 Q60 0 120 60 Q60 120 0 60 Z' fill='none' stroke='%23f7f6f2' stroke-opacity='0.045' stroke-width='1'/%3E%3C/svg%3E");
 	background-size: 120px 120px;
 }
 
 .band__head {
-	margin-bottom: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+	margin-bottom: clamp(2.2rem, 1.5rem + 2vw, 3.25rem);
 
 	h2 {
+		font-size: clamp(2rem, 1.35rem + 2.2vw, 2.9rem);
 		margin-bottom: var(--space-sm);
 	}
 
 	.lead {
 		margin-bottom: 0;
-		font-size: 1rem;
+		font-size: 0.96875rem;
+		font-weight: 300;
+		color: var(--stone-muted);
 	}
+}
+
+.band--forest .band__head .lead {
+	color: #cfccc1;
 }
 
 .band__head--center {
 	text-align: center;
-	max-width: 66ch;
+	max-width: 68ch;
 	margin-inline: auto;
 
+	h2::after {
+		content: "";
+		display: block;
+		width: 48px;
+		height: 1px;
+		margin: 1.15rem auto 0;
+		background: var(--heritage-gold);
+	}
+
 	.lead {
+		margin-top: 1.15rem;
 		margin-inline: auto;
 	}
 }
@@ -1814,28 +1904,28 @@ a:hover {
 	gap: 8px;
 	min-height: 44px;
 	font-size: 0.78rem;
-	font-weight: 700;
+	font-weight: 500;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	color: var(--forest-deep);
+	color: var(--forest);
 	text-decoration: underline;
 	text-underline-offset: 7px;
 	text-decoration-color: var(--heritage-gold);
 }
 
 .editorial-link:hover {
-	color: var(--clay);
+	color: var(--heritage-gold-ink);
 }
 
 .editorial-link--light {
-	color: var(--paper);
+	color: #fff;
 }
 
 .editorial-link--light:hover {
-	color: #dfc07b;
+	color: #cdbf98;
 }
 
-// 2. Three centered unboxed editorial pillars (100% centered on mobile & desktop).
+// 2. Three centered unboxed editorial pillars (thin khaki icons, top hairline, matching realisticasia.com).
 .pillars-grid {
 	display: grid;
 	gap: var(--space-xl);
@@ -1844,9 +1934,7 @@ a:hover {
 @media (min-width: 768px) {
 	.pillars-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: clamp(1.5rem, 1rem + 2vw, 2.75rem);
-		padding-top: var(--space-xl);
-		border-top: 1px solid var(--border);
+		gap: clamp(1.5rem, 1rem + 2.5vw, 3rem);
 	}
 }
 
@@ -1856,40 +1944,37 @@ a:hover {
 	align-items: center;
 	text-align: center;
 	gap: var(--space-sm);
-}
-
-@media (max-width: 767px) {
-	.pillar + .pillar {
-		padding-top: var(--space-xl);
-		border-top: 1px solid var(--border);
-	}
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--border);
 }
 
 .pillar__icon {
 	display: inline-grid;
 	place-items: center;
-	width: 52px;
-	height: 52px;
-	border-radius: 50%;
-	border: 1px solid color-mix(in srgb, var(--heritage-gold) 70%, var(--border));
-	background: var(--paper);
-	color: var(--forest-deep);
-	margin-bottom: var(--space-xs);
+	width: 34px;
+	height: 34px;
+	border: 0;
+	background: transparent;
+	color: var(--heritage-gold);
+	margin-bottom: 0.25rem;
 }
 
 .pillar__title {
-	font-size: 1.25rem;
+	font-size: 1.45rem;
+	font-weight: 500;
 	margin: 0;
 }
 
 .pillar__text {
 	font-size: 0.9375rem;
-	color: var(--stone);
+	font-weight: 300;
+	line-height: 1.7;
+	color: var(--stone-muted);
 	margin: 0;
-	max-width: 34ch;
+	max-width: 38ch;
 }
 
-// 3. Brand Philosophy 55/45 split on Deep Forest (sharp 0px corners).
+// 3. Brand Philosophy 55/45 split on matte Charcoal-Pine (sharp 0px corners).
 .split-story {
 	display: grid;
 	gap: clamp(1.75rem, 1.2rem + 2vw, 3.5rem);
@@ -1898,7 +1983,7 @@ a:hover {
 
 @media (min-width: 860px) {
 	.split-story {
-		grid-template-columns: 1.2fr 1fr;
+		grid-template-columns: 1.15fr 1fr;
 	}
 }
 
@@ -2047,7 +2132,7 @@ a:hover {
 	font-weight: 700;
 	letter-spacing: 0.11em;
 	text-transform: uppercase;
-	color: #dfc07b;
+	color: #cdbf98;
 	margin: 0 0 2px;
 }
 
@@ -2350,7 +2435,7 @@ a:hover {
 }
 
 .who-card:hover .who-card__label {
-	color: #dfc07b;
+	color: #cdbf98;
 }
 
 .who-card__media {
@@ -2550,12 +2635,12 @@ a:hover {
 	min-height: 50px;
 	padding: 12px 16px;
 	border: 1px solid color-mix(in srgb, var(--heritage-gold) 75%, var(--paper));
-	border-radius: 2px;
-	background: rgba(14, 34, 27, 0.78);
+	border-radius: 0;
+	background: rgba(23, 29, 25, 0.82);
 	color: var(--paper);
 	font-family: var(--font-body);
 	font-size: 0.9375rem;
-	font-weight: 500;
+	font-weight: 400;
 
 	option {
 		background: var(--forest-deep);
@@ -2588,8 +2673,8 @@ a:hover {
 .trust-band__title {
 	font-family: var(--font-body);
 	font-size: 0.72rem;
-	font-weight: 700;
-	letter-spacing: 0.16em;
+	font-weight: 600;
+	letter-spacing: 0.24em;
 	text-transform: uppercase;
 	color: var(--stone-muted);
 	margin: 0 0 var(--space-lg);
@@ -2607,16 +2692,20 @@ a:hover {
 	li {
 		padding: 10px 16px;
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		background: transparent;
-		color: var(--forest-deep);
+		color: var(--forest);
 		font-size: 0.78rem;
-		font-weight: 600;
-		letter-spacing: 0.03em;
+		font-weight: 500;
+		letter-spacing: 0.04em;
 	}
 }
 
-// 3-Tier Footer (centered brand + 2-col links on mobile; 4-col top tier on desktop).
+// 3-Tier Footer (deep charcoal #171d19, official white seal + wordmark, 2-col mobile / 3-col desktop).
+.site-footer {
+	background: var(--charcoal);
+}
+
 .site-footer__brand-block {
 	display: flex;
 	flex-direction: column;
@@ -2624,25 +2713,34 @@ a:hover {
 	text-align: center;
 }
 
+.site-footer__brand-link {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 14px;
+	text-decoration: none;
+}
+
 .site-footer__emblem {
 	display: inline-grid;
 	place-items: center;
-	width: 44px;
-	height: 44px;
-	margin-bottom: 12px;
-	border: 1px solid var(--heritage-gold);
-	border-radius: 2px;
-	color: #dfc07b;
+	width: 60px;
+	height: 60px;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	border-radius: 0;
+
+	img {
+		width: 32px;
+		height: auto;
+		display: block;
+	}
 }
 
-.site-footer__brand {
-	font-family: var(--font-body);
-	font-size: 1rem;
-	font-weight: 600;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--paper);
-	margin: 0 0 8px;
+.site-footer__wordmark {
+	display: block;
+	width: 156px;
+	height: auto;
 }
 
 .site-footer__cols {

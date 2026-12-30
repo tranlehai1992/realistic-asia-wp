@@ -18,10 +18,10 @@ $ra_home_url = function_exists( 'pll_home_url' ) ? (string) pll_home_url() : hom
 		<?php the_custom_logo(); ?>
 	<?php else : ?>
 		<a class="branding__emblem" href="<?php echo esc_url( $ra_home_url ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
-			<?php echo ra_emblem_svg(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
+			<img src="<?php echo esc_url( RA_URI . '/assets/img/ra-mark-sand-sq.webp' ); ?>" alt="" width="42" height="42" decoding="async">
 		</a>
 		<a class="branding__name" href="<?php echo esc_url( $ra_home_url ); ?>" rel="home">
-			<?php bloginfo( 'name' ); ?>
+			<img class="branding__wordmark" src="<?php echo esc_url( RA_URI . '/assets/img/ra-wordmark-ink.webp' ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="180" height="19" decoding="async">
 		</a>
 	<?php endif; ?>
 </div>

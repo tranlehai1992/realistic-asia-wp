@@ -59,8 +59,9 @@ function ra_enqueue_assets(): void {
 	wp_dequeue_style( 'global-styles' );
 
 	/*
-	 * Brand typefaces. DESIGN.md specifies Be Vietnam Pro (400, 600, 700, 800)
-	 * and Noto Serif (400, 700, italic 400).
+	 * Brand typefaces: Be Vietnam Pro (300, 400, 500, 600, 700) and
+	 * Cormorant Garamond (400, 500, 600 + italic 400, 500), matching the live
+	 * realisticasia.com editorial typography with full Vietnamese diacritics.
 	 *
 	 * Combined into a single CSS2 request to avoid a second render-blocking
 	 * stylesheet round-trip on first paint.
@@ -70,7 +71,7 @@ function ra_enqueue_assets(): void {
 	 */
 	wp_enqueue_style(
 		'ra-fonts',
-		'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap',
+		'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap',
 		array(),
 		null
 	);

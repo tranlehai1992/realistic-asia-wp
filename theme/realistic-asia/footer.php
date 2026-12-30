@@ -22,10 +22,12 @@ $ra_terms_url        = ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-
 	<div class="container">
 		<div class="site-footer__grid">
 			<div class="site-footer__brand-block">
-				<span class="site-footer__emblem" aria-hidden="true">
-					<?php echo ra_emblem_svg(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
-				</span>
-				<p class="site-footer__brand"><?php bloginfo( 'name' ); ?></p>
+				<a class="site-footer__brand-link" href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? (string) pll_home_url() : home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+					<span class="site-footer__emblem" aria-hidden="true">
+						<img src="<?php echo esc_url( RA_URI . '/assets/img/ra-mark-white.webp' ); ?>" alt="" width="34" height="37" loading="lazy" decoding="async">
+					</span>
+					<img class="site-footer__wordmark" src="<?php echo esc_url( RA_URI . '/assets/img/ra-wordmark-white.webp' ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="160" height="17" loading="lazy" decoding="async">
+				</a>
 				<p class="site-footer__lead"><?php esc_html_e( 'Điều hành du lịch thiết kế riêng từ năm 2011. Hà Nội · Bangkok · Siem Reap · Luang Prabang.', 'realistic-asia' ); ?></p>
 			</div>
 
