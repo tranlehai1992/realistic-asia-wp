@@ -36,7 +36,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 
 <link rel='stylesheet' id='ra-fonts-css' href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&#038;family=Noto+Serif:ital,wght@0,400;0,700;1,400&#038;display=swap' media='all' />
-<link rel='stylesheet' id='ra-main-css' href='/realistic-asia-wp/wp-content/themes/realistic-asia/assets/dist/main.css?ver=1798620459' media='all' />
+<link rel='stylesheet' id='ra-main-css' href='/realistic-asia-wp/wp-content/themes/realistic-asia/assets/dist/main.css?ver=1798623489' media='all' />
 <link rel="canonical" href="/realistic-asia-wp/" />
 </head>
 <body class="home wp-singular page-template-default page page-id-752 wp-embed-responsive wp-theme-realistic-asia">
@@ -436,182 +436,432 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </div>
 
 <main id="main" class="site-main" tabindex="-1">
+	<!-- 1. Hero Banner with inline search & dual editorial actions -->
 	<section class="hero hero--home">
 					<div class="hero__media">
 				<img width="1516" height="1012" src="/realistic-asia-wp/wp-content/uploads/2026/12/Vietnam.jpeg" class="attachment-ra-hero size-ra-hero" alt="" loading="eager" decoding="sync" sizes="100vw" fetchpriority="high" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/Vietnam.jpeg 1516w, /realistic-asia-wp/wp-content/uploads/2026/12/Vietnam-300x200.jpeg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/Vietnam-1024x684.jpeg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/Vietnam-768x513.jpeg 768w" />			</div>
 		
 		<div class="container hero__inner">
-			<p class="eyebrow">Chuyên gia du lịch bản địa</p>
-			<h1 class="hero__title">Hành trình châu Á được thiết kế riêng cho bạn</h1>
+			<h1 class="hero__title hero__title--editorial">
+				Nghệ thuật kiến tạo <em>hành trình riêng tại châu Á.</em>			</h1>
 			<p class="hero__lead">
-				Chúng tôi lắng nghe nhịp đi, sở thích và quỹ thời gian của bạn, rồi dựng nên một lịch trình không giống bất kỳ ai khác.			</p>
+				Đối tác điều hành bản địa tại Đông Nam Á từ năm 2011 — thiết kế hành trình riêng dựa trên am hiểu thực tế, những kết nối chân thành và trải nghiệm chọn lọc.			</p>
+
+			<form class="hero-search" role="search" method="get" action="/realistic-asia-wp/">
+				<label class="screen-reader-text" for="hero-search-input">
+					Tìm điểm đến hoặc hành trình				</label>
+				<span class="hero-search__icon" aria-hidden="true">
+					<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>				</span>
+				<input
+					id="hero-search-input"
+					class="hero-search__input"
+					type="search"
+					name="s"
+					placeholder="Tìm điểm đến, thành phố hoặc hành trình..."
+					autocomplete="off"
+				>
+				<button type="submit" class="button button--primary hero-search__submit">
+					Tìm kiếm					<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>				</button>
+			</form>
+
 			<div class="hero__actions">
-				<a class="button button--primary button--large" href="/realistic-asia-wp/lien-he/">
-					<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>					Thiết kế hành trình				</a>
-									<a class="button button--on-dark button--large" href="/realistic-asia-wp/diem-den/">
-						Khám phá điểm đến					</a>
+				<a class="button button--primary" href="/realistic-asia-wp/lien-he/">
+					Thiết kế hành trình				</a>
+									<a class="hero__text-link" href="/realistic-asia-wp/hanh-trinh/">
+						Xem hành trình gợi ý						<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>					</a>
 							</div>
 		</div>
 	</section>
 
-	<section class="proof-strip" aria-label="Vì sao chọn Realistic Asia">
+	<!-- 2. Value Proposition Band — 3 unboxed editorial pillars -->
+	<section class="band band--ivory band--pattern">
 		<div class="container">
-			<div class="proof-strip__grid">
-									<div class="proof-item">
-						<span class="proof-item__icon" aria-hidden="true">
-							<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>						</span>
-						<div>
-							<h2 class="proof-item__title">Hành trình thiết kế riêng</h2>
-							<p class="proof-item__text">Mọi lịch trình được xây dựng theo nhịp đi, sở thích và quỹ thời gian của riêng bạn.</p>
-						</div>
-					</div>
-									<div class="proof-item">
-						<span class="proof-item__icon" aria-hidden="true">
-							<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>						</span>
-						<div>
-							<h2 class="proof-item__title">Chuyên gia bản địa từ 2011</h2>
-							<p class="proof-item__text">Văn phòng trực tiếp tại Hà Nội, Bangkok, Siem Reap và Luang Prabang khắp 15 điểm đến châu Á.</p>
-						</div>
-					</div>
-									<div class="proof-item">
-						<span class="proof-item__icon" aria-hidden="true">
+			<header class="band__head band__head--center">
+				<p class="eyebrow">Vì sao đồng hành cùng chúng tôi</p>
+				<h2>Đội ngũ bản địa như cánh tay nối dài cho hành trình của bạn</h2>
+				<p class="lead">Dù bạn đang lên kế hoạch cho chuyến đi trong mơ của gia đình hay tìm kiếm đối tác điều hành tin cậy tại châu Á, đội ngũ của chúng tôi luôn giúp mọi chặng đi nhẹ nhàng và trọn vẹn.</p>
+			</header>
+
+			<hr class="band__rule">
+
+			<div class="pillars-grid">
+									<div class="pillar">
+						<span class="pillar__icon" aria-hidden="true">
 							<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>						</span>
-						<div>
-							<h2 class="proof-item__title">Trải nghiệm địa phương thật</h2>
-							<p class="proof-item__text">Kết nối trực tiếp cùng nghệ nhân, đầu bếp và cộng đồng bản địa thay vì lịch trình đại trà.</p>
-						</div>
+						<h3 class="pillar__title">Đội ngũ bản địa, am hiểu thực tế</h3>
+						<p class="pillar__text">Các chuyên gia sống và làm việc trực tiếp tại Hà Nội, Bangkok, Siem Reap và Luang Prabang, khảo sát từng điểm dừng bằng trải nghiệm thật.</p>
 					</div>
-									<div class="proof-item">
-						<span class="proof-item__icon" aria-hidden="true">
-							<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>						</span>
-						<div>
-							<h2 class="proof-item__title">Du lịch có trách nhiệm</h2>
-							<p class="proof-item__text">Ưu tiên nhà cung cấp địa phương, bảo tồn văn hóa và đồng hành cùng các dự án cộng đồng.</p>
-						</div>
+									<div class="pillar">
+						<span class="pillar__icon" aria-hidden="true">
+							<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>						</span>
+						<h3 class="pillar__title">Một chuyên gia đồng hành xuyên suốt</h3>
+						<p class="pillar__text">Từ cuộc trao đổi ý tưởng đầu tiên đến lúc kết thúc chuyến đi, một chuyên gia riêng theo sát từng yêu cầu và điều chỉnh linh hoạt theo nhịp của bạn.</p>
+					</div>
+									<div class="pillar">
+						<span class="pillar__icon" aria-hidden="true">
+							<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>						</span>
+						<h3 class="pillar__title">Đề xuất nhanh, hỗ trợ 24/7 tại điểm đến</h3>
+						<p class="pillar__text">Lịch trình cá nhân hóa minh bạch, xác nhận dịch vụ trực tiếp cùng nhà cung cấp địa phương và đường dây hỗ trợ 24/7 trong suốt hành trình.</p>
 					</div>
 							</div>
 		</div>
 	</section>
 
-			<section class="section">
-			<div class="container">
-				<div class="section__head">
-					<div>
-						<p class="eyebrow">15 điểm đến châu Á</p>
-						<h2>Điểm đến nổi bật</h2>
-						<p class="lead">Từ Việt Nam, Thái Lan, Campuchia, Lào đến Nhật Bản và Bali — mỗi vùng đất là một nhịp sống riêng.</p>
-					</div>
-											<a class="section__more" href="/realistic-asia-wp/diem-den/">
-							Xem tất cả điểm đến							<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</a>
-									</div>
-				<div class="grid grid--3">
-					<article class="destination-card">
-			<div class="destination-card__media" aria-hidden="true">
-			<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/Vietnam.jpeg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/Vietnam.jpeg 1516w, /realistic-asia-wp/wp-content/uploads/2026/12/Vietnam-300x200.jpeg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/Vietnam-1024x684.jpeg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/Vietnam-768x513.jpeg 768w" />		</div>
-	
-	<div class="destination-card__content">
-		<p class="eyebrow destination-card__eyebrow">Điểm đến</p>
-
-		
-		<h3 class="destination-card__title">
-			<a class="destination-card__link" href="/realistic-asia-wp/diem-den/viet-nam/">Việt Nam</a>
-		</h3>
-
-					<p class="destination-card__excerpt">Đi hết chiều dài đất nước, bạn sẽ thấy mỗi vùng có một cách sống riêng — và&hellip;</p>
-			</div>
-</article>
-<article class="destination-card">
-			<div class="destination-card__media" aria-hidden="true">
-			<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/Thailand.jpeg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/Thailand.jpeg 1268w, /realistic-asia-wp/wp-content/uploads/2026/12/Thailand-300x200.jpeg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/Thailand-1024x682.jpeg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/Thailand-768x512.jpeg 768w" />		</div>
-	
-	<div class="destination-card__content">
-		<p class="eyebrow destination-card__eyebrow">Điểm đến</p>
-
-		
-		<h3 class="destination-card__title">
-			<a class="destination-card__link" href="/realistic-asia-wp/diem-den/thai-lan/">Thái Lan</a>
-		</h3>
-
-					<p class="destination-card__excerpt">Nơi bạn có thể sáng viếng chùa, trưa ăn ở chợ, chiều ra biển Andaman mà vẫn kịp&hellip;</p>
-			</div>
-</article>
-<article class="destination-card">
-			<div class="destination-card__media" aria-hidden="true">
-			<img width="712" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/Cambodia.jpeg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/Cambodia.jpeg 1590w, /realistic-asia-wp/wp-content/uploads/2026/12/Cambodia-300x202.jpeg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/Cambodia-1024x690.jpeg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/Cambodia-768x518.jpeg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/Cambodia-1536x1036.jpeg 1536w" />		</div>
-	
-	<div class="destination-card__content">
-		<p class="eyebrow destination-card__eyebrow">Điểm đến</p>
-
-		
-		<h3 class="destination-card__title">
-			<a class="destination-card__link" href="/realistic-asia-wp/diem-den/campuchia/">Campuchia</a>
-		</h3>
-
-					<p class="destination-card__excerpt">Nhiều người đến vì Angkor rồi ở lại lâu hơn dự tính, vì làng nổi Tonlé Sap và&hellip;</p>
-			</div>
-</article>
-<article class="destination-card">
-			<div class="destination-card__media" aria-hidden="true">
-			<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/Laos.jpeg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/Laos.jpeg 1314w, /realistic-asia-wp/wp-content/uploads/2026/12/Laos-300x200.jpeg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/Laos-1024x682.jpeg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/Laos-768x511.jpeg 768w" />		</div>
-	
-	<div class="destination-card__content">
-		<p class="eyebrow destination-card__eyebrow">Điểm đến</p>
-
-		
-		<h3 class="destination-card__title">
-			<a class="destination-card__link" href="/realistic-asia-wp/diem-den/lao/">Lào</a>
-		</h3>
-
-					<p class="destination-card__excerpt">Ở Luang Prabang, buổi sáng bắt đầu bằng tiếng chuông chùa và kết thúc chậm hơn bạn tưởng.</p>
-			</div>
-</article>
-<article class="destination-card">
-			<div class="destination-card__media" aria-hidden="true">
-			<img width="573" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-scaled.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-scaled.jpg 2560w, /realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-300x251.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-1024x858.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-768x644.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-1536x1288.jpg 1536w, /realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-2048x1717.jpg 2048w" />		</div>
-	
-	<div class="destination-card__content">
-		<p class="eyebrow destination-card__eyebrow">Điểm đến</p>
-
-		
-		<h3 class="destination-card__title">
-			<a class="destination-card__link" href="/realistic-asia-wp/diem-den/nhat-ban/">Nhật Bản</a>
-		</h3>
-
-					<p class="destination-card__excerpt">Bạn đến vì Kyoto và Tokyo, rồi nhận ra vùng nông thôn mới là nơi Nhật Bản đổi&hellip;</p>
-			</div>
-</article>
-<article class="destination-card">
-			<div class="destination-card__media" aria-hidden="true">
-			<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-scaled.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-scaled.jpg 2560w, /realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-1024x683.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-768x512.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-1536x1025.jpg 1536w, /realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-2048x1366.jpg 2048w" />		</div>
-	
-	<div class="destination-card__content">
-		<p class="eyebrow destination-card__eyebrow">Điểm đến</p>
-
-		
-		<h3 class="destination-card__title">
-			<a class="destination-card__link" href="/realistic-asia-wp/diem-den/bali-indonesia/">Bali (Indonesia)</a>
-		</h3>
-
-					<p class="destination-card__excerpt">Đảo mà tín ngưỡng hiện diện trong sinh hoạt hằng ngày, từ mâm lễ trước cửa nhà đến&hellip;</p>
-			</div>
-</article>
+	<!-- 3. Brand Philosophy Band — Deep Forest 55/45 split -->
+	<section class="band band--forest band--pattern-dark">
+		<div class="container">
+			<div class="split-story">
+				<div class="split-story__media">
+											<img width="733" height="1100" src="/realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi.jpg" class="attachment-ra-hero size-ra-hero" alt="" loading="lazy" decoding="async" sizes="auto, 100vw" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi.jpg 1280w, /realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi-200x300.jpg 200w, /realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi-683x1024.jpg 683w, /realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi-768x1152.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi-1024x1536.jpg 1024w" />									</div>
+				<div class="split-story__body">
+					<p class="eyebrow eyebrow--gold">Triết lý của chúng tôi</p>
+					<h2>Châu Á vượt xa những điểm quen thuộc</h2>
+					<p>Tại Realistic Asia, các chuyên gia bản địa thiết kế những hành trình riêng và trải nghiệm độc quyền giúp du khách chạm vào bản sắc thật của từng vùng đất — không vội vã, không rập khuôn.</p>
+					<a class="editorial-link editorial-link--light" href="/realistic-asia-wp/gioi-thieu/">
+						Câu chuyện &amp; triết lý						<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>					</a>
 				</div>
 			</div>
+		</div>
+	</section>
+
+	<!-- 4. Tailor-Made Design Band — Cream left fading into full-bleed photo right -->
+	<section class="tailor-band">
+					<div class="tailor-band__media" aria-hidden="true">
+				<img width="1000" height="666" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1911.jpg" class="attachment-ra-hero size-ra-hero" alt="Realistic Asia 1911" loading="lazy" decoding="async" sizes="auto, 100vw" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1911.jpg 1000w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-768x511.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-720x480.jpg 720w" />			</div>
+				<div class="container tailor-band__inner">
+			<div class="tailor-band__body">
+				<p class="eyebrow eyebrow--gold-ink">Cách chúng tôi thiết kế</p>
+				<h2>Nghệ thuật của hành trình thiết kế riêng</h2>
+				<p>Chúng tôi tin rằng những chuyến đi đáng nhớ nhất đến từ sự kết nối chân thành với con người, văn hóa và truyền thống địa phương.</p>
+				<p>Mọi hành trình chúng tôi dựng nên đều được tinh chỉnh kỹ lưỡng theo nhịp đi và mong muốn của bạn để đưa những kết nối ấy vào đời thực.</p>
+				<a class="editorial-link" href="/realistic-asia-wp/hanh-trinh/">
+					Khám phá hành trình thiết kế riêng					<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- 5. Destinations Grid — 4x2 edge-to-edge photo tiles on Deep Forest -->
+			<section class="band band--forest band--pattern-dark">
+			<div class="container">
+				<header class="band__head band__head--center">
+					<h2>Châu Á qua góc nhìn bản địa</h2>
+					<p class="lead">Mỗi điểm đến đều mang cá tính, văn hóa và câu chuyện riêng. Khám phá những vùng đất khơi nguồn cho các hành trình của chúng tôi khắp châu Á.</p>
+				</header>
+
+				<div class="dest-mosaic">
+											<article class="dest-tile">
+															<div class="dest-tile__media" aria-hidden="true">
+									<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/Vietnam.jpeg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/Vietnam.jpeg 1516w, /realistic-asia-wp/wp-content/uploads/2026/12/Vietnam-300x200.jpeg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/Vietnam-1024x684.jpeg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/Vietnam-768x513.jpeg 768w" />								</div>
+														<div class="dest-tile__content">
+								<p class="dest-tile__tag">Vẻ đẹp vượt thời gian</p>
+								<h3 class="dest-tile__title">
+									<a class="dest-tile__link" href="/realistic-asia-wp/diem-den/viet-nam/">Việt Nam</a>
+								</h3>
+							</div>
+						</article>
+												<article class="dest-tile">
+															<div class="dest-tile__media" aria-hidden="true">
+									<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/Thailand.jpeg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/Thailand.jpeg 1268w, /realistic-asia-wp/wp-content/uploads/2026/12/Thailand-300x200.jpeg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/Thailand-1024x682.jpeg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/Thailand-768x512.jpeg 768w" />								</div>
+														<div class="dest-tile__content">
+								<p class="dest-tile__tag">Tinh thần phương Đông</p>
+								<h3 class="dest-tile__title">
+									<a class="dest-tile__link" href="/realistic-asia-wp/diem-den/thai-lan/">Thái Lan</a>
+								</h3>
+							</div>
+						</article>
+												<article class="dest-tile">
+															<div class="dest-tile__media" aria-hidden="true">
+									<img width="712" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/Cambodia.jpeg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/Cambodia.jpeg 1590w, /realistic-asia-wp/wp-content/uploads/2026/12/Cambodia-300x202.jpeg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/Cambodia-1024x690.jpeg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/Cambodia-768x518.jpeg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/Cambodia-1536x1036.jpeg 1536w" />								</div>
+														<div class="dest-tile__content">
+								<p class="dest-tile__tag">Kỳ quan cổ đại</p>
+								<h3 class="dest-tile__title">
+									<a class="dest-tile__link" href="/realistic-asia-wp/diem-den/campuchia/">Campuchia</a>
+								</h3>
+							</div>
+						</article>
+												<article class="dest-tile">
+															<div class="dest-tile__media" aria-hidden="true">
+									<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/Laos.jpeg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/Laos.jpeg 1314w, /realistic-asia-wp/wp-content/uploads/2026/12/Laos-300x200.jpeg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/Laos-1024x682.jpeg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/Laos-768x511.jpeg 768w" />								</div>
+														<div class="dest-tile__content">
+								<p class="dest-tile__tag">Nhịp sống an yên</p>
+								<h3 class="dest-tile__title">
+									<a class="dest-tile__link" href="/realistic-asia-wp/diem-den/lao/">Lào</a>
+								</h3>
+							</div>
+						</article>
+												<article class="dest-tile">
+															<div class="dest-tile__media" aria-hidden="true">
+									<img width="573" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-scaled.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-scaled.jpg 2560w, /realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-300x251.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-1024x858.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-768x644.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-1536x1288.jpg 1536w, /realistic-asia-wp/wp-content/uploads/2026/12/suoi-thau-2048x1717.jpg 2048w" />								</div>
+														<div class="dest-tile__content">
+								<p class="dest-tile__tag">Nét đẹp tinh tế</p>
+								<h3 class="dest-tile__title">
+									<a class="dest-tile__link" href="/realistic-asia-wp/diem-den/nhat-ban/">Nhật Bản</a>
+								</h3>
+							</div>
+						</article>
+												<article class="dest-tile">
+															<div class="dest-tile__media" aria-hidden="true">
+									<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-scaled.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-scaled.jpg 2560w, /realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-1024x683.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-768x512.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-1536x1025.jpg 1536w, /realistic-asia-wp/wp-content/uploads/2026/12/pexels-phonsay-phothisomphane-28825-16582229-2048x1366.jpg 2048w" />								</div>
+														<div class="dest-tile__content">
+								<p class="dest-tile__tag">Bản sắc đảo ngọc</p>
+								<h3 class="dest-tile__title">
+									<a class="dest-tile__link" href="/realistic-asia-wp/diem-den/bali-indonesia/">Bali (Indonesia)</a>
+								</h3>
+							</div>
+						</article>
+												<article class="dest-tile">
+															<div class="dest-tile__media" aria-hidden="true">
+									<img width="573" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/korea-1-scaled.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/korea-1-scaled.jpg 2560w, /realistic-asia-wp/wp-content/uploads/2026/12/korea-1-300x251.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/korea-1-1024x858.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/korea-1-768x644.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/korea-1-1536x1288.jpg 1536w, /realistic-asia-wp/wp-content/uploads/2026/12/korea-1-2048x1717.jpg 2048w" />								</div>
+														<div class="dest-tile__content">
+								<p class="dest-tile__tag">Di sản chuyển động</p>
+								<h3 class="dest-tile__title">
+									<a class="dest-tile__link" href="/realistic-asia-wp/diem-den/han-quoc/">Hàn Quốc</a>
+								</h3>
+							</div>
+						</article>
+												<article class="dest-tile">
+															<div class="dest-tile__media" aria-hidden="true">
+									<img width="480" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/Khung-vuong.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/Khung-vuong.jpg 900w, /realistic-asia-wp/wp-content/uploads/2026/12/Khung-vuong-300x300.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/Khung-vuong-150x150.jpg 150w, /realistic-asia-wp/wp-content/uploads/2026/12/Khung-vuong-768x768.jpg 768w" />								</div>
+														<div class="dest-tile__content">
+								<p class="dest-tile__tag">Dấu ấn ngàn năm</p>
+								<h3 class="dest-tile__title">
+									<a class="dest-tile__link" href="/realistic-asia-wp/diem-den/trung-quoc/">Trung Quốc</a>
+								</h3>
+							</div>
+						</article>
+										</div>
+
+									<p class="band__center-cta">
+						<a class="editorial-link editorial-link--light" href="/realistic-asia-wp/diem-den/">
+							Khám phá tất cả 15 điểm đến							<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</a>
+					</p>
+							</div>
 		</section>
 	
-			<section class="section section--muted">
+	<!-- 6. Signature Experiences — Split Spotlight Card + Horizontal Carousel -->
+			<section class="band band--ivory">
 			<div class="container">
-				<div class="section__head">
-					<div>
-						<p class="eyebrow">Lịch trình gợi ý</p>
-						<h2>Hành trình gợi ý</h2>
-						<p class="lead">Những lịch trình mẫu để bắt đầu. Mọi hành trình đều có thể điều chỉnh theo ý bạn.</p>
+				<header class="band__head band__head--center">
+					<p class="eyebrow eyebrow--gold-ink">Độc quyền tại Realistic Asia</p>
+					<h2>Trải nghiệm bản địa độc quyền</h2>
+					<p class="lead">Đi xa hơn những điểm check-in quen thuộc bằng các cuộc gặp gỡ chọn lọc với con người, truyền thống và câu chuyện bản địa khắp châu Á.</p>
+				</header>
+
+				<article class="exp-spotlight">
+					<div class="exp-spotlight__media">
+													<img width="900" height="603" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-4049.jpg" class="attachment-ra-hero size-ra-hero" alt="Realistic Asia 4049" loading="lazy" decoding="async" sizes="auto, 100vw" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-4049.jpg 900w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-4049-300x201.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-4049-768x515.jpg 768w" />												<p class="exp-spotlight__caption">Ba Vì · Việt Nam</p>
 					</div>
-											<a class="section__more" href="/realistic-asia-wp/hanh-trinh/">
-							Xem tất cả hành trình							<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</a>
-									</div>
-				<div class="grid grid--3">
-					<article class="card card--tour">
+					<div class="exp-spotlight__body">
+						<p class="eyebrow eyebrow--gold-ink">Ẩm thực &amp; Đời sống làng quê</p>
+						<h3 class="exp-spotlight__title">
+							<a href="/realistic-asia-wp/trai-nghiem/du-lich-sinh-thai-ba-vi-doi-che-va-thao-duoc-muong/">
+								Du lịch sinh thái Ba Vì — Đồi chè, nấu ăn và thảo dược Mường							</a>
+						</h3>
+						<p class="exp-spotlight__text">
+							Thăm đồi chè thủ công của cựu chiến binh tại làng Ri, nấu ăn tại làng Mộc, đạp xe qua đồng lúa và ngâm chân thảo dược người Mường.						</p>
+						<div class="exp-spotlight__actions">
+							<a class="button button--primary" href="/realistic-asia-wp/lien-he/?trai-nghiem=du-lich-sinh-thai-ba-vi-doi-che-va-thao-duoc-muong">
+								Thêm vào yêu cầu tư vấn							</a>
+							<a class="editorial-link" href="/realistic-asia-wp/trai-nghiem/du-lich-sinh-thai-ba-vi-doi-che-va-thao-duoc-muong/">
+								Xem chi tiết								<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>							</a>
+						</div>
+					</div>
+				</article>
+
+									<div class="exp-strip" data-strip>
+						<div class="exp-strip__head">
+							<h3 class="exp-strip__heading">Trải nghiệm nổi bật khác</h3>
+							<div class="exp-strip__controls">
+								<button type="button" class="strip-btn" data-strip-prev aria-label="Trải nghiệm trước">
+									<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>								</button>
+								<button type="button" class="strip-btn" data-strip-next aria-label="Trải nghiệm tiếp theo">
+									<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>								</button>
+							</div>
+						</div>
+
+						<div class="exp-strip__track" data-strip-track>
+															<article class="exp-mini">
+																			<a class="exp-mini__media" href="/realistic-asia-wp/trai-nghiem/kham-pha-kien-truc-cham-co-tai-my-son/" tabindex="-1" aria-hidden="true">
+											<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-4049-720x480.jpg" class="attachment-ra-card size-ra-card" alt="Realistic Asia 4049" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-4049-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-4049-300x201.jpg 300w" />										</a>
+																		<p class="exp-mini__loc">Việt Nam · Trải nghiệm riêng</p>
+									<h4 class="exp-mini__title">
+										<a href="/realistic-asia-wp/trai-nghiem/kham-pha-kien-truc-cham-co-tai-my-son/">
+											Khám phá kiến trúc Chăm cổ tại Thánh địa Mỹ Sơn										</a>
+									</h4>
+								</article>
+															<article class="exp-mini">
+																			<a class="exp-mini__media" href="/realistic-asia-wp/trai-nghiem/hoang-hon-tren-pha-tam-giang-tai-hue/" tabindex="-1" aria-hidden="true">
+											<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-19387-720x480.jpg" class="attachment-ra-card size-ra-card" alt="Realistic Asia 19387" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" />										</a>
+																		<p class="exp-mini__loc">Việt Nam · Trải nghiệm riêng</p>
+									<h4 class="exp-mini__title">
+										<a href="/realistic-asia-wp/trai-nghiem/hoang-hon-tren-pha-tam-giang-tai-hue/">
+											Hoàng hôn trên phá Tam Giang tại Huế										</a>
+									</h4>
+								</article>
+															<article class="exp-mini">
+																			<a class="exp-mini__media" href="/realistic-asia-wp/trai-nghiem/nghe-thuat-mua-roi-nuoc-cung-nghe-nhan-phan-thanh-liem/" tabindex="-1" aria-hidden="true">
+											<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-720x480.jpg" class="attachment-ra-card size-ra-card" alt="Realistic Asia 23143" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-1024x682.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-768x512.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-1536x1024.jpg 1536w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-1650x1100.jpg 1650w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143.jpg 2000w" />										</a>
+																		<p class="exp-mini__loc">Việt Nam · Trải nghiệm riêng</p>
+									<h4 class="exp-mini__title">
+										<a href="/realistic-asia-wp/trai-nghiem/nghe-thuat-mua-roi-nuoc-cung-nghe-nhan-phan-thanh-liem/">
+											Nghệ thuật múa rối nước cùng nghệ nhân tại Hà Nội										</a>
+									</h4>
+								</article>
+															<article class="exp-mini">
+																			<a class="exp-mini__media" href="/realistic-asia-wp/trai-nghiem/trai-nghiem-am-thuc-di-cho-va-nau-an-cung-chef-ai/" tabindex="-1" aria-hidden="true">
+											<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1992-720x480.jpg" class="attachment-ra-card size-ra-card" alt="Realistic Asia 1992" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1992-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1992-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1992-768x511.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1992.jpg 1000w" />										</a>
+																		<p class="exp-mini__loc">Việt Nam · Trải nghiệm riêng</p>
+									<h4 class="exp-mini__title">
+										<a href="/realistic-asia-wp/trai-nghiem/trai-nghiem-am-thuc-di-cho-va-nau-an-cung-chef-ai/">
+											Trải nghiệm ẩm thực đi chợ và nấu ăn cùng đầu bếp bản địa										</a>
+									</h4>
+								</article>
+															<article class="exp-mini">
+																			<a class="exp-mini__media" href="/realistic-asia-wp/trai-nghiem/bao-tang-tu-nhan-dau-tien-tai-viet-nam-va-bua-com-gia-dinh/" tabindex="-1" aria-hidden="true">
+											<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-3436-720x480.jpg" class="attachment-ra-card size-ra-card" alt="Realistic Asia 3436" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" />										</a>
+																		<p class="exp-mini__loc">Việt Nam · Trải nghiệm riêng</p>
+									<h4 class="exp-mini__title">
+										<a href="/realistic-asia-wp/trai-nghiem/bao-tang-tu-nhan-dau-tien-tai-viet-nam-va-bua-com-gia-dinh/">
+											Thăm bảo tàng tư nhân đầu tiên của Việt Nam và dùng bữa cơm gia đình										</a>
+									</h4>
+								</article>
+													</div>
+					</div>
+				
+									<p class="band__center-cta">
+						<a class="editorial-link" href="/realistic-asia-wp/trai-nghiem/">
+							Xem tất cả trải nghiệm							<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</a>
+					</p>
+							</div>
+		</section>
+	
+	<!-- 7. Who We Are, and How We Work — 6-column portrait card row on Deep Forest -->
+	<section class="band band--forest">
+		<div class="container">
+			<header class="band__head band__head--center">
+				<h2>Chúng tôi là ai và cách làm việc</h2>
+				<p class="lead">Mọi điều bạn cần biết về Realistic Asia — từ câu chuyện thương hiệu, hành trình mẫu đến các dự án cộng đồng chúng tôi trực tiếp đồng hành.</p>
+			</header>
+
+			<div class="who-grid">
+									<a class="who-card" href="/realistic-asia-wp/gioi-thieu/">
+						<span class="who-card__label">Câu chuyện</span>
+						<span class="who-card__media">
+															<img width="320" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi.jpg" class="attachment-ra-card size-ra-card" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi.jpg 1280w, /realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi-200x300.jpg 200w, /realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi-683x1024.jpg 683w, /realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi-768x1152.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/hoan-kiem-lake-hanoi-1024x1536.jpg 1024w" />													</span>
+					</a>
+									<a class="who-card" href="/realistic-asia-wp/hanh-trinh/">
+						<span class="who-card__label">Hành trình mẫu</span>
+						<span class="who-card__media">
+															<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-3116-720x480.jpg" class="attachment-ra-card size-ra-card" alt="Realistic Asia 3116" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-3116-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-3116-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-3116-768x511.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-3116.jpg 1000w" />													</span>
+					</a>
+									<a class="who-card" href="/realistic-asia-wp/du-lich-co-trach-nhiem/">
+						<span class="who-card__label">Du lịch có trách nhiệm</span>
+						<span class="who-card__media">
+															<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-720x480.jpg" class="attachment-ra-card size-ra-card" alt="Realistic Asia 1911" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-768x511.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1911.jpg 1000w" />													</span>
+					</a>
+									<a class="who-card" href="/realistic-asia-wp/cau-chuyen/">
+						<span class="who-card__label">Câu chuyện hành trình</span>
+						<span class="who-card__media">
+															<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-19535-720x480.jpg" class="attachment-ra-card size-ra-card" alt="Realistic Asia 19535" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" />													</span>
+					</a>
+									<a class="who-card" href="/realistic-asia-wp/du-an-cong-dong/">
+						<span class="who-card__label">Dự án cộng đồng</span>
+						<span class="who-card__media">
+															<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-720x480.jpg" class="attachment-ra-card size-ra-card" alt="Realistic Asia 20955" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-1024x682.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-768x512.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-1536x1024.jpg 1536w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-1650x1100.jpg 1650w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955.jpg 1910w" />													</span>
+					</a>
+									<a class="who-card" href="/realistic-asia-wp/lien-he/">
+						<span class="who-card__label">Liên hệ tư vấn</span>
+						<span class="who-card__media">
+															<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay.jpg" class="attachment-ra-card size-ra-card" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay.jpg 1920w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-1024x683.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-768x512.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-1536x1024.jpg 1536w" />													</span>
+					</a>
+							</div>
+		</div>
+	</section>
+
+	<!-- 8. What We Arrange (01-06 numbered service list) + Curated Sample Tours -->
+	<section class="band band--ivory band--pattern">
+		<div class="container">
+			<div class="services-head">
+				<div>
+					<h2>Những gì chúng tôi thiết kế cho bạn</h2>
+					<p class="lead">Một đối tác bản địa duy nhất cho mọi kiểu hành trình tại châu Á — từ cặp đôi, gia đình riêng đến đoàn doanh nghiệp.</p>
+				</div>
+				<div class="services-head__actions">
+					<a class="button button--primary" href="/realistic-asia-wp/lien-he/">
+						Thiết kế hành trình					</a>
+					<a class="button button--secondary" href="/realistic-asia-wp/gioi-thieu/">
+						Về Realistic Asia					</a>
+				</div>
+			</div>
+
+			<div class="services-list">
+									<a class="service-row" href="/realistic-asia-wp/hanh-trinh/">
+						<span class="service-row__num">01</span>
+						<span class="service-row__body">
+							<h3 class="service-row__title">Hành trình riêng (Tailor-Made FIT)</h3>
+							<span class="service-row__text">Lịch trình thiết kế từ đầu theo nhịp đi, sở thích và quỹ thời gian của từng du khách.</span>
+						</span>
+						<span class="service-row__arrow" aria-hidden="true">
+							<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</span>
+					</a>
+									<a class="service-row" href="/realistic-asia-wp/phong-cach/luxury/">
+						<span class="service-row__num">02</span>
+						<span class="service-row__body">
+							<h3 class="service-row__title">Nghỉ dưỡng cao cấp &amp; Boutique</h3>
+							<span class="service-row__text">Khách sạn di sản, du thuyền chọn lọc, hướng dẫn viên riêng và những điểm chạm kín đáo.</span>
+						</span>
+						<span class="service-row__arrow" aria-hidden="true">
+							<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</span>
+					</a>
+									<a class="service-row" href="/realistic-asia-wp/phong-cach/family/">
+						<span class="service-row__num">03</span>
+						<span class="service-row__body">
+							<h3 class="service-row__title">Du lịch gia đình &amp; Nhóm riêng</h3>
+							<span class="service-row__text">Cân bằng chặng di chuyển, trải nghiệm đa thế hệ và một đầu mối điều phối trọn vẹn.</span>
+						</span>
+						<span class="service-row__arrow" aria-hidden="true">
+							<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</span>
+					</a>
+									<a class="service-row" href="/realistic-asia-wp/phong-cach/mice/">
+						<span class="service-row__num">04</span>
+						<span class="service-row__body">
+							<h3 class="service-row__title">MICE &amp; Sự kiện doanh nghiệp</h3>
+							<span class="service-row__text">Hội nghị, du lịch khen thưởng và sự kiện trọn gói từ địa điểm đến vận hành tại chỗ.</span>
+						</span>
+						<span class="service-row__arrow" aria-hidden="true">
+							<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</span>
+					</a>
+									<a class="service-row" href="/realistic-asia-wp/phong-cach/culture-and-history/">
+						<span class="service-row__num">05</span>
+						<span class="service-row__body">
+							<h3 class="service-row__title">Hành trình văn hóa &amp; Giáo dục</h3>
+							<span class="service-row__text">Chương trình học tập thực địa, giao lưu cộng đồng với mục tiêu rõ ràng và an toàn.</span>
+						</span>
+						<span class="service-row__arrow" aria-hidden="true">
+							<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</span>
+					</a>
+									<a class="service-row" href="/realistic-asia-wp/lien-he/">
+						<span class="service-row__num">06</span>
+						<span class="service-row__body">
+							<h3 class="service-row__title">Chăm sóc &amp; Điều hành tại điểm đến</h3>
+							<span class="service-row__text">Đội ngũ địa phương đồng hành 24/7 từ lúc đón sân bay cho tới khi kết thúc hành trình.</span>
+						</span>
+						<span class="service-row__arrow" aria-hidden="true">
+							<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</span>
+					</a>
+							</div>
+
+							<div class="tours-showcase">
+					<div class="section__head">
+						<div>
+							<p class="eyebrow eyebrow--gold-ink">Bộ sưu tập gợi ý</p>
+							<h3>Hành trình mẫu tiêu biểu</h3>
+						</div>
+													<a class="section__more" href="/realistic-asia-wp/hanh-trinh/">
+								Xem tất cả hành trình								<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>							</a>
+											</div>
+					<div class="grid grid--3">
+						<article class="card card--tour">
 			<div class="card__media">
 			<a href="/realistic-asia-wp/hanh-trinh/viet-nam-nhung-noi-lam-nen-ten-tuoi-14-ngay/" tabindex="-1" aria-hidden="true">
 				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1167-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 1167" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" />			</a>
@@ -625,9 +875,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 										<span class="badge badge--pill badge--soft">Khám phá &amp; Vận động</span>
 								</div>
 
-		<h3 class="card__title">
+		<h4 class="card__title">
 			<a href="/realistic-asia-wp/hanh-trinh/viet-nam-nhung-noi-lam-nen-ten-tuoi-14-ngay/">Việt Nam, những nơi làm nên tên tuổi — 14 ngày</a>
-		</h3>
+		</h4>
 
 					<p class="card__excerpt">Mười bốn ngày cho những điểm đến đã thành biểu tượng, đi với nhịp đủ chậm để chúng không chỉ&hellip;</p>
 		
@@ -651,9 +901,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 										<span class="badge badge--pill badge--soft">Nghỉ dưỡng biển</span>
 								</div>
 
-		<h3 class="card__title">
+		<h4 class="card__title">
 			<a href="/realistic-asia-wp/hanh-trinh/thai-lan-trong-13-ngay-di-rieng/">Thái Lan trong 13 ngày, đi riêng</a>
-		</h3>
+		</h4>
 
 					<p class="card__excerpt">Đền chùa Bangkok, núi rừng miền Bắc, biển miền Nam — ba vùng khác hẳn nhau, đi trong cùng một&hellip;</p>
 		
@@ -677,9 +927,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 										<span class="badge badge--pill badge--soft">Trải nghiệm bản địa</span>
 								</div>
 
-		<h3 class="card__title">
+		<h4 class="card__title">
 			<a href="/realistic-asia-wp/hanh-trinh/dong-duong-campuchia-viet-nam-lao-15-ngay/">Đông Dương: Campuchia, Việt Nam, Lào — 15 ngày</a>
-		</h3>
+		</h4>
 
 					<p class="card__excerpt">Ba nước từng chung một giai đoạn lịch sử, giờ đi rồi mới thấy khác nhau đến mức nào.</p>
 		
@@ -689,477 +939,46 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</div>
 	</div>
 </article>
-<article class="card card--tour">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/hanh-trinh/viet-nam-cho-gia-dinh-15-ngay/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 20955" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-1024x682.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-768x512.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-1536x1024.jpg 1536w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955-1650x1100.jpg 1650w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-20955.jpg 1910w" />			</a>
-							<span class="card__tag">
-					15 ngày				</span>
-					</div>
-	
-	<div class="card__body">
-		<div class="badge-list">
-							<span class="badge badge--pill">Việt Nam</span>
-											</div>
-
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/hanh-trinh/viet-nam-cho-gia-dinh-15-ngay/">Việt Nam cho gia đình — 15 ngày</a>
-		</h3>
-
-					<p class="card__excerpt">Lịch trình tính theo sức trẻ nhỏ: chặng di chuyển ngắn, hoạt động xen kẽ nghỉ ngơi, và những điểm&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/hanh-trinh/viet-nam-cho-gia-dinh-15-ngay/">
-				Xem lịch trình				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-<article class="card card--tour">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/hanh-trinh/xuoi-mekong-tu-campuchia-ve-viet-nam-15-ngay/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-19526-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 19526" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" />			</a>
-							<span class="card__tag">
-					15 ngày				</span>
-					</div>
-	
-	<div class="card__body">
-		<div class="badge-list">
-							<span class="badge badge--pill">Việt Nam &amp; Campuchia</span>
-										<span class="badge badge--pill badge--soft">Nghỉ dưỡng cao cấp</span>
-								</div>
-
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/hanh-trinh/xuoi-mekong-tu-campuchia-ve-viet-nam-15-ngay/">Xuôi Mekong từ Campuchia về Việt Nam — 15 ngày</a>
-		</h3>
-
-					<p class="card__excerpt">Đi bằng đường sông, nơi đời sống hai bên bờ hiện ra theo cách mà đường bộ không cho bạn&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/hanh-trinh/xuoi-mekong-tu-campuchia-ve-viet-nam-15-ngay/">
-				Xem lịch trình				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-<article class="card card--tour">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/hanh-trinh/viet-nam-va-bali-15-ngay/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-19535-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 19535" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" />			</a>
-							<span class="card__tag">
-					15 ngày				</span>
-					</div>
-	
-	<div class="card__body">
-		<div class="badge-list">
-							<span class="badge badge--pill">Việt Nam &amp; Bali</span>
-											</div>
-
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/hanh-trinh/viet-nam-va-bali-15-ngay/">Việt Nam và Bali — 15 ngày</a>
-		</h3>
-
-					<p class="card__excerpt">Hai nơi gần như trái ngược nhau, nối lại trong một chuyến đi.</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/hanh-trinh/viet-nam-va-bali-15-ngay/">
-				Xem lịch trình				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-				</div>
-			</div>
-		</section>
-	
-			<section class="section">
-			<div class="container">
-				<div class="section__head">
-					<div>
-						<p class="eyebrow">Trải nghiệm chọn lọc</p>
-						<h2>Trải nghiệm bản địa độc quyền</h2>
-						<p class="lead">Những cuộc gặp gỡ thật cùng nghệ nhân, đầu bếp và cộng đồng bản địa mà bạn khó tìm thấy ở lịch trình đại trà.</p>
-					</div>
-											<a class="section__more" href="/realistic-asia-wp/trai-nghiem/">
-							Xem tất cả trải nghiệm							<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</a>
-									</div>
-				<div class="grid grid--3">
-					<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/trai-nghiem/kham-pha-kien-truc-cham-co-tai-my-son/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-4049-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 4049" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-4049-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-4049-300x201.jpg 300w" />			</a>
-		</div>
-	
-	<div class="card__body">
-					<p class="eyebrow">Trải nghiệm bản địa</p>
-		
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/trai-nghiem/kham-pha-kien-truc-cham-co-tai-my-son/">Khám phá kiến trúc Chăm cổ tại Thánh địa Mỹ Sơn</a>
-		</h3>
-
-					<p class="card__excerpt">Dạo bước giữa quần thể đền tháp Chăm UNESCO cùng chuyên gia trùng tu Nguyễn Thượng Hỷ và dùng bữa&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/trai-nghiem/kham-pha-kien-truc-cham-co-tai-my-son/">
-				Khám phá thêm				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/trai-nghiem/hoang-hon-tren-pha-tam-giang-tai-hue/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-19387-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 19387" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" />			</a>
-		</div>
-	
-	<div class="card__body">
-					<p class="eyebrow">Trải nghiệm bản địa</p>
-		
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/trai-nghiem/hoang-hon-tren-pha-tam-giang-tai-hue/">Hoàng hôn trên phá Tam Giang tại Huế</a>
-		</h3>
-
-					<p class="card__excerpt">Thăm cung An Định, rừng ngập mặn Rú Chá, đi thuyền trên đầm Chuồn và trải nghiệm đánh cá cùng&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/trai-nghiem/hoang-hon-tren-pha-tam-giang-tai-hue/">
-				Khám phá thêm				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/trai-nghiem/du-lich-sinh-thai-ba-vi-doi-che-va-thao-duoc-muong/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-3530-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 3530" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" />			</a>
-		</div>
-	
-	<div class="card__body">
-					<p class="eyebrow">Trải nghiệm bản địa</p>
-		
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/trai-nghiem/du-lich-sinh-thai-ba-vi-doi-che-va-thao-duoc-muong/">Du lịch sinh thái Ba Vì — Đồi chè, nấu ăn và thảo dược Mường</a>
-		</h3>
-
-					<p class="card__excerpt">Thăm đồi chè thủ công của cựu chiến binh tại làng Ri, nấu ăn tại làng Mộc, đạp xe qua&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/trai-nghiem/du-lich-sinh-thai-ba-vi-doi-che-va-thao-duoc-muong/">
-				Khám phá thêm				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/trai-nghiem/nghe-thuat-mua-roi-nuoc-cung-nghe-nhan-phan-thanh-liem/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 23143" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-1024x682.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-768x512.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-1536x1024.jpg 1536w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143-1650x1100.jpg 1650w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-23143.jpg 2000w" />			</a>
-		</div>
-	
-	<div class="card__body">
-					<p class="eyebrow">Trải nghiệm bản địa</p>
-		
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/trai-nghiem/nghe-thuat-mua-roi-nuoc-cung-nghe-nhan-phan-thanh-liem/">Nghệ thuật múa rối nước cùng nghệ nhân tại Hà Nội</a>
-		</h3>
-
-					<p class="card__excerpt">Thưởng trà, xem buổi diễn riêng trên sân khấu thủy đình thu nhỏ tại nhà nghệ nhân Phan Thanh Liêm&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/trai-nghiem/nghe-thuat-mua-roi-nuoc-cung-nghe-nhan-phan-thanh-liem/">
-				Khám phá thêm				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/trai-nghiem/trai-nghiem-am-thuc-di-cho-va-nau-an-cung-chef-ai/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1992-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 1992" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1992-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1992-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1992-768x511.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1992.jpg 1000w" />			</a>
-		</div>
-	
-	<div class="card__body">
-					<p class="eyebrow">Trải nghiệm bản địa</p>
-		
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/trai-nghiem/trai-nghiem-am-thuc-di-cho-va-nau-an-cung-chef-ai/">Trải nghiệm ẩm thực đi chợ và nấu ăn cùng đầu bếp bản địa</a>
-		</h3>
-
-					<p class="card__excerpt">Cùng Chef Ái đi chợ sáng chọn nguyên liệu tươi ngon và tự tay chế biến bữa trưa tại căn&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/trai-nghiem/trai-nghiem-am-thuc-di-cho-va-nau-an-cung-chef-ai/">
-				Khám phá thêm				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/trai-nghiem/bao-tang-tu-nhan-dau-tien-tai-viet-nam-va-bua-com-gia-dinh/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-3436-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 3436" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" />			</a>
-		</div>
-	
-	<div class="card__body">
-					<p class="eyebrow">Trải nghiệm bản địa</p>
-		
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/trai-nghiem/bao-tang-tu-nhan-dau-tien-tai-viet-nam-va-bua-com-gia-dinh/">Thăm bảo tàng tư nhân đầu tiên của Việt Nam và dùng bữa cơm gia đình</a>
-		</h3>
-
-					<p class="card__excerpt">Gặp gỡ con trai cố Giáo sư Nguyễn Văn Huyên tại bảo tàng tư nhân đầu tiên ở Việt Nam&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/trai-nghiem/bao-tang-tu-nhan-dau-tien-tai-viet-nam-va-bua-com-gia-dinh/">
-				Khám phá thêm				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-				</div>
-			</div>
-		</section>
-	
-			<section class="section section--muted">
-			<div class="container">
-				<div class="section__head">
-					<div>
-						<p class="eyebrow">Nhịp đi của riêng bạn</p>
-						<h2>Khám phá theo phong cách</h2>
 					</div>
 				</div>
-				<ul class="chip-list">
-											<li>
-							<a class="chip chip--link" href="/realistic-asia-wp/phong-cach/adventure/">
-								Khám phá &amp; Vận động							</a>
-						</li>
-											<li>
-							<a class="chip chip--link" href="/realistic-asia-wp/phong-cach/beach/">
-								Nghỉ dưỡng biển							</a>
-						</li>
-											<li>
-							<a class="chip chip--link" href="/realistic-asia-wp/phong-cach/culinary/">
-								Ẩm thực bản địa							</a>
-						</li>
-											<li>
-							<a class="chip chip--link" href="/realistic-asia-wp/phong-cach/culture-and-history/">
-								Văn hóa &amp; Lịch sử							</a>
-						</li>
-											<li>
-							<a class="chip chip--link" href="/realistic-asia-wp/phong-cach/family/">
-								Du lịch gia đình							</a>
-						</li>
-											<li>
-							<a class="chip chip--link" href="/realistic-asia-wp/phong-cach/local-immersion/">
-								Trải nghiệm bản địa							</a>
-						</li>
-											<li>
-							<a class="chip chip--link" href="/realistic-asia-wp/phong-cach/luxury/">
-								Nghỉ dưỡng cao cấp							</a>
-						</li>
-											<li>
-							<a class="chip chip--link" href="/realistic-asia-wp/phong-cach/mice/">
-								MICE &amp; Doanh nghiệp							</a>
-						</li>
-											<li>
-							<a class="chip chip--link" href="/realistic-asia-wp/phong-cach/romantic/">
-								Lãng mạn &amp; Tuần trăng mật							</a>
-						</li>
-											<li>
-							<a class="chip chip--link" href="/realistic-asia-wp/phong-cach/slow-travel/">
-								Du lịch chậm							</a>
-						</li>
-									</ul>
-			</div>
-		</section>
-	
-			<section class="section">
-			<div class="container">
-				<div class="section__head">
-					<div>
-						<p class="eyebrow">Cam kết bền vững</p>
-						<h2>Du lịch có trách nhiệm</h2>
-						<p class="lead">Các dự án cộng đồng và bảo tồn môi trường chúng tôi trực tiếp đồng hành tại điểm đến.</p>
 					</div>
-					<a class="section__more" href="/realistic-asia-wp/du-lich-co-trach-nhiem/">
-						Tìm hiểu thêm						<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>					</a>
-				</div>
-				<div class="grid grid--3">
-					<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/du-an-cong-dong/hanh-dong-vi-vinh-ha-long-xanh/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 1911" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1911-768x511.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-1911.jpg 1000w" />			</a>
-		</div>
-	
-	<div class="card__body">
-					<p class="eyebrow">Dự án cộng đồng</p>
-		
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/du-an-cong-dong/hanh-dong-vi-vinh-ha-long-xanh/">Hành động vì Vịnh Hạ Long xanh</a>
-		</h3>
+	</section>
 
-					<p class="card__excerpt">Thu gom rác thải biển, giáo dục môi trường và thúc đẩy du lịch bền vững bảo vệ Di sản&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/du-an-cong-dong/hanh-dong-vi-vinh-ha-long-xanh/">
-				Khám phá thêm				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/du-an-cong-dong/cai-tao-truong-hoc-tai-mai-chau/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-1903-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 1903" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" />			</a>
-		</div>
-	
-	<div class="card__body">
-					<p class="eyebrow">Dự án cộng đồng</p>
-		
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/du-an-cong-dong/cai-tao-truong-hoc-tai-mai-chau/">Cải tạo trường học vùng cao tại Mai Châu</a>
-		</h3>
+	<!-- 9. Closing Intent Banner — Full-bleed Halong Bay with gold rules -->
+	<section class="closing-band">
+					<div class="closing-band__media" aria-hidden="true">
+				<img width="1650" height="1100" src="/realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay.jpg" class="attachment-ra-hero size-ra-hero" alt="" loading="lazy" decoding="async" sizes="auto, 100vw" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay.jpg 1920w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-1024x683.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-768x512.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-1536x1024.jpg 1536w" />			</div>
+				<div class="container closing-band__inner">
+			<h2>Cùng kiến tạo hành trình giàu ý nghĩa</h2>
+			<p class="closing-band__lead">
+				Dù bạn đang thiết kế chuyến đi riêng cho gia đình hay tìm đối tác tổ chức hành trình cho khách hàng tại châu Á, đội ngũ của chúng tôi luôn sẵn sàng lắng nghe.			</p>
 
-					<p class="card__excerpt">Hỗ trợ nâng cấp cơ sở vật chất lớp học cho trẻ em dân tộc thiểu số tại thung lũng&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/du-an-cong-dong/cai-tao-truong-hoc-tai-mai-chau/">
-				Khám phá thêm				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
+			<form class="intent-form" method="get" action="/realistic-asia-wp/lien-he/">
+				<label class="screen-reader-text" for="home-intent-select">
+					Chúng tôi có thể hỗ trợ bạn điều gì?				</label>
+				<select id="home-intent-select" class="intent-form__select" name="nhu-cau">
+					<option value="tailor-made">Tôi muốn thiết kế hành trình riêng</option>
+					<option value="group">Lên kế hoạch cho gia đình hoặc nhóm riêng</option>
+					<option value="partner">Tôi là đại lý du lịch / Travel Advisor</option>
+					<option value="contact">Trao đổi trực tiếp với chuyên gia</option>
+				</select>
+				<button type="submit" class="button button--primary intent-form__submit">
+					Tiếp tục					<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>				</button>
+			</form>
 		</div>
-	</div>
-</article>
-<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/du-an-cong-dong/du-an-san-choi-think-playground/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/ra-3116-720x480.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="Realistic Asia 3116" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/ra-3116-720x480.jpg 720w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-3116-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-3116-768x511.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/ra-3116.jpg 1000w" />			</a>
-		</div>
-	
-	<div class="card__body">
-					<p class="eyebrow">Dự án cộng đồng</p>
-		
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/du-an-cong-dong/du-an-san-choi-think-playground/">Đồng hành cùng Think Playground — Sân chơi cho trẻ em</a>
-		</h3>
+	</section>
 
-					<p class="card__excerpt">Hợp tác cùng Think Playground kiến tạo những không gian vui chơi sáng tạo và hòa nhập cho trẻ em&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/du-an-cong-dong/du-an-san-choi-think-playground/">
-				Khám phá thêm				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-				</div>
-			</div>
-		</section>
-	
-			<section class="section section--muted">
-			<div class="container">
-				<div class="section__head">
-					<div>
-						<p class="eyebrow">Góc nhìn chuyên gia</p>
-						<h2>Câu chuyện hành trình</h2>
-					</div>
-											<a class="section__more" href="/realistic-asia-wp/cau-chuyen/">
-							Xem tất cả bài viết							<svg class="ra-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>						</a>
-									</div>
-				<div class="grid grid--3">
-					<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/thoi-diem-dep-nhat-de-du-lich-viet-nam-theo-tung-thang/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="480" src="/realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay.jpg 1920w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-300x200.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-1024x683.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-768x512.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/best-time-to-visit-vietnam-ha-long-bay-1536x1024.jpg 1536w" />			</a>
-		</div>
-	
-	<div class="card__body">
-		<div class="card__meta-row">
-							<span class="eyebrow">Cẩm nang hành trình</span>
-						<time class="card__date" datetime="2026-12-20T09:00:00+00:00">
-				December 20, 2026			</time>
-		</div>
-
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/thoi-diem-dep-nhat-de-du-lich-viet-nam-theo-tung-thang/">Thời điểm đẹp nhất để du lịch Việt Nam theo từng tháng và vùng miền</a>
-		</h3>
-
-					<p class="card__excerpt">Hướng dẫn chi tiết thời tiết ba miền Bắc – Trung – Nam theo từng tháng, mùa mưa bão miền&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/thoi-diem-dep-nhat-de-du-lich-viet-nam-theo-tung-thang/">
-				Đọc bài viết				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/trai-nghiem-tet-nguyen-dan-tai-viet-nam-phong-tuc-va-kinh-nghiem/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="442" src="/realistic-asia-wp/wp-content/uploads/2026/12/media-libraryHkAEW5-scaled.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/media-libraryHkAEW5-scaled.jpg 2560w, /realistic-asia-wp/wp-content/uploads/2026/12/media-libraryHkAEW5-300x184.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/media-libraryHkAEW5-1024x628.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/media-libraryHkAEW5-768x471.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/media-libraryHkAEW5-1536x942.jpg 1536w, /realistic-asia-wp/wp-content/uploads/2026/12/media-libraryHkAEW5-2048x1256.jpg 2048w" />			</a>
-		</div>
-	
-	<div class="card__body">
-		<div class="card__meta-row">
-							<span class="eyebrow">Cẩm nang hành trình</span>
-						<time class="card__date" datetime="2026-12-18T09:00:00+00:00">
-				December 18, 2026			</time>
-		</div>
-
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/trai-nghiem-tet-nguyen-dan-tai-viet-nam-phong-tuc-va-kinh-nghiem/">Trải nghiệm Tết Nguyên đán tại Việt Nam: Phong tục và kinh nghiệm lên lịch trình</a>
-		</h3>
-
-					<p class="card__excerpt">Tết Nguyên đán là dịp lễ ý nghĩa nhất trong năm của người Việt. Cùng chuyên gia bản địa Realistic&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/trai-nghiem-tet-nguyen-dan-tai-viet-nam-phong-tuc-va-kinh-nghiem/">
-				Đọc bài viết				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-<article class="card">
-			<div class="card__media">
-			<a href="/realistic-asia-wp/so-sanh-du-thuyen-song-mekong-cao-cap-viet-nam-campuchia/" tabindex="-1" aria-hidden="true">
-				<img width="720" height="450" src="/realistic-asia-wp/wp-content/uploads/2026/12/luxury-mekong-river-cruise-sunset-luang-prabang.jpg" class="attachment-ra-card size-ra-card wp-post-image" alt="" loading="lazy" decoding="async" sizes="auto, (max-width: 639px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 44px), 368px" srcset="/realistic-asia-wp/wp-content/uploads/2026/12/luxury-mekong-river-cruise-sunset-luang-prabang.jpg 1920w, /realistic-asia-wp/wp-content/uploads/2026/12/luxury-mekong-river-cruise-sunset-luang-prabang-300x188.jpg 300w, /realistic-asia-wp/wp-content/uploads/2026/12/luxury-mekong-river-cruise-sunset-luang-prabang-1024x640.jpg 1024w, /realistic-asia-wp/wp-content/uploads/2026/12/luxury-mekong-river-cruise-sunset-luang-prabang-768x480.jpg 768w, /realistic-asia-wp/wp-content/uploads/2026/12/luxury-mekong-river-cruise-sunset-luang-prabang-1536x960.jpg 1536w" />			</a>
-		</div>
-	
-	<div class="card__body">
-		<div class="card__meta-row">
-							<span class="eyebrow">Cẩm nang hành trình</span>
-						<time class="card__date" datetime="2026-12-16T09:00:00+00:00">
-				December 16, 2026			</time>
-		</div>
-
-		
-		<h3 class="card__title">
-			<a href="/realistic-asia-wp/so-sanh-du-thuyen-song-mekong-cao-cap-viet-nam-campuchia/">So sánh du thuyền sông Mekong cao cấp: Chọn hải trình phù hợp giữa Việt Nam và Campuchia</a>
-		</h3>
-
-					<p class="card__excerpt">Cẩm nang chọn du thuyền hạ lưu sông Mekong nối TP.HCM – Phnom Penh – Siem Reap theo mực nước&hellip;</p>
-		
-		<div class="card__footer">
-			<a class="card__action" href="/realistic-asia-wp/so-sanh-du-thuyen-song-mekong-cao-cap-viet-nam-campuchia/">
-				Đọc bài viết				<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>			</a>
-		</div>
-	</div>
-</article>
-				</div>
-			</div>
-		</section>
-	
-	<section class="section">
+	<!-- 10. Travel Trade & Sustainability Commitment Band -->
+	<section class="trust-band">
 		<div class="container">
-			<div class="cta cta--band">
-	<h2 class="cta__title">Bắt đầu hành trình của riêng bạn</h2>
-
-			<p class="cta__text">Chia sẻ mong muốn của bạn, chuyên gia địa phương sẽ thiết kế lịch trình phù hợp.</p>
-	
-	<div class="cta__actions">
-					<a
-				class="button button--primary"
-				href="/realistic-asia-wp/lien-he/"
-			>
-				Thiết kế hành trình			</a>
-			</div>
-</div>
+			<h2 class="trust-band__title">Ghi nhận &amp; Cam kết vận hành</h2>
+			<ul class="trust-band__list">
+				<li>Thành lập từ 2011 · GPĐKKD 0105415322</li>
+				<li>4 văn phòng trực tiếp tại Đông Nam Á</li>
+				<li>Thành viên Du lịch có trách nhiệm</li>
+				<li>Đối tác lữ hành quốc tế &amp; FIT cao cấp</li>
+				<li>Hỗ trợ 24/7 tại điểm đến</li>
+			</ul>
 		</div>
 	</section>
 </main>
@@ -1169,13 +988,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		<div class="site-footer__grid">
 			<div>
 				<p class="site-footer__brand">Realistic Asia</p>
-				<p class="site-footer__lead">Chuyên gia bản địa thiết kế những hành trình châu Á riêng biệt, có trách nhiệm và đáng nhớ.</p>
-				<ul class="site-footer__list">
-					<li><a href="tel:+84977860338">+84-977-860-338</a></li>
-					<li><a href="mailto:enquiry@realisticasia.com">enquiry@realisticasia.com</a></li>
-					<li>51 Galaxy 4, Galaxy Tố Hữu, Hà Đông, Hà Nội</li>
-					<li>Văn phòng tại Hà Nội · Bangkok · Siem Reap · Luang Prabang</li>
-				</ul>
+				<p class="site-footer__lead">Điều hành du lịch thiết kế riêng từ năm 2011. Hà Nội · Bangkok · Siem Reap · Luang Prabang.</p>
+				<a class="button button--primary" href="/realistic-asia-wp/lien-he/">
+					Thiết kế hành trình				</a>
 			</div>
 
 							<nav aria-label="Điểm đến nổi bật">
@@ -1208,30 +1023,80 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 											</ul>
 				</nav>
 			
-							<nav aria-label="Liên kết chân trang">
-					<p class="site-footer__heading">Khám phá</p>
-					<ul id="menu-footer-vi" class="site-footer__list"><li id="menu-item-768" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-768"><a href="/realistic-asia-wp/gioi-thieu/">Giới thiệu</a></li>
+			<nav aria-label="Liên kết chân trang">
+				<p class="site-footer__heading">Khám phá</p>
+									<ul id="menu-footer-vi" class="site-footer__list"><li id="menu-item-768" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-768"><a href="/realistic-asia-wp/gioi-thieu/">Giới thiệu</a></li>
 <li id="menu-item-769" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-769"><a href="/realistic-asia-wp/du-lich-co-trach-nhiem/">Du lịch có trách nhiệm</a></li>
 <li id="menu-item-770" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-770"><a href="/realistic-asia-wp/lien-he/">Liên hệ</a></li>
 <li id="menu-item-766" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-766"><a href="/realistic-asia-wp/hanh-trinh/">Hành trình</a></li>
 <li id="menu-item-767" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-767"><a href="/realistic-asia-wp/diem-den/">Điểm đến</a></li>
-</ul>				</nav>
-			
-							<nav aria-label="Pháp lý">
-					<p class="site-footer__heading">Thông tin</p>
-					<ul id="menu-legal-vi" class="site-footer__list"><li id="menu-item-771" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-771"><a rel="privacy-policy" href="/realistic-asia-wp/chinh-sach-bao-mat/">Chính sách bảo mật</a></li>
-<li id="menu-item-772" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-772"><a href="/realistic-asia-wp/dieu-khoan-va-dieu-kien/">Điều khoản và điều kiện</a></li>
-</ul>				</nav>
-					</div>
+</ul>							</nav>
 
-		<p class="site-footer__copyright">
-			© 2026 Realistic Asia · GPĐKKD: 0105415322		</p>
+			<nav aria-label="Pháp lý">
+				<p class="site-footer__heading">Thông tin</p>
+									<ul id="menu-legal-vi" class="site-footer__list"><li id="menu-item-771" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-771"><a rel="privacy-policy" href="/realistic-asia-wp/chinh-sach-bao-mat/">Chính sách bảo mật</a></li>
+<li id="menu-item-772" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-772"><a href="/realistic-asia-wp/dieu-khoan-va-dieu-kien/">Điều khoản và điều kiện</a></li>
+</ul>							</nav>
+		</div>
+
+		<div class="site-footer__offices">
+			<div class="site-footer__talk">
+				<p class="site-footer__heading">Liên hệ trực tiếp</p>
+				<ul class="site-footer__list">
+					<li><a href="tel:+84977860338">+84-977-860-338 (Hotline / WhatsApp)</a></li>
+					<li><a href="tel:+18009566340">+1 (800) 956-6340 (USA/Canada)</a></li>
+					<li><a href="mailto:enquiry@realisticasia.com">enquiry@realisticasia.com</a></li>
+				</ul>
+			</div>
+
+			<div class="site-footer__office-list">
+				<p class="site-footer__heading">Văn phòng bản địa</p>
+				<div class="office-grid">
+					<div>
+						<strong>Việt Nam</strong>
+						<p>51 Galaxy 4, Galaxy Tố Hữu, Hà Đông, Hà Nội</p>
+					</div>
+					<div>
+						<strong>Thái Lan</strong>
+						<p>No. 71 G.P. House, Sap Road, Si Phraya, Bangrak, Bangkok 10500</p>
+					</div>
+					<div>
+						<strong>Campuchia</strong>
+						<p>Sangkat Svay Dangkum, Siem Reap 171101</p>
+					</div>
+					<div>
+						<strong>Lào</strong>
+						<p>Nasamphan Village, Luang Prabang 0600</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="site-footer__bottom">
+			<p class="site-footer__copyright">
+				© 2026 Realistic Asia · GPĐKKD: 0105415322 (Cấp ngày 20/07/2011 tại Hà Nội)			</p>
+			<p class="site-footer__legal-links">
+				<a href="/realistic-asia-wp/chinh-sach-bao-mat/">Chính sách bảo mật</a>
+				<a href="/realistic-asia-wp/dieu-khoan-va-dieu-kien/">Điều khoản và điều kiện</a>
+			</p>
+		</div>
 	</div>
 </footer>
+
+<div class="mobile-dock" aria-label="Liên hệ nhanh">
+	<a class="mobile-dock__btn" href="https://wa.me/84977860338" target="_blank" rel="noopener">
+		<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>		<span>WhatsApp</span>
+	</a>
+	<a class="mobile-dock__btn" href="tel:+84977860338">
+		<svg class="ra-icon ra-icon--sm" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>		<span>Gọi điện</span>
+	</a>
+	<a class="mobile-dock__cta" href="/realistic-asia-wp/lien-he/">
+		Thiết kế hành trình	</a>
+</div>
 
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/realistic-asia/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script data-wp-strategy="defer" defer id="ra-theme-js" src="/realistic-asia-wp/wp-content/themes/realistic-asia/assets/dist/theme.min.js?ver=1798620459"></script>
+<script data-wp-strategy="defer" defer id="ra-theme-js" src="/realistic-asia-wp/wp-content/themes/realistic-asia/assets/dist/theme.min.js?ver=1798623489"></script>
 </body>
 </html>
