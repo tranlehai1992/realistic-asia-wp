@@ -1,0 +1,64 @@
+{
+  "_note": "Vietnamese for the 15 destinations. Rewritten 2026-09-02 after review: the first pass read like translated English. Faults fixed — verbless noun stacking ('Đền chùa dát vàng, chợ nổi, bãi biển...'), the same opening pattern on four entries, the article 'một' carried over from English, and prose so careful about avoiding superlatives that it lost all warmth. Each entry now opens differently and carries a verb. Voice per migration/glossary.md. Status: draft, awaiting native-speaker approval.",
+
+  "1": {
+    "title": "Việt Nam",
+    "excerpt": "Đi hết chiều dài đất nước, bạn sẽ thấy mỗi vùng có một cách sống riêng — và một cách ăn riêng."
+  },
+  "2": {
+    "title": "Thái Lan",
+    "excerpt": "Nơi bạn có thể sáng viếng chùa, trưa ăn ở chợ, chiều ra biển Andaman mà vẫn kịp bữa tối."
+  },
+  "3": {
+    "title": "Campuchia",
+    "excerpt": "Nhiều người đến vì Angkor rồi ở lại lâu hơn dự tính, vì làng nổi Tonlé Sap và bờ biển phía Nam."
+  },
+  "4": {
+    "title": "Lào",
+    "excerpt": "Ở Luang Prabang, buổi sáng bắt đầu bằng tiếng chuông chùa và kết thúc chậm hơn bạn tưởng."
+  },
+  "5": {
+    "title": "Trung Quốc",
+    "excerpt": "Từ Vạn Lý Trường Thành đến những con hẻm Thượng Hải, mỗi chặng là một lớp thời gian khác nhau."
+  },
+  "7": {
+    "title": "Sri Lanka",
+    "excerpt": "Hòn đảo nhỏ nhưng đi cả tuần vẫn chưa hết: đồi chè, thành cổ, rừng quốc gia rồi ra biển."
+  },
+  "8": {
+    "title": "Singapore",
+    "excerpt": "Thành phố mà bạn ăn sáng ở khu phố Ấn, ăn trưa ở Chinatown, và tối ngồi giữa những toà nhà kính."
+  },
+  "9": {
+    "title": "Nepal",
+    "excerpt": "Dãy Himalaya ở ngay đó, nhưng thung lũng Kathmandu và các bản làng vùng cao mới là nơi bạn nhớ lâu."
+  },
+  "10": {
+    "title": "Malaysia",
+    "excerpt": "Rừng già hàng triệu năm tuổi nằm cách những thành phố di sản như Penang và Malacca chỉ vài giờ xe."
+  },
+  "11": {
+    "title": "Bali (Indonesia)",
+    "excerpt": "Đảo mà tín ngưỡng hiện diện trong sinh hoạt hằng ngày, từ mâm lễ trước cửa nhà đến đền trên vách biển."
+  },
+  "12": {
+    "title": "Ấn Độ",
+    "excerpt": "Rajasthan rực rỡ ở phía Bắc, Kerala xanh mát ở phía Nam, và ở giữa còn bao nhiêu vùng đất nữa chưa kể hết."
+  },
+  "13": {
+    "title": "Nhật Bản",
+    "excerpt": "Bạn đến vì Kyoto và Tokyo, rồi nhận ra vùng nông thôn mới là nơi Nhật Bản đổi màu theo mùa rõ nhất."
+  },
+  "15": {
+    "title": "Hàn Quốc",
+    "excerpt": "Ngoài cung điện Seoul và đảo Jeju, còn có những làng hanok nơi thời gian trôi theo nhịp khác."
+  },
+  "16": {
+    "title": "Philippines",
+    "excerpt": "Hơn bảy nghìn hòn đảo, nên câu hỏi không phải đi đâu mà là năm nay chọn vùng nào."
+  },
+  "18": {
+    "title": "Myanmar",
+    "excerpt": "Bình minh trên đồng bằng Bagan là lý do nhiều người dậy từ bốn giờ sáng, và không ai thấy tiếc."
+  }
+}

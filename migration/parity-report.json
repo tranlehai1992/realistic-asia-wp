@@ -1,0 +1,506 @@
+[
+  {
+    "path": "/cities/100-mui-ne",
+    "type": "city",
+    "legacy": 256,
+    "local": 89,
+    "ratio": 0.35,
+    "status": 200
+  },
+  {
+    "path": "/cities/126-koh-phi-phi",
+    "type": "city",
+    "legacy": 176,
+    "local": 100,
+    "ratio": 0.57,
+    "status": 200
+  },
+  {
+    "path": "/cities/145-yangon",
+    "type": "city",
+    "legacy": 557,
+    "local": 531,
+    "ratio": 0.95,
+    "status": 200
+  },
+  {
+    "path": "/cities/157-zhangjiajie",
+    "type": "city",
+    "legacy": 909,
+    "local": 889,
+    "ratio": 0.98,
+    "status": 200
+  },
+  {
+    "path": "/cities/181-kathmandu",
+    "type": "city",
+    "legacy": 735,
+    "local": 713,
+    "ratio": 0.97,
+    "status": 200
+  },
+  {
+    "path": "/cities/207-osaka",
+    "type": "city",
+    "legacy": 784,
+    "local": 737,
+    "ratio": 0.94,
+    "status": 200
+  },
+  {
+    "path": "/cities/227-sokcho",
+    "type": "city",
+    "legacy": 507,
+    "local": 495,
+    "ratio": 0.98,
+    "status": 200
+  },
+  {
+    "path": "/cities/267-tanjore",
+    "type": "city",
+    "legacy": 180,
+    "local": 130,
+    "ratio": 0.72,
+    "status": 200
+  },
+  {
+    "path": "/cities/279-jaisalmer",
+    "type": "city",
+    "legacy": 187,
+    "local": 134,
+    "ratio": 0.72,
+    "status": 200
+  },
+  {
+    "path": "/cities/294-apo-island",
+    "type": "city",
+    "legacy": 79,
+    "local": 29,
+    "ratio": 0.37,
+    "status": 200
+  },
+  {
+    "path": "/cities/305-jeonju",
+    "type": "city",
+    "legacy": 125,
+    "local": 64,
+    "ratio": 0.51,
+    "status": 200
+  },
+  {
+    "path": "/cities/317-matale",
+    "type": "city",
+    "legacy": 114,
+    "local": 85,
+    "ratio": 0.75,
+    "status": 200
+  },
+  {
+    "path": "/cities/327-changhua",
+    "type": "city",
+    "legacy": 580,
+    "local": 569,
+    "ratio": 0.98,
+    "status": 200
+  },
+  {
+    "path": "/cities/42-hue",
+    "type": "city",
+    "legacy": 1057,
+    "local": 886,
+    "ratio": 0.84,
+    "status": 200
+  },
+  {
+    "path": "/cities/71-ben-tre",
+    "type": "city",
+    "legacy": 96,
+    "local": 38,
+    "ratio": 0.4,
+    "status": 200
+  },
+  {
+    "path": "/cities/89-phnom-penh",
+    "type": "city",
+    "legacy": 1556,
+    "local": 1319,
+    "ratio": 0.85,
+    "status": 200
+  },
+  {
+    "path": "/destinations/bali",
+    "type": "destination",
+    "legacy": 1628,
+    "local": 1727,
+    "ratio": 1.06,
+    "status": 200
+  },
+  {
+    "path": "/destinations/cambodia",
+    "type": "destination",
+    "legacy": 5418,
+    "local": 5787,
+    "ratio": 1.07,
+    "status": 200
+  },
+  {
+    "path": "/destinations/china",
+    "type": "destination",
+    "legacy": 4647,
+    "local": 4986,
+    "ratio": 1.07,
+    "status": 200
+  },
+  {
+    "path": "/destinations/india",
+    "type": "destination",
+    "legacy": 1626,
+    "local": 1938,
+    "ratio": 1.19,
+    "status": 200
+  },
+  {
+    "path": "/destinations/japan",
+    "type": "destination",
+    "legacy": 3041,
+    "local": 3385,
+    "ratio": 1.11,
+    "status": 200
+  },
+  {
+    "path": "/destinations/laos",
+    "type": "destination",
+    "legacy": 3421,
+    "local": 3720,
+    "ratio": 1.09,
+    "status": 200
+  },
+  {
+    "path": "/destinations/malaysia",
+    "type": "destination",
+    "legacy": 1940,
+    "local": 2005,
+    "ratio": 1.03,
+    "status": 200
+  },
+  {
+    "path": "/destinations/myanmar",
+    "type": "destination",
+    "legacy": 1059,
+    "local": 1370,
+    "ratio": 1.29,
+    "status": 200
+  },
+  {
+    "path": "/destinations/nepal",
+    "type": "destination",
+    "legacy": 2006,
+    "local": 2259,
+    "ratio": 1.13,
+    "status": 200
+  },
+  {
+    "path": "/destinations/philippines",
+    "type": "destination",
+    "legacy": 2777,
+    "local": 3103,
+    "ratio": 1.12,
+    "status": 200
+  },
+  {
+    "path": "/destinations/singapore",
+    "type": "destination",
+    "legacy": 1914,
+    "local": 2095,
+    "ratio": 1.09,
+    "status": 200
+  },
+  {
+    "path": "/destinations/south-korea",
+    "type": "destination",
+    "legacy": 3358,
+    "local": 3739,
+    "ratio": 1.11,
+    "status": 200
+  },
+  {
+    "path": "/destinations/sri-lanka",
+    "type": "destination",
+    "legacy": 1379,
+    "local": 1713,
+    "ratio": 1.24,
+    "status": 200
+  },
+  {
+    "path": "/destinations/thailand",
+    "type": "destination",
+    "legacy": 3857,
+    "local": 4229,
+    "ratio": 1.1,
+    "status": 200
+  },
+  {
+    "path": "/destinations/vietnam",
+    "type": "destination",
+    "legacy": 6938,
+    "local": 7356,
+    "ratio": 1.06,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/10-day-best-of-china-shanghai-chengdu-xian-beijing",
+    "type": "tour",
+    "legacy": 1205,
+    "local": 1140,
+    "ratio": 0.95,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/18-day-cultural-japan",
+    "type": "tour",
+    "legacy": 1355,
+    "local": 1364,
+    "ratio": 1.01,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/7-day-budget-japan",
+    "type": "tour",
+    "legacy": 901,
+    "local": 761,
+    "ratio": 0.84,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/amazing-vietnam-in-10-days-luxury",
+    "type": "tour",
+    "legacy": 2244,
+    "local": 2204,
+    "ratio": 0.98,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/cambodia-wellness-experience",
+    "type": "tour",
+    "legacy": 1348,
+    "local": 1281,
+    "ratio": 0.95,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/discover-royal-india-in-7-days",
+    "type": "tour",
+    "legacy": 885,
+    "local": 889,
+    "ratio": 1,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/essence-of-bali-in-10-days-private-deluxe-tour",
+    "type": "tour",
+    "legacy": 1387,
+    "local": 1340,
+    "ratio": 0.97,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/heritage-traditional-of-vietnam-in-13-days-private-tour",
+    "type": "tour",
+    "legacy": 2407,
+    "local": 2198,
+    "ratio": 0.91,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/inspiring-vietnam",
+    "type": "tour",
+    "legacy": 2472,
+    "local": 2385,
+    "ratio": 0.96,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/melody-of-vietnam-and-bali-in-15-days",
+    "type": "tour",
+    "legacy": 2858,
+    "local": 2815,
+    "ratio": 0.98,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/rajasthan-tour",
+    "type": "tour",
+    "legacy": 1441,
+    "local": 1405,
+    "ratio": 0.98,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/sri-lanka-adventure-in-5-days",
+    "type": "tour",
+    "legacy": 1282,
+    "local": 1251,
+    "ratio": 0.98,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/the-luxury-vietnam-adventure-journey-in-11-days",
+    "type": "tour",
+    "legacy": 2223,
+    "local": 2101,
+    "ratio": 0.95,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/vietnam-and-cambodia-adventure-in-15-days",
+    "type": "tour",
+    "legacy": 2365,
+    "local": 2242,
+    "ratio": 0.95,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/vietnam-family-fun",
+    "type": "tour",
+    "legacy": 1963,
+    "local": 1790,
+    "ratio": 0.91,
+    "status": 200
+  },
+  {
+    "path": "/tour-item/vietnam-wellness-experience-in-11-days",
+    "type": "tour",
+    "legacy": 1785,
+    "local": 1783,
+    "ratio": 1,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/10-top-5-dishes-for-foodie-in-hanoi",
+    "type": "post",
+    "legacy": 771,
+    "local": 762,
+    "ratio": 0.99,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/113-what-did-i-do-in-1-day-in-hoi-an",
+    "type": "post",
+    "legacy": 1110,
+    "local": 1141,
+    "ratio": 1.03,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/125-a-coffee-lovers-guide-to-vietnam",
+    "type": "post",
+    "legacy": 417,
+    "local": 409,
+    "ratio": 0.98,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/138-together-we-stand-with-myanmar",
+    "type": "post",
+    "legacy": 476,
+    "local": 391,
+    "ratio": 0.82,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/15-mai-chau-tranquil-green-valley-in-northern-vietnam",
+    "type": "post",
+    "legacy": 856,
+    "local": 819,
+    "ratio": 0.96,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/162-hile-nepal-your-untouched-himalayan-getaway-and-why-its-not-tame",
+    "type": "post",
+    "legacy": 849,
+    "local": 881,
+    "ratio": 1.04,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/174-the-allure-of-jeju-island-in-summer",
+    "type": "post",
+    "legacy": 4731,
+    "local": 4899,
+    "ratio": 1.04,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/189-first-time-opening-the-revolutionary-relic-the-cipher-bunker",
+    "type": "post",
+    "legacy": 422,
+    "local": 336,
+    "ratio": 0.8,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/202-amritsars-golden-temple",
+    "type": "post",
+    "legacy": 1145,
+    "local": 1217,
+    "ratio": 1.06,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/214-bohol-chocolate-hills-travel-guide-for-us-travelers",
+    "type": "post",
+    "legacy": 1792,
+    "local": 1955,
+    "ratio": 1.09,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/23-10-incredible-things-to-do-in-vietnam-after-the-pandemic",
+    "type": "post",
+    "legacy": 759,
+    "local": 811,
+    "ratio": 1.07,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/32-war-remnants-museum-listed-as-asias-top",
+    "type": "post",
+    "legacy": 338,
+    "local": 252,
+    "ratio": 0.75,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/45-celebrating-one-of-the-biggest-holidays-in-sea-buddhist-new-year",
+    "type": "post",
+    "legacy": 1433,
+    "local": 1432,
+    "ratio": 1,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/59-wat-bo-village-siem-reap-ranked-third-coolest-neighborhood-in-the-world",
+    "type": "post",
+    "legacy": 336,
+    "local": 239,
+    "ratio": 0.71,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/70-hanoi-named-worlds-leading-city-break-destination-2023",
+    "type": "post",
+    "legacy": 386,
+    "local": 293,
+    "ratio": 0.76,
+    "status": 200
+  },
+  {
+    "path": "/travel-blogs/83-pakse-the-ultimate-guide-for-exporing-southern-laos-delights",
+    "type": "post",
+    "legacy": 2325,
+    "local": 2331,
+    "ratio": 1,
+    "status": 200
+  }
+]

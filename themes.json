@@ -1,0 +1,9 @@
+{
+  "default": "realistic-asia",
+  "themes": {
+    "realistic-asia": {
+      "dir": "theme/realistic-asia",
+      "design": "DESIGN.md"
+    }
+  }
+}

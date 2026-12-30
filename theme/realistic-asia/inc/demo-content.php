@@ -1,0 +1,144 @@
+<?php
+/**
+ * Demo content labelling.
+ *
+ * Placeholder content exists so the full interface can be reviewed before the
+ * real material arrives. It must be impossible to mistake for real content and
+ * impossible to ship by accident, so it is labelled on the front end and
+ * flagged in the admin.
+ *
+ * Seeded and removed by scripts/seed-demo.php.
+ *
+ * @package RealisticAsia
+ */
+
+declare( strict_types = 1 );
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Whether a post is seeded demo content.
+ *
+ * @param int|null $post_id Post ID.
+ */
+function ra_is_demo( ?int $post_id = null ): bool {
+	$post_id = $post_id ?? get_the_ID();
+
+	return $post_id ? (bool) get_post_meta( $post_id, 'ra_is_demo', true ) : false;
+}
+
+/**
+ * Whether a specific field group on a post is demo content.
+ *
+ * @param string   $group   Meta key of the group.
+ * @param int|null $post_id Post ID.
+ */
+function ra_group_is_demo( string $group, ?int $post_id = null ): bool {
+	$post_id = $post_id ?? get_the_ID();
+
+	return $post_id ? (bool) get_post_meta( $post_id, $group . '_is_demo', true ) : false;
+}
+
+/**
+ * Render a demo badge.
+ *
+ * @param string $context Optional label suffix, for example a group name.
+ */
+function ra_demo_badge( string $context = '' ): void {
+	printf(
+		'<span class="badge badge--demo" title="%s">%s%s</span>',
+		esc_attr__( 'Nội dung mẫu, sẽ được thay bằng nội dung thật', 'realistic-asia' ),
+		esc_html__( 'DEMO', 'realistic-asia' ),
+		$context ? ' ' . esc_html( $context ) : ''
+	);
+}
+
+/**
+ * Count everything currently marked as demo.
+ */
+function ra_demo_count(): int {
+	$posts = get_posts(
+		array(
+			'post_type'      => 'any',
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_key'       => 'ra_is_demo',
+			'lang'           => '',
+		)
+	);
+
+	$groups = 0;
+
+	foreach ( array( 'ra_gallery', 'ra_faq', 'ra_highlights', 'ra_inclusions', 'ra_reviews' ) as $group ) {
+		$groups += count(
+			get_posts(
+				array(
+					'post_type'      => 'any',
+					'post_status'    => 'any',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+					'meta_key'       => $group . '_is_demo',
+					'lang'           => '',
+				)
+			)
+		);
+	}
+
+	return count( $posts ) + $groups;
+}
+
+/**
+ * Warn in the admin while demo content exists.
+ *
+ * Deliberately not dismissible: the point is that it stays visible until the
+ * content is removed.
+ */
+function ra_demo_admin_notice(): void {
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+
+	$count = ra_demo_count();
+
+	if ( ! $count ) {
+		return;
+	}
+
+	printf(
+		'<div class="notice notice-warning"><p><strong>%s</strong> %s</p><p><code>RA_PURGE_DEMO=1 wp eval-file scripts/seed-demo.php</code></p></div>',
+		esc_html__( 'Website đang chứa nội dung mẫu.', 'realistic-asia' ),
+		esc_html(
+			sprintf(
+				/* translators: %d: number of demo records. */
+				__( '%d bản ghi được đánh dấu là nội dung mẫu và phải được thay hoặc xóa trước khi website vận hành chính thức.', 'realistic-asia' ),
+				$count
+			)
+		)
+	);
+}
+add_action( 'admin_notices', 'ra_demo_admin_notice' );
+
+/**
+ * Keep demo content out of search engines.
+ *
+ * Even on a staging site this matters: a crawler that reaches placeholder
+ * reviews should not index them.
+ */
+function ra_demo_noindex(): void {
+	if ( is_singular() && ra_is_demo() ) {
+		echo '<meta name="robots" content="noindex,nofollow">' . "\n";
+	}
+}
+add_action( 'wp_head', 'ra_demo_noindex', 1 );
+
+/**
+ * Never emit AggregateRating from demo reviews.
+ *
+ * The review block may be shown so the layout can be judged, but a seeded
+ * rating is not a real review and must not reach structured data. The
+ * 2026-09-02 decision in docs/decisions.md forbids it.
+ */
+function ra_demo_has_real_reviews( ?int $post_id = null ): bool {
+	return ! ra_group_is_demo( 'ra_reviews', $post_id );
+}

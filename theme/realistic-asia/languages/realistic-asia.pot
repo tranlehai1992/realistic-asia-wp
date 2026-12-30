@@ -1,0 +1,871 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Realistic Asia 0.1.0\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: front-page.php
+#: single-ra_tour.php
+#: template-parts/global/cta.php
+#: template-parts/navigation/drawer.php
+#: template-parts/navigation/primary.php
+msgid "Thiết kế hành trình"
+msgstr ""
+
+#: single-ra_tour.php
+msgid "Điểm nhấn hành trình"
+msgstr ""
+
+#: inc/fields.php
+#: single-ra_tour.php
+msgid "Hành trình theo ngày"
+msgstr ""
+
+#: single-ra_tour.php
+msgid "Ngày %1$d - %2$d"
+msgstr ""
+
+#: inc/translation-review.php
+#: single-ra_tour.php
+msgid "Ngày %d"
+msgstr ""
+
+#: single-ra_tour.php
+msgid "Bữa ăn:"
+msgstr ""
+
+#: single-ra_tour.php
+msgid "Nơi nghỉ:"
+msgstr ""
+
+#: inc/fields.php
+#: single-ra_tour.php
+msgid "Bao gồm"
+msgstr ""
+
+#: inc/fields.php
+#: single-ra_tour.php
+msgid "Không bao gồm"
+msgstr ""
+
+#: inc/fields.php
+#: single-ra_tour.php
+msgid "Nơi nghỉ"
+msgstr ""
+
+#: single-ra_tour.php
+msgid "Hành trình này phù hợp với"
+msgstr ""
+
+#: single-ra_tour.php
+msgid "Nhóm tối đa %d khách"
+msgstr ""
+
+#: single-ra_tour.php
+msgid "Hình ảnh hành trình"
+msgstr ""
+
+#: single-ra_tour.php
+msgid "Quan tâm tới hành trình này?"
+msgstr ""
+
+#: single-ra_tour.php
+msgid "Chúng tôi sẽ điều chỉnh lịch trình theo thời gian, sở thích và nhịp đi của bạn."
+msgstr ""
+
+#: single-ra_tour.php
+msgid "Hành trình %d ngày"
+msgid_plural "Hành trình %d ngày"
+msgstr[0] ""
+msgstr[1] ""
+
+#: archive-ra_tour.php
+#: inc/enquiry.php
+#: inc/post-types/register.php
+#: inc/translation-review.php
+#: template-parts/navigation/drawer.php
+#: template-parts/navigation/primary.php
+msgid "Hành trình"
+msgstr ""
+
+#: archive-ra_tour.php
+#: front-page.php
+msgid "Những lịch trình mẫu để bắt đầu. Mọi hành trình đều có thể điều chỉnh theo ý bạn."
+msgstr ""
+
+#: archive-ra_tour.php
+msgid "Hiển thị %1$d trong %2$d hành trình"
+msgstr ""
+
+#: archive-ra_tour.php
+#: archive.php
+#: home.php
+#: search.php
+msgid "Trước"
+msgstr ""
+
+#: archive-ra_tour.php
+#: archive.php
+#: home.php
+#: search.php
+msgid "Sau"
+msgstr ""
+
+#: archive-ra_tour.php
+#: archive.php
+msgid "Không có kết quả phù hợp"
+msgstr ""
+
+#: archive-ra_tour.php
+msgid "Thử bỏ bớt bộ lọc, hoặc cho chúng tôi biết mong muốn của bạn."
+msgstr ""
+
+#: archive-ra_tour.php
+#: template-parts/sections/tour-filters.php
+msgid "Xóa bộ lọc"
+msgstr ""
+
+#: single-ra_destination.php
+msgid "Hành trình tại %s"
+msgstr ""
+
+#: single-ra_destination.php
+msgid "Xem tất cả %d hành trình"
+msgstr ""
+
+#: inc/fields.php
+#: single-ra_city.php
+#: single-ra_destination.php
+#: single-ra_experience.php
+#: single-ra_job.php
+#: single-ra_project.php
+#: singular.php
+msgid "Điểm nhấn"
+msgstr ""
+
+#: single-ra_destination.php
+msgid "Muốn đi %s theo cách của bạn?"
+msgstr ""
+
+#: front-page.php
+msgid "Chuyên gia du lịch bản địa"
+msgstr ""
+
+#: front-page.php
+msgid "Hành trình châu Á được thiết kế riêng cho bạn"
+msgstr ""
+
+#: front-page.php
+msgid "Chúng tôi lắng nghe nhịp đi, sở thích và quỹ thời gian của bạn, rồi dựng nên một lịch trình không giống bất kỳ ai khác."
+msgstr ""
+
+#: front-page.php
+msgid "Xem hành trình gợi ý"
+msgstr ""
+
+#: front-page.php
+#: inc/post-types/register.php
+#: inc/translation-review.php
+#: template-parts/navigation/drawer.php
+#: template-parts/navigation/primary.php
+#: template-parts/sections/tour-filters.php
+msgid "Điểm đến"
+msgstr ""
+
+#: front-page.php
+msgid "Hành trình gợi ý"
+msgstr ""
+
+#: front-page.php
+#: home.php
+msgid "Câu chuyện hành trình"
+msgstr ""
+
+#: single-ra_job.php
+msgid "Quan tâm tới vị trí này?"
+msgstr ""
+
+#: single-ra_job.php
+msgid "Gửi cho chúng tôi hồ sơ và vài dòng về lý do bạn muốn làm việc cùng Realistic Asia."
+msgstr ""
+
+#: single-ra_job.php
+msgid "Gửi hồ sơ ứng tuyển"
+msgstr ""
+
+#: search.php
+msgid "Kết quả cho: %s"
+msgstr ""
+
+#: search.php
+msgid "Không tìm thấy kết quả"
+msgstr ""
+
+#: search.php
+msgid "Thử một từ khóa khác, hoặc xem các hành trình nổi bật."
+msgstr ""
+
+#: 404.php
+#: search.php
+msgid "Xem hành trình"
+msgstr ""
+
+#: search.php
+msgid "%d kết quả"
+msgid_plural "%d kết quả"
+msgstr[0] ""
+msgstr[1] ""
+
+#: index.php
+msgid "Chưa có nội dung."
+msgstr ""
+
+#: home.php
+msgid "Chưa có bài viết"
+msgstr ""
+
+#: home.php
+msgid "Nội dung đang được cập nhật."
+msgstr ""
+
+#: header.php
+msgid "Chuyển tới nội dung chính"
+msgstr ""
+
+#: functions.php
+msgid "Realistic Asia theme: missing required file %s"
+msgstr ""
+
+#: footer.php
+msgid "Chuyên gia bản địa thiết kế những hành trình châu Á riêng biệt, có trách nhiệm và đáng nhớ."
+msgstr ""
+
+#: footer.php
+msgid "Liên kết chân trang"
+msgstr ""
+
+#: footer.php
+msgid "Khám phá"
+msgstr ""
+
+#: footer.php
+#: inc/setup.php
+msgid "Pháp lý"
+msgstr ""
+
+#: footer.php
+msgid "Thông tin"
+msgstr ""
+
+#: footer.php
+msgid "© %1$s %2$s"
+msgstr ""
+
+#: archive.php
+msgid "Điều hướng trang"
+msgstr ""
+
+#: archive.php
+msgid "Hãy thử bỏ bớt bộ lọc hoặc xem toàn bộ hành trình."
+msgstr ""
+
+#: 404.php
+msgid "Không tìm thấy trang này"
+msgstr ""
+
+#: 404.php
+msgid "Trang bạn tìm có thể đã được chuyển hoặc không còn tồn tại."
+msgstr ""
+
+#: 404.php
+msgid "Về trang chủ"
+msgstr ""
+
+#: template-parts/sections/tour-filters.php
+msgid "Tìm hành trình"
+msgstr ""
+
+#: template-parts/sections/tour-filters.php
+msgid "Tất cả điểm đến"
+msgstr ""
+
+#: inc/taxonomies.php
+#: template-parts/sections/tour-filters.php
+msgid "Thời lượng"
+msgstr ""
+
+#: template-parts/sections/tour-filters.php
+msgid "Mọi thời lượng"
+msgstr ""
+
+#: template-parts/sections/tour-filters.php
+msgid "Phong cách"
+msgstr ""
+
+#: template-parts/sections/tour-filters.php
+msgid "Mọi phong cách"
+msgstr ""
+
+#: template-parts/sections/tour-filters.php
+msgid "Xem kết quả"
+msgstr ""
+
+#: template-parts/sections/reviews.php
+msgid "Khách nói gì"
+msgstr ""
+
+#: template-parts/sections/reviews.php
+msgid "%1$s trên 5, từ %2$d đánh giá"
+msgstr ""
+
+#: template-parts/sections/reviews.php
+msgid "Đánh giá %s trên 5"
+msgstr ""
+
+#: inc/setup.php
+#: template-parts/navigation/primary.php
+msgid "Điều hướng chính"
+msgstr ""
+
+#: template-parts/navigation/primary.php
+msgid "Khám phá châu Á"
+msgstr ""
+
+#: template-parts/navigation/primary.php
+msgid "Nói cho chúng tôi biết bạn muốn gì, chúng tôi gợi ý nơi phù hợp."
+msgstr ""
+
+#: template-parts/navigation/primary.php
+msgid "Xem tất cả điểm đến"
+msgstr ""
+
+#: inc/taxonomies.php
+#: template-parts/navigation/primary.php
+msgid "Phong cách du lịch"
+msgstr ""
+
+#: template-parts/navigation/primary.php
+#: template-parts/navigation/search-overlay.php
+msgid "Tìm kiếm"
+msgstr ""
+
+#: template-parts/navigation/primary.php
+msgid "Mở menu"
+msgstr ""
+
+#: template-parts/navigation/language-switcher.php
+msgid "Chọn ngôn ngữ"
+msgstr ""
+
+#: template-parts/navigation/drawer.php
+msgid "Menu"
+msgstr ""
+
+#: template-parts/navigation/drawer.php
+msgid "Đóng menu"
+msgstr ""
+
+#: template-parts/navigation/drawer.php
+msgid "Điều hướng"
+msgstr ""
+
+#: template-parts/navigation/search-overlay.php
+msgid "Tìm hành trình, điểm đến hoặc cảm hứng"
+msgstr ""
+
+#: template-parts/navigation/search-overlay.php
+msgid "Tìm"
+msgstr ""
+
+#: template-parts/navigation/search-overlay.php
+msgid "Gợi ý theo nhóm: Điểm đến · Hành trình · Bài viết. Nhấn Esc để đóng."
+msgstr ""
+
+#: template-parts/navigation/search-overlay.php
+msgid "Đóng tìm kiếm"
+msgstr ""
+
+#: inc/fields.php
+#: template-parts/global/faq.php
+msgid "Câu hỏi thường gặp"
+msgstr ""
+
+#: inc/seo.php
+#: template-parts/global/breadcrumb.php
+msgid "Trang chủ"
+msgstr ""
+
+#: template-parts/global/breadcrumb.php
+msgid "Kết quả tìm kiếm"
+msgstr ""
+
+#: template-parts/global/breadcrumb.php
+msgid "Đường dẫn"
+msgstr ""
+
+#: template-parts/global/cta.php
+msgid "Bắt đầu hành trình của riêng bạn"
+msgstr ""
+
+#: template-parts/global/cta.php
+msgid "Chia sẻ mong muốn của bạn, chuyên gia địa phương sẽ thiết kế lịch trình phù hợp."
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Trang web"
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Họ và tên"
+msgstr ""
+
+#: inc/enquiry.php
+#: template-parts/forms/enquiry.php
+msgid "Email"
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Số điện thoại"
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Kèm mã quốc gia nếu bạn ở nước ngoài."
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Số người tham gia dự kiến"
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Ngày khởi hành dự kiến"
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Số ngày dự kiến"
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Bạn hình dung chuyến đi thế nào?"
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Những nơi bạn muốn đến, nhịp đi bạn thích, hoặc bất cứ điều gì quan trọng với bạn."
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Gửi yêu cầu tư vấn"
+msgstr ""
+
+#: template-parts/forms/enquiry.php
+msgid "Chúng tôi chỉ dùng thông tin này để tư vấn hành trình cho bạn."
+msgstr ""
+
+#: template-parts/forms/enquiry-status.php
+msgid "Đã gửi yêu cầu"
+msgstr ""
+
+#: template-parts/forms/enquiry-status.php
+msgid "Chuyên gia phụ trách khu vực bạn quan tâm sẽ liên hệ trong vòng một ngày làm việc."
+msgstr ""
+
+#: template-parts/forms/enquiry-status.php
+msgid "Thông tin chưa hoàn tất"
+msgstr ""
+
+#: template-parts/forms/enquiry-status.php
+msgid "Vui lòng kiểm tra lại họ tên và email, rồi gửi lại."
+msgstr ""
+
+#: template-parts/forms/enquiry-status.php
+msgid "Bạn vừa gửi nhiều yêu cầu liên tiếp"
+msgstr ""
+
+#: template-parts/forms/enquiry-status.php
+msgid "Vui lòng đợi vài phút trước khi gửi thêm, hoặc liên hệ trực tiếp với chúng tôi."
+msgstr ""
+
+#: template-parts/forms/enquiry-status.php
+msgid "Chưa thể gửi yêu cầu"
+msgstr ""
+
+#: template-parts/forms/enquiry-status.php
+msgid "Kết nối bị gián đoạn. Hãy thử gửi lại, hoặc liên hệ trực tiếp với chúng tôi."
+msgstr ""
+
+#: template-parts/cards/tour.php
+msgid "%d ngày"
+msgid_plural "%d ngày"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/translation-review.php
+msgid "Rà soát nội dung"
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Bản dịch tiếng Việt"
+msgstr ""
+
+#: inc/translation-review.php
+msgid "%d bản dịch đang chờ duyệt. Bản tiếng Anh gốc nằm bên phải để đối chiếu."
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Trang này chỉ dùng để rà soát và sẽ được gỡ bỏ sau khi nội dung được duyệt."
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Chưa có bản dịch nào"
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Trang"
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Chờ duyệt"
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Đã đăng"
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Tiếng Việt"
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Bản gốc tiếng Anh"
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Không có bản gốc để đối chiếu. Nội dung này được viết mới, không phải bản dịch."
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Lịch trình: %1$d/%2$d ngày đã dịch"
+msgstr ""
+
+#: inc/translation-review.php
+msgid "Xem lịch trình theo ngày"
+msgstr ""
+
+#: inc/staging.php
+msgid "Bản xem thử"
+msgstr ""
+
+#: inc/staging.php
+msgid "Nội dung đang được rà soát, gồm %d bản ghi mẫu. Không phải website chính thức."
+msgstr ""
+
+#: inc/staging.php
+msgid "Nội dung đang được rà soát. Không phải website chính thức."
+msgstr ""
+
+#: inc/fields.php
+msgid "Thêm ngày"
+msgstr ""
+
+#: inc/fields.php
+msgid "Từ ngày"
+msgstr ""
+
+#: inc/fields.php
+msgid "Đến ngày"
+msgstr ""
+
+#: inc/fields.php
+msgid "Tiêu đề ngày"
+msgstr ""
+
+#: inc/fields.php
+msgid "Mô tả"
+msgstr ""
+
+#: inc/fields.php
+msgid "Ảnh"
+msgstr ""
+
+#: inc/fields.php
+msgid "Bữa ăn"
+msgstr ""
+
+#: inc/fields.php
+msgid "Ví dụ: Sáng, Trưa"
+msgstr ""
+
+#: inc/fields.php
+msgid "Thêm điểm nhấn"
+msgstr ""
+
+#: inc/fields.php
+msgid "Tiêu đề"
+msgstr ""
+
+#: inc/fields.php
+msgid "Mô tả ngắn"
+msgstr ""
+
+#: inc/fields.php
+msgid "Bao gồm và không bao gồm"
+msgstr ""
+
+#: inc/fields.php
+#: inc/meta-boxes/repeatable-group.php
+msgid "Thêm mục"
+msgstr ""
+
+#: inc/fields.php
+msgid "Loại"
+msgstr ""
+
+#: inc/enquiry.php
+#: inc/fields.php
+msgid "Nội dung"
+msgstr ""
+
+#: inc/fields.php
+msgid "Thư viện ảnh"
+msgstr ""
+
+#: inc/fields.php
+msgid "Thêm ảnh"
+msgstr ""
+
+#: inc/fields.php
+msgid "Chú thích"
+msgstr ""
+
+#: inc/fields.php
+msgid "Nguồn ảnh"
+msgstr ""
+
+#: inc/fields.php
+msgid "Thêm câu hỏi"
+msgstr ""
+
+#: inc/fields.php
+msgid "Câu hỏi"
+msgstr ""
+
+#: inc/fields.php
+msgid "Trả lời"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Yêu cầu tư vấn"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "%1$s - %2$s"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Yêu cầu tư vấn mới"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Họ tên:"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Email:"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Điện thoại:"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Số người:"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Khởi hành:"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Số ngày:"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Quan tâm hành trình:"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Yêu cầu tư vấn mới từ website"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Người gửi"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Điện thoại"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Nội dung yêu cầu"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Họ tên"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Số người"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Khởi hành"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Số ngày"
+msgstr ""
+
+#: inc/enquiry.php
+msgid "Hành trình quan tâm"
+msgstr ""
+
+#: inc/enqueue.php
+msgid "Đã thêm một mục."
+msgstr ""
+
+#: inc/enqueue.php
+msgid "Đã xóa một mục."
+msgstr ""
+
+#: inc/enqueue.php
+msgid "Đã đổi thứ tự."
+msgstr ""
+
+#: inc/enqueue.php
+msgid "Xóa mục này?"
+msgstr ""
+
+#: inc/enqueue.php
+#: inc/meta-boxes/repeatable-group.php
+msgid "Chọn ảnh"
+msgstr ""
+
+#: inc/enqueue.php
+msgid "Dùng ảnh này"
+msgstr ""
+
+#: inc/enqueue.php
+msgid "(chưa có tiêu đề)"
+msgstr ""
+
+#: inc/demo-content.php
+msgid "Nội dung mẫu, sẽ được thay bằng nội dung thật"
+msgstr ""
+
+#: inc/demo-content.php
+msgid "DEMO"
+msgstr ""
+
+#: inc/demo-content.php
+msgid "Website đang chứa nội dung mẫu."
+msgstr ""
+
+#: inc/demo-content.php
+msgid "%d bản ghi được đánh dấu là nội dung mẫu và phải được thay hoặc xóa trước khi website vận hành chính thức."
+msgstr ""
+
+#: inc/taxonomies.php
+msgid "Khu vực"
+msgstr ""
+
+#: inc/taxonomies.php
+msgid "Kiểu du khách"
+msgstr ""
+
+#: inc/taxonomies.php
+msgid "Chủ đề trải nghiệm"
+msgstr ""
+
+#: inc/post-types/register.php
+#: inc/taxonomies.php
+msgid "Tìm %s"
+msgstr ""
+
+#: inc/taxonomies.php
+msgid "Tất cả %s"
+msgstr ""
+
+#: inc/post-types/register.php
+#: inc/taxonomies.php
+msgid "Chỉnh sửa %s"
+msgstr ""
+
+#: inc/taxonomies.php
+msgid "Thêm %s"
+msgstr ""
+
+#: inc/setup.php
+msgid "Chân trang"
+msgstr ""
+
+#: inc/setup.php
+msgid "Ảnh thẻ (720×480)"
+msgstr ""
+
+#: inc/setup.php
+msgid "Ảnh hero (2000×1100)"
+msgstr ""
+
+#: inc/post-types/register.php
+msgid "Thành phố"
+msgstr ""
+
+#: inc/post-types/register.php
+msgid "Trải nghiệm"
+msgstr ""
+
+#: inc/post-types/register.php
+msgid "Đánh giá"
+msgstr ""
+
+#: inc/post-types/register.php
+msgid "Dự án cộng đồng"
+msgstr ""
+
+#: inc/post-types/register.php
+msgid "Tuyển dụng"
+msgstr ""
+
+#: inc/post-types/register.php
+msgid "Thêm %s mới"
+msgstr ""
+
+#: inc/post-types/register.php
+msgid "%s mới"
+msgstr ""
+
+#: inc/post-types/register.php
+msgid "Xem %s"
+msgstr ""
+
+#: inc/post-types/register.php
+msgid "Không tìm thấy %s"
+msgstr ""
+
+#: inc/meta-boxes/repeatable-group.php
+msgid "Lên"
+msgstr ""
+
+#: inc/meta-boxes/repeatable-group.php
+msgid "Xuống"
+msgstr ""
+
+#: inc/meta-boxes/repeatable-group.php
+msgid "Xóa"
+msgstr ""
+
+#: inc/meta-boxes/repeatable-group.php
+msgid "Bỏ ảnh"
+msgstr ""

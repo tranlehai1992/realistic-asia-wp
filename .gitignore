@@ -1,0 +1,25 @@
+# Local settings & tooling
+.claude/settings.local.json
+.agents/skills/impeccable/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/*.png
+.impeccable/live/
+.playwright-cli/
+
+# WordPress / Node build artefacts
+node_modules/
+vendor/
+*.log
+.DS_Store
+Thumbs.db
+wp-config-local.php
+theme/*/assets/dist/
+dist/
+
+# Large regenerable migration & QA outputs
+migration/snapshots/
+migration/media/
+migration/mirror/**/*.html
+output/

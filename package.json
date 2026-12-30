@@ -1,0 +1,29 @@
+{
+  "name": "realistic-asia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Custom-coded WordPress theme, design system, and migration tooling for Realistic Asia.",
+  "type": "module",
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "css": "sass --no-source-map --no-charset --style=compressed theme/realistic-asia/assets/src/scss/main.scss theme/realistic-asia/assets/dist/main.css",
+    "js": "node scripts/build-js.mjs",
+    "build": "npm run tokens && npm run css && npm run js",
+    "watch": "sass --no-charset --watch theme/realistic-asia/assets/src/scss/main.scss theme/realistic-asia/assets/dist/main.css",
+    "lint:php": "node scripts/lint-php.mjs",
+    "lang:ra": "node scripts/build-mo.mjs theme/realistic-asia/languages/en_US.po",
+    "lang:check": "node scripts/build-mo.mjs --check theme/realistic-asia/languages/en_US.po",
+    "package": "node scripts/package-theme.mjs --theme=realistic-asia",
+    "extract": "node scripts/extract-content.mjs",
+    "qa": "node scripts/qa-visual.mjs",
+    "mirror": "node scripts/mirror-legacy.mjs",
+    "parity": "node scripts/check-parity.mjs",
+    "redirects": "node scripts/check-redirects.mjs",
+    "demo:seed": "echo Run: RA_PROJECT=<repo> wp eval-file scripts/seed-demo.php",
+    "demo:purge": "echo Run: RA_PURGE_DEMO=1 wp eval-file scripts/seed-demo.php"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.62.1",
+    "sass": "^1.83.0"
+  }
+}

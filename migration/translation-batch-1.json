@@ -1,0 +1,582 @@
+[
+  {
+    "kind": "page",
+    "path": "/",
+    "title": "/",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/about-us",
+    "title": "/about-us",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/contact-us",
+    "title": "/contact-us",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/enquiry",
+    "title": "/enquiry",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/meet-the-team",
+    "title": "/meet-the-team",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/multi-country",
+    "title": "/multi-country",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/our-project",
+    "title": "/our-project",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/responsible",
+    "title": "/responsible",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/sustainable-accommodation",
+    "title": "/sustainable-accommodation",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/sustainable-experiences",
+    "title": "/sustainable-experiences",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/sustainable-tour",
+    "title": "/sustainable-tour",
+    "score": 365,
+    "links": 11,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/birthday-tours",
+    "title": "/birthday-tours",
+    "score": 255,
+    "links": 0,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/job/apply",
+    "title": "/job/apply",
+    "score": 255,
+    "links": 0,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/our-favourite-tours",
+    "title": "/our-favourite-tours",
+    "score": 255,
+    "links": 0,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/ready-to-book-tours",
+    "title": "/ready-to-book-tours",
+    "score": 255,
+    "links": 0,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/special-offers",
+    "title": "/special-offers",
+    "score": 255,
+    "links": 0,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/tailor-made-tours",
+    "title": "/tailor-made-tours",
+    "score": 255,
+    "links": 0,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/the-luxury-tour-of-cambodia",
+    "title": "/the-luxury-tour-of-cambodia",
+    "score": 255,
+    "links": 0,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/travel-experiences",
+    "title": "/travel-experiences",
+    "score": 255,
+    "links": 0,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "page",
+    "path": "/review",
+    "title": "/review",
+    "score": 250,
+    "links": 0,
+    "sitemap": true,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 1,
+    "path": "/destinations/vietnam",
+    "title": "Vietnam",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 2,
+    "path": "/destinations/thailand",
+    "title": "Thailand",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 3,
+    "path": "/destinations/cambodia",
+    "title": "Cambodia",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 4,
+    "path": "/destinations/laos",
+    "title": "Laos",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 5,
+    "path": "/destinations/china",
+    "title": "China",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 7,
+    "path": "/destinations/sri-lanka",
+    "title": "Sri Lanka",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 8,
+    "path": "/destinations/singapore",
+    "title": "Singapore",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 9,
+    "path": "/destinations/nepal",
+    "title": "Nepal",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 10,
+    "path": "/destinations/malaysia",
+    "title": "Malaysia",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 11,
+    "path": "/destinations/bali",
+    "title": "Bali (Indonesia)",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 12,
+    "path": "/destinations/india",
+    "title": "India",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 13,
+    "path": "/destinations/japan",
+    "title": "Japan",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 15,
+    "path": "/destinations/south-korea",
+    "title": "South Korea",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 16,
+    "path": "/destinations/philippines",
+    "title": "Philippines",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "destination",
+    "id": 18,
+    "path": "/destinations/myanmar",
+    "title": "Myanmar",
+    "score": 235,
+    "links": 11,
+    "sitemap": false,
+    "words": 0
+  },
+  {
+    "kind": "tour",
+    "id": 481,
+    "path": "/tour-item/amazing-vietnam-super-save-package-in-10-days",
+    "title": "Amazing Vietnam Super Save Package in 10 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2495
+  },
+  {
+    "kind": "tour",
+    "id": 363,
+    "path": "/tour-item/perfect-thailand-in-13-days-private-tour",
+    "title": "Perfect Thailand in 13 Days - Private Tour",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2370
+  },
+  {
+    "kind": "tour",
+    "id": 220,
+    "path": "/tour-item/extraordinary-vietnam-adventure-tour-in-13-days",
+    "title": "Extraordinary Vietnam Adventure Tour - 13 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2258
+  },
+  {
+    "kind": "tour",
+    "id": 212,
+    "path": "/tour-item/vietnam-signature-tour-in-14-days",
+    "title": "Vietnam Signature Journey in 14 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2314
+  },
+  {
+    "kind": "tour",
+    "id": 203,
+    "path": "/tour-item/cambodia-to-vietnam-by-waterway-deluxe-tour",
+    "title": "Cambodia To Vietnam By Waterway Deluxe Tour in 15 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2382
+  },
+  {
+    "kind": "tour",
+    "id": 201,
+    "path": "/tour-item/perfect-vietnam-holiday-20-days",
+    "title": "Perfect Vietnam Holiday - 20 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2525
+  },
+  {
+    "kind": "tour",
+    "id": 200,
+    "path": "/tour-item/tranquil-vietnam",
+    "title": "Tranquil Vietnam - 15 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 3047
+  },
+  {
+    "kind": "tour",
+    "id": 136,
+    "path": "/tour-item/vietnam-hidden-harmony-in-14-days-private-tour",
+    "title": "Vietnam Hidden Harmony in 14 Days - Private Tour",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2581
+  },
+  {
+    "kind": "tour",
+    "id": 554,
+    "path": "/tour-item/vietnam-culture-and-community-journey-in-12-days",
+    "title": "Vietnam Culture and Community Journey in 12 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2244
+  },
+  {
+    "kind": "tour",
+    "id": 545,
+    "path": "/tour-item/15-days-of-vietnam-family-funs-cultural-wonders",
+    "title": "15 Days of Vietnam: Family Funs & Cultural Wonders",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2790
+  },
+  {
+    "kind": "tour",
+    "id": 478,
+    "path": "/tour-item/melody-of-vietnam-and-bali-in-15-days",
+    "title": "Melody of Vietnam and Bali in 15 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2534
+  },
+  {
+    "kind": "tour",
+    "id": 276,
+    "path": "/tour-item/grand-indochina-tour-in-15-days",
+    "title": "Grand Indochina Tour in 15 Days (Cambodia,Vietnam,Laos)",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2679
+  },
+  {
+    "kind": "tour",
+    "id": 369,
+    "path": "/tour-item/indochina-discovery-15-day",
+    "title": "Indochina Discovery in 15 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2479
+  },
+  {
+    "kind": "tour",
+    "id": 192,
+    "path": "/tour-item/authentic-cambodia-and-vietnam",
+    "title": "Authentic Cambodia and Vietnam in 14 days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2362
+  },
+  {
+    "kind": "tour",
+    "id": 386,
+    "path": "/tour-item/best-of-vietnam-thailand-in-21-days-private-tour",
+    "title": "Best of Vietnam & Thailand in 21 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2627
+  },
+  {
+    "kind": "tour",
+    "id": 221,
+    "path": "/tour-item/heritage-trails-of-vietnam-and-cambodia-in-14-days",
+    "title": "Heritage Trails of Vietnam and Cambodia in 14 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2974
+  },
+  {
+    "kind": "tour",
+    "id": 197,
+    "path": "/tour-item/glimpse-of-indochina-in-18-days-vietnam-cambodia-thailand-laos",
+    "title": "Glimpse Of Indochina in 18 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2629
+  },
+  {
+    "kind": "tour",
+    "id": 475,
+    "path": "/tour-item/vietnam-thailand-bali-escape",
+    "title": "Dreamscape Asia: Vietnam, Thailand, Bali - Cultures, Colors & Coastlines in 18 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2656
+  },
+  {
+    "kind": "tour",
+    "id": 206,
+    "path": "/tour-item/lands-of-smiles-in-thailand-vietnam-in-16-days",
+    "title": "Lands of Smile In Thailand & Vietnam in 16 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2527
+  },
+  {
+    "kind": "tour",
+    "id": 207,
+    "path": "/tour-item/indochina-uncovered",
+    "title": "Indochina Uncovered - 19 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 14304
+  },
+  {
+    "kind": "tour",
+    "id": 208,
+    "path": "/tour-item/discover-vietnam-cambodia-thailand",
+    "title": "Discover Vietnam, Cambodia, Thailand in 22 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 3080
+  },
+  {
+    "kind": "tour",
+    "id": 135,
+    "path": "/tour-item/vietnam-enriching-lives-journey",
+    "title": "Vietnam: Enriching Lives journey in 13 Days - Private Tour",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2828
+  },
+  {
+    "kind": "tour",
+    "id": 255,
+    "path": "/tour-item/25-day-grand-indochina-and-thailand-adventure",
+    "title": "Grand Indochina and Thailand Adventure in 25 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 3410
+  },
+  {
+    "kind": "tour",
+    "id": 259,
+    "path": "/tour-item/a-20-day-journey-of-contrasts-through-vietnam-thailand",
+    "title": "A Journey of Contrasts through Vietnam & Thailand in 20 Days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2629
+  },
+  {
+    "kind": "tour",
+    "id": 260,
+    "path": "/tour-item/discover-vietnam-and-cambodia-a-budget-friendly-adventure-in-19-days",
+    "title": "Discover Vietnam and Cambodia: A Budget-Friendly Adventure in 19 days",
+    "score": 45,
+    "links": 0,
+    "sitemap": false,
+    "words": 2676
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "_note": "Vietnamese for the core company pages. Rewritten 2026-09-02 after a review that the prose read like translated English. Translated from the real legacy content captured in migration/mirror/, never invented. Faults fixed in this pass — sentences that mirrored English clause order, headings that named a topic instead of saying something, and a flatness that came from avoiding superlatives without replacing them with anything. Every fact still appears in the source. Voice per migration/glossary.md. Status: draft, awaiting native-speaker approval.",
+
+  "gioi-thieu": {
+    "title": "Giới thiệu",
+    "slug": "gioi-thieu",
+    "content": "<p>Năm 2011 chúng tôi bắt đầu với cái tên S Viet Travel và chỉ làm các chuyến trong nước. Khi khách bắt đầu hỏi về Campuchia, Lào rồi xa hơn, cái tên cũ không còn đủ. Realistic Asia ra đời từ đó.</p>\n<p>Hôm nay chúng tôi là công ty quản lý điểm đến đặt tại Đông Nam Á, thiết kế hành trình cho khách lẻ và cho các đơn vị tổ chức tour.</p>\n\n<h2>Chúng tôi không bán tour có sẵn</h2>\n<p>Mỗi hành trình bắt đầu từ một cuộc trò chuyện, không phải từ một danh mục. Bạn có bao nhiêu ngày, đi cùng ai, thích đi nhanh hay ở lại lâu — những điều đó quyết định lịch trình, chứ không phải ngược lại.</p>\n<p>Chúng tôi làm được điều này vì sống ở đây. Đội ngũ làm việc trực tiếp với hướng dẫn viên, tài xế và chủ nhà nghỉ ở từng vùng. Khi trời đổ mưa hay đường tắc, người xử lý là người đang ở gần bạn nhất.</p>\n\n<h2>Từ phiêu lưu tới MICE</h2>\n<p>Chúng tôi làm nhiều loại hành trình: chuyến đi cho gia đình có trẻ nhỏ, tuần trăng mật, tour trường học, hội nghị doanh nghiệp, và cả những chuyến trekking dài ngày.</p>\n<p>Điểm chung là cách làm: hiểu bạn cần gì trước, rồi mới dựng lịch trình.</p>\n\n<h2>Nơi chúng tôi đưa khách đến cũng là nhà</h2>\n<p>Chúng tôi làm việc với các cộng đồng địa phương để chuyến đi để lại điều tốt hơn là chỉ để lại tiền. Đây là nơi chúng tôi sống, và chúng tôi muốn con cháu mình vẫn thấy nó như bây giờ.</p>\n<p>Chi tiết ở trang <a href=\"/du-lich-co-trach-nhiem/\">Du lịch có trách nhiệm</a>.</p>"
+  },
+
+  "lien-he": {
+    "title": "Liên hệ",
+    "slug": "lien-he",
+    "content": "<p>Bạn chưa cần biết mình muốn đi đâu. Chỉ cần cho chúng tôi vài thông tin ban đầu là đủ để bắt đầu.</p>\n\n<h2>Vài điều giúp chúng tôi trả lời đúng</h2>\n<ul>\n<li>Bạn định đi khoảng thời gian nào, và có bao nhiêu ngày</li>\n<li>Đi cùng ai — có trẻ nhỏ hay người lớn tuổi không</li>\n<li>Nơi bạn muốn đến, hoặc điều bạn muốn trải nghiệm</li>\n<li>Thích đi nhiều nơi, hay ở lại lâu một chỗ</li>\n<li>Mức chi phí bạn dự tính</li>\n</ul>\n<p>Thiếu vài mục cũng không sao. Chúng tôi sẽ hỏi thêm.</p>\n\n<h2>Rồi sau đó</h2>\n<p>Một chuyên gia phụ trách đúng khu vực bạn quan tâm sẽ đọc và trả lời trong vòng một ngày làm việc, kèm đề xuất lịch trình cụ thể.</p>\n<p>Nếu có điều gì chưa rõ, chúng tôi hỏi trước khi dựng lịch trình — để bạn không phải đọc một bản kế hoạch lệch hướng rồi sửa lại từ đầu. Chỉnh sửa bao nhiêu lần cũng được, cho tới khi bạn thấy đúng.</p>\n\n<h2>Văn phòng</h2>\n<p>Chúng tôi có mặt tại bốn nước trong khu vực:</p>\n<ul>\n<li><strong>Việt Nam</strong> — 51 Galaxy 4, Galaxy Tố Hữu, Hà Đông, Hà Nội</li>\n<li><strong>Thái Lan</strong> — No. 71 G.P. House, Ground Flr., Sap Road, Si Phraya, Bangrak, Bangkok 10500</li>\n<li><strong>Campuchia</strong> — Sangkat Svay Dangkum, Siem Reap 171101</li>\n<li><strong>Lào</strong> — Nasamphan Village, Luang Prabang 0600</li>\n</ul>"
+  },
+
+  "du-lich-co-trach-nhiem": {
+    "title": "Du lịch có trách nhiệm",
+    "slug": "du-lich-co-trach-nhiem",
+    "content": "<p>Du lịch mang tiền đến một nơi, nhưng không phải lúc nào tiền cũng đến đúng người. Trang này nói về những gì chúng tôi làm để phần lớn giá trị ở lại với cộng đồng địa phương — và cả những gì chúng tôi chưa làm được.</p>\n\n<h2>Điều chúng tôi cam kết</h2>\n<p>Realistic Asia vận hành theo hướng có trách nhiệm với xã hội và môi trường ở những nơi mình đưa khách đến. Khi công ty lớn lên, áp lực lên các điểm đến cũng lớn theo, nên đây không phải chuyện làm cho có.</p>\n<p>Nguyên tắc du lịch bền vững áp dụng cho mọi hành trình, ở mọi điểm đến. Chúng tôi muốn khách có chuyến đi đáng nhớ mà nơi đến không phải trả giá.</p>\n\n<h2>Cách chúng tôi làm</h2>\n<p>Chúng tôi chọn nhà cung cấp địa phương khi có thể, và làm việc trực tiếp với họ thay vì qua trung gian. Điều đó nghe đơn giản, nhưng là khác biệt giữa việc tiền ở lại trong vùng và tiền đi nơi khác.</p>\n<p>Năm 2025, chúng tôi phối hợp cùng các cộng đồng địa phương triển khai một số sáng kiến về môi trường tại nhiều nơi trong khu vực.</p>\n\n<h2>Điều chúng tôi chưa làm được</h2>\n<p>Máy bay đường dài phát thải lớn, và chúng tôi chưa có câu trả lời cho việc đó. Những gì nêu trên là các lựa chọn cụ thể trong phạm vi mình kiểm soát được — không phải một tuyên bố rằng du lịch của chúng tôi trung hòa carbon.</p>\n<p>Chúng tôi nghĩ nói thẳng điều này tốt hơn là im lặng.</p>"
+  },
+
+  "cau-chuyen": {
+    "title": "Câu chuyện hành trình",
+    "slug": "cau-chuyen",
+    "content": "<p>Ghi chép của những người sống ngay tại các điểm đến: nên đi mùa nào, ăn ở đâu, và những điều nên biết trước khi đặt vé.</p>"
+  },
+
+  "privacy-policy": {
+    "title": "Chính sách bảo mật",
+    "slug": "chinh-sach-bao-mat",
+    "content": "<p>Nội dung pháp lý sẽ được bổ sung trước khi website vận hành chính thức. Bản gốc tiếng Anh lưu tại migration/mirror/pages/Privacy-Policy.txt.</p>"
+  },
+
+  "realistic-asia-terms-and-conditions": {
+    "title": "Điều khoản và điều kiện",
+    "slug": "dieu-khoan-va-dieu-kien",
+    "content": "<p>Nội dung pháp lý sẽ được bổ sung trước khi website vận hành chính thức. Bản gốc tiếng Anh lưu tại migration/mirror/pages/realistic-asia-terms-and-conditions.txt.</p>"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "#fff",
+        "createdAt": "2026-09-01T20:08:53.703Z",
+        "reason": "print stylesheet: physical white paper, not a brand surface token"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#444",
+        "createdAt": "2026-09-01T20:08:53.808Z",
+        "reason": "print stylesheet: printed URL ink, not a brand color"
+      }
+    ]
+  }
+}
