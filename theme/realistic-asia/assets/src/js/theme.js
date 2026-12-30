@@ -255,11 +255,29 @@
 		});
 	}
 
+	/** Mobile quick-contact dock: hidden at y=0 so Hero stays pure above the fold. */
+	function initMobileDock() {
+		var dock = document.querySelector('[data-mobile-dock]');
+		if (!dock) {
+			return;
+		}
+
+		function update() {
+			var show = window.scrollY > 280;
+			dock.classList.toggle('is-visible', show);
+			dock.setAttribute('aria-hidden', show ? 'false' : 'true');
+		}
+
+		window.addEventListener('scroll', update, { passive: true });
+		update();
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		initMegaMenus();
 		initDrawer();
 		initSearch();
 		initFaq();
 		initExperienceStrips();
+		initMobileDock();
 	});
 })();

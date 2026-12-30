@@ -1246,3 +1246,6 @@ msgstr "Local teams looking after travellers from airport arrival to final depar
 
 msgid "Ẩm thực & Đời sống làng quê"
 msgstr "Food & Rural Life"
+
+msgid "Giới thiệu"
+msgstr "About"

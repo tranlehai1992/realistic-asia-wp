@@ -1419,51 +1419,242 @@ a:hover {
 }
 
 /* -------------------------------------------------------------------------
-   Editorial Homepage (10-band realisticasia.com architecture on DESIGN.md
-   tokens): alternating Ivory & Deep Forest bands, inline Hero search, 3-col
-   pillars, 55/45 split philosophy, cream-to-photo tailor band, 4x2 flush
-   destination mosaic, experience spotlight + horizontal strip, 6-col portrait
-   strip, 01-06 numbered service list, gold-ruled closing intent banner,
-   3-tier footer, and mobile sticky quick-contact dock.
+   Editorial Homepage & Header/Footer Chrome (exact mobile + desktop parity
+   with realisticasia.com on DESIGN.md tokens): 62px 3-col mobile header with
+   gold dragonfly emblem, bright-top-to-forest-bottom Hero with single-line
+   52px search bar, light-weight (400) editorial Noto Serif headings, sharp
+   0-2px architectural corners, centered pillars, 2x4 tight destination tiles,
+   caption-below spotlight, hidden carousel scrollbar, centered 2x3 portrait
+   grid, 01-06 numbered service rows, dark translucent intent banner, 2-col
+   mobile footer, and scroll-triggered mobile dock.
    ------------------------------------------------------------------------- */
+
+// Architectural header branding (gold-bordered dragonfly emblem + centered uppercase wordmark on mobile).
+.site-header {
+	background: var(--ivory);
+}
+
+.site-header__inner {
+	min-height: 62px;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: var(--space-sm);
+}
+
+.branding {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+.branding__emblem {
+	display: inline-grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	flex-shrink: 0;
+	border: 1px solid var(--heritage-gold);
+	border-radius: 2px;
+	background: var(--paper);
+	color: var(--heritage-gold-ink);
+	text-decoration: none;
+	transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.branding__emblem:hover {
+	background: var(--heritage-gold);
+	color: var(--charcoal);
+}
+
+.branding__name {
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: var(--forest-deep);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+	.site-header__inner {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: 62px;
+	}
+
+	.branding {
+		display: inline-flex;
+		align-items: center;
+		gap: 0;
+	}
+
+	.branding__name {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		text-align: center;
+		white-space: nowrap;
+		font-size: 1rem;
+		letter-spacing: 0.16em;
+	}
+
+	.nav-toggle {
+		width: 42px;
+		height: 42px;
+		background: var(--paper);
+		border: 1px solid var(--border);
+		border-radius: 2px;
+		flex-shrink: 0;
+	}
+}
+
+@media (min-width: 1024px) {
+	.site-header__inner {
+		display: flex;
+		min-height: 76px;
+		justify-content: space-between;
+	}
+}
+
+// Gold-fill CTA matching DESIGN.md contrast rule (charcoal ink on heritage-gold, >= 4.5:1).
+.button--gold {
+	background: var(--heritage-gold);
+	color: var(--charcoal);
+	border-color: var(--heritage-gold);
+	border-radius: 2px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+
+.button--gold:hover,
+.button--gold:focus-visible {
+	background: #cca55d;
+	border-color: #cca55d;
+	color: var(--charcoal);
+}
+
+.button--outline-light {
+	background: transparent;
+	color: var(--paper);
+	border: 1px solid color-mix(in srgb, var(--paper) 48%, transparent);
+	border-radius: 2px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+
+.button--outline-light:hover,
+.button--outline-light:focus-visible {
+	background: color-mix(in srgb, var(--paper) 12%, transparent);
+	border-color: var(--paper);
+	color: var(--paper);
+}
 
 .home .site-footer {
 	margin-top: 0;
 }
 
 .eyebrow--gold {
-	color: var(--heritage-gold);
+	color: #dfc07b;
 }
 
 .eyebrow--gold-ink {
 	color: var(--heritage-gold-ink);
 }
 
+// 1. Hero Banner: bright scenic upper half fading cleanly into solid Deep Forest bottom.
 .hero--home {
-	min-height: clamp(540px, 76vh, 760px);
-	align-items: center;
+	min-height: clamp(640px, 88svh, 820px);
+	align-items: flex-end;
+	background: var(--forest-deep);
 }
 
-.hero__title--editorial {
-	max-width: 19ch;
-	font-weight: 600;
+.hero--home .hero__media {
+	height: 74%;
+	bottom: auto;
+}
 
-	em {
-		font-style: italic;
-		color: #e6c580;
+.hero--home .hero__media::after {
+	background: linear-gradient(
+		to bottom,
+		rgba(10, 27, 21, 0.08) 0%,
+		rgba(10, 27, 21, 0.16) 42%,
+		rgba(23, 53, 43, 0.82) 76%,
+		var(--forest-deep) 100%
+	);
+}
+
+@media (min-width: 960px) {
+	.hero--home {
+		min-height: clamp(620px, 82vh, 780px);
+		align-items: center;
+	}
+
+	.hero--home .hero__media {
+		height: 100%;
+		bottom: 0;
+	}
+
+	.hero--home .hero__media::after {
+		background:
+			linear-gradient(90deg, rgba(14, 34, 27, 0.88) 0%, rgba(14, 34, 27, 0.52) 52%, rgba(14, 34, 27, 0.14) 100%),
+			linear-gradient(to top, rgba(14, 34, 27, 0.72) 0%, transparent 55%);
 	}
 }
 
+.hero--home .hero__inner {
+	padding-block: clamp(14rem, 34svh, 19rem) clamp(2.5rem, 4vh, 3.5rem);
+}
+
+@media (min-width: 960px) {
+	.hero--home .hero__inner {
+		padding-block: clamp(3rem, 5vh, 4.5rem);
+	}
+}
+
+.hero__title--editorial {
+	max-width: 18ch;
+	font-weight: 400;
+	font-size: clamp(2.125rem, 1.35rem + 3vw, 3.75rem);
+	letter-spacing: -0.005em;
+
+	em {
+		font-style: italic;
+		font-weight: 400;
+		color: #dfc07b;
+	}
+}
+
+.hero--home .hero__lead {
+	font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.0625rem);
+	line-height: 1.65;
+	color: color-mix(in srgb, var(--paper) 84%, transparent);
+	max-width: 54ch;
+}
+
+// Single-line 52px sharp-cornered inline search bar (never stacks on mobile).
 .hero-search {
 	display: flex;
+	flex-wrap: nowrap;
 	align-items: center;
 	gap: 8px;
-	max-width: 620px;
+	max-width: 580px;
+	height: 52px;
 	margin-top: var(--space-lg);
-	padding: 6px 6px 6px 14px;
+	padding: 3px 3px 3px 14px;
 	background: var(--paper);
-	border-radius: var(--radius-sm);
-	box-shadow: 0 18px 44px rgba(10, 27, 21, 0.28);
+	border-radius: 2px;
+	box-shadow: 0 14px 36px rgba(10, 27, 21, 0.28);
 }
 
 .hero-search__icon {
@@ -1473,15 +1664,19 @@ a:hover {
 }
 
 .hero-search__input {
-	flex: 1;
+	flex: 1 1 auto;
 	min-width: 0;
-	min-height: 44px;
+	height: 44px;
 	border: 0;
 	background: transparent;
 	font-family: var(--font-body);
 	font-size: 0.9375rem;
 	color: var(--charcoal);
-	padding: 8px 4px;
+	padding: 0 4px;
+}
+
+.hero-search__input::placeholder {
+	color: var(--stone-muted);
 }
 
 .hero-search__input:focus {
@@ -1489,45 +1684,69 @@ a:hover {
 }
 
 .hero-search__submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: 46px;
+	height: 46px;
 	flex-shrink: 0;
-	min-height: 44px;
-	padding-inline: 18px;
+	border: 0;
+	border-radius: 2px;
+	background: var(--heritage-gold);
+	color: var(--charcoal);
+	font-family: var(--font-body);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color 0.16s ease;
+}
+
+.hero-search__submit:hover {
+	background: #cca55d;
+}
+
+.hero-search__submit-label {
+	display: none;
+}
+
+@media (min-width: 640px) {
+	.hero-search__submit {
+		width: auto;
+		padding-inline: 18px;
+	}
+
+	.hero-search__submit-label {
+		display: inline;
+	}
+}
+
+.hero--home .hero__actions {
+	margin-top: var(--space-md);
+	gap: 10px;
 }
 
 @media (max-width: 559px) {
-	.hero-search {
-		flex-wrap: wrap;
-		padding: 10px;
+	.hero--home .hero__actions {
+		flex-direction: column;
 	}
 
-	.hero-search__submit {
+	.hero__cta {
 		width: 100%;
+		min-height: 48px;
 	}
 }
 
-.hero__text-link {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	min-height: 46px;
-	padding-inline: 6px;
-	color: var(--paper);
-	font-size: 0.875rem;
-	font-weight: 700;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	text-decoration: underline;
-	text-underline-offset: 6px;
-	text-decoration-color: color-mix(in srgb, var(--heritage-gold) 75%, transparent);
-}
-
-.hero__text-link:hover {
-	color: #e6c580;
-}
-
-// Editorial bands & subtle organic texture.
+// Editorial bands & light-weight Noto Serif headings matching realisticasia.com.
 .band {
 	padding-block: clamp(3.25rem, 2rem + 4.5vw, 5.75rem);
+
+	h2,
+	h3 {
+		font-weight: 400;
+	}
 }
 
 .band--ivory {
@@ -1550,14 +1769,15 @@ a:hover {
 	}
 }
 
+// Subtle architectural curved-line pattern (tiny inline SVG data URI).
 .band--pattern {
-	background-image: radial-gradient(color-mix(in srgb, var(--heritage-gold) 14%, transparent) 1px, transparent 1px);
-	background-size: 28px 28px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M0 60 Q60 0 120 60 Q60 120 0 60 Z' fill='none' stroke='%23b9914b' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
+	background-size: 120px 120px;
 }
 
 .band--pattern-dark {
-	background-image: radial-gradient(color-mix(in srgb, var(--paper) 7%, transparent) 1px, transparent 1px);
-	background-size: 32px 32px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M0 60 Q60 0 120 60 Q60 120 0 60 Z' fill='none' stroke='%23fffdf8' stroke-opacity='0.045' stroke-width='1'/%3E%3C/svg%3E");
+	background-size: 120px 120px;
 }
 
 .band__head {
@@ -1569,23 +1789,18 @@ a:hover {
 
 	.lead {
 		margin-bottom: 0;
+		font-size: 1rem;
 	}
 }
 
 .band__head--center {
 	text-align: center;
-	max-width: 70ch;
+	max-width: 66ch;
 	margin-inline: auto;
 
 	.lead {
 		margin-inline: auto;
 	}
-}
-
-.band__rule {
-	border: 0;
-	border-top: 1px solid var(--border);
-	margin: 0 0 clamp(2rem, 1.4rem + 2vw, 3rem);
 }
 
 .band__center-cta {
@@ -1598,13 +1813,13 @@ a:hover {
 	align-items: center;
 	gap: 8px;
 	min-height: 44px;
-	font-size: 0.8125rem;
+	font-size: 0.78rem;
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--forest-deep);
 	text-decoration: underline;
-	text-underline-offset: 6px;
+	text-underline-offset: 7px;
 	text-decoration-color: var(--heritage-gold);
 }
 
@@ -1617,10 +1832,10 @@ a:hover {
 }
 
 .editorial-link--light:hover {
-	color: #e6c580;
+	color: #dfc07b;
 }
 
-// 2. Three unboxed editorial pillars.
+// 2. Three centered unboxed editorial pillars (100% centered on mobile & desktop).
 .pillars-grid {
 	display: grid;
 	gap: var(--space-xl);
@@ -1630,19 +1845,22 @@ a:hover {
 	.pillars-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+		padding-top: var(--space-xl);
+		border-top: 1px solid var(--border);
 	}
 }
 
 .pillar {
 	display: flex;
 	flex-direction: column;
-	align-items: flex-start;
+	align-items: center;
+	text-align: center;
 	gap: var(--space-sm);
 }
 
 @media (max-width: 767px) {
 	.pillar + .pillar {
-		padding-top: var(--space-lg);
+		padding-top: var(--space-xl);
 		border-top: 1px solid var(--border);
 	}
 }
@@ -1653,7 +1871,7 @@ a:hover {
 	width: 52px;
 	height: 52px;
 	border-radius: 50%;
-	border: 1px solid color-mix(in srgb, var(--heritage-gold) 65%, var(--border));
+	border: 1px solid color-mix(in srgb, var(--heritage-gold) 70%, var(--border));
 	background: var(--paper);
 	color: var(--forest-deep);
 	margin-bottom: var(--space-xs);
@@ -1668,9 +1886,10 @@ a:hover {
 	font-size: 0.9375rem;
 	color: var(--stone);
 	margin: 0;
+	max-width: 34ch;
 }
 
-// 3. Brand Philosophy 55/45 split on Deep Forest.
+// 3. Brand Philosophy 55/45 split on Deep Forest (sharp 0px corners).
 .split-story {
 	display: grid;
 	gap: clamp(1.75rem, 1.2rem + 2vw, 3.5rem);
@@ -1686,10 +1905,9 @@ a:hover {
 .split-story__media {
 	position: relative;
 	aspect-ratio: 16 / 10;
-	border-radius: var(--radius-md);
+	border-radius: 0;
 	overflow: hidden;
 	background: var(--forest);
-	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 
 	img {
 		width: 100%;
@@ -1702,14 +1920,18 @@ a:hover {
 	margin-bottom: var(--space-lg);
 }
 
-// 4. Tailor-Made Design Band (cream fading smoothly into photo right).
+// 4. Tailor-Made Design Band (warm sand/ivory fading smoothly into photo right).
 .tailor-band {
 	position: relative;
-	background: var(--ivory);
+	background: var(--ivory-deep);
 	overflow: hidden;
 	min-height: 460px;
 	display: flex;
 	align-items: center;
+
+	h2 {
+		font-weight: 400;
+	}
 }
 
 .tailor-band__media {
@@ -1755,7 +1977,7 @@ a:hover {
 		position: absolute;
 		inset: 0;
 		z-index: 1;
-		background: linear-gradient(90deg, var(--ivory) 0%, color-mix(in srgb, var(--ivory) 82%, transparent) 24%, transparent 62%);
+		background: linear-gradient(90deg, var(--ivory-deep) 0%, color-mix(in srgb, var(--ivory-deep) 84%, transparent) 24%, transparent 62%);
 	}
 
 	.tailor-band__body {
@@ -1763,17 +1985,17 @@ a:hover {
 	}
 }
 
-// 5. Asia Through Local Eyes — 4x2 flush photo-overlay mosaic (2x4 mobile).
+// 5. Asia Through Local Eyes — tight 2x4 mobile / 4x2 desktop flush mosaic, sharp 0px corners.
 .dest-mosaic {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 8px;
+	gap: 4px;
 }
 
 @media (min-width: 960px) {
 	.dest-mosaic {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 10px;
+		gap: 6px;
 	}
 }
 
@@ -1781,9 +2003,9 @@ a:hover {
 	position: relative;
 	display: flex;
 	align-items: flex-end;
-	aspect-ratio: 4 / 5;
+	aspect-ratio: 1 / 1.08;
 	overflow: hidden;
-	border-radius: var(--radius-sm);
+	border-radius: 0;
 	background: var(--forest);
 	color: var(--paper);
 }
@@ -1793,7 +2015,7 @@ a:hover {
 	position: absolute;
 	inset: 0;
 	z-index: 1;
-	background: linear-gradient(180deg, rgba(10, 27, 21, 0.04) 28%, rgba(10, 27, 21, 0.86) 100%);
+	background: linear-gradient(180deg, rgba(10, 27, 21, 0.04) 30%, rgba(10, 27, 21, 0.86) 100%);
 }
 
 .dest-tile__media {
@@ -1817,20 +2039,21 @@ a:hover {
 	position: relative;
 	z-index: 2;
 	width: 100%;
-	padding: clamp(0.875rem, 0.6rem + 1vw, 1.35rem);
+	padding: clamp(0.75rem, 0.5rem + 1vw, 1.35rem);
 }
 
 .dest-tile__tag {
-	font-size: 0.6875rem;
+	font-size: 0.625rem;
 	font-weight: 700;
-	letter-spacing: 0.1em;
+	letter-spacing: 0.11em;
 	text-transform: uppercase;
-	color: #e6c580;
+	color: #dfc07b;
 	margin: 0 0 2px;
 }
 
 .dest-tile__title {
 	font-size: clamp(1.125rem, 0.95rem + 0.7vw, 1.45rem);
+	font-weight: 400;
 	color: var(--paper);
 	margin: 0;
 }
@@ -1850,11 +2073,11 @@ a:hover {
 	color: var(--paper);
 }
 
-// 6. Signature Experiences — Split Spotlight + Horizontal Strip.
+// 6. Signature Experiences — sharp spotlight with caption below photo + hidden-scrollbar carousel.
 .exp-spotlight {
 	display: grid;
 	border: 1px solid var(--border);
-	border-radius: var(--radius-md);
+	border-radius: 0;
 	overflow: hidden;
 	background: var(--ivory-deep);
 }
@@ -1865,9 +2088,16 @@ a:hover {
 	}
 }
 
+.exp-spotlight__media-col {
+	display: flex;
+	flex-direction: column;
+	background: var(--ivory-deep);
+}
+
 .exp-spotlight__media {
 	position: relative;
-	min-height: 280px;
+	aspect-ratio: 16 / 10;
+	flex: 1;
 	background: var(--forest-deep);
 
 	img {
@@ -1878,16 +2108,18 @@ a:hover {
 }
 
 .exp-spotlight__caption {
-	position: absolute;
-	left: 16px;
-	bottom: 14px;
 	margin: 0;
-	padding: 5px 12px;
-	border-radius: 999px;
-	background: rgba(23, 53, 43, 0.82);
-	color: var(--paper);
+	padding: 10px 16px;
 	font-size: 0.75rem;
-	font-weight: 600;
+	font-style: italic;
+	color: var(--stone-muted);
+	border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 860px) {
+	.exp-spotlight__caption {
+		border-bottom: 0;
+	}
 }
 
 .exp-spotlight__body {
@@ -1899,6 +2131,7 @@ a:hover {
 
 .exp-spotlight__title {
 	font-size: clamp(1.375rem, 1.1rem + 1vw, 1.85rem);
+	font-weight: 400;
 	margin-bottom: var(--space-sm);
 
 	a {
@@ -1914,6 +2147,8 @@ a:hover {
 .exp-spotlight__text {
 	color: var(--stone);
 	margin-bottom: var(--space-lg);
+	padding-bottom: var(--space-lg);
+	border-bottom: 1px solid var(--border);
 }
 
 .exp-spotlight__actions {
@@ -1923,26 +2158,45 @@ a:hover {
 	gap: var(--space-md);
 }
 
+.exp-spotlight__cta {
+	width: 100%;
+	min-height: 48px;
+}
+
+@media (min-width: 640px) {
+	.exp-spotlight__cta {
+		width: auto;
+	}
+}
+
 .exp-strip {
-	margin-top: clamp(2.25rem, 1.5rem + 2vw, 3.25rem);
+	margin-top: clamp(2.5rem, 1.6rem + 2vw, 3.5rem);
 }
 
 .exp-strip__head {
 	display: flex;
+	flex-direction: column;
 	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-md);
-	margin-bottom: var(--space-md);
+	gap: var(--space-sm);
+	margin-bottom: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+	.exp-strip__head {
+		flex-direction: row;
+		justify-content: space-between;
+	}
 }
 
 .exp-strip__heading {
 	font-family: var(--font-body);
-	font-size: 0.8125rem;
-	font-weight: 800;
-	letter-spacing: 0.1em;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	color: var(--stone-muted);
 	margin: 0;
+	text-align: center;
 }
 
 .exp-strip__controls {
@@ -1953,8 +2207,8 @@ a:hover {
 .strip-btn {
 	display: inline-grid;
 	place-items: center;
-	width: 42px;
-	height: 42px;
+	width: 40px;
+	height: 40px;
 	border-radius: 50%;
 	border: 1px solid var(--border-strong);
 	background: var(--paper);
@@ -1970,24 +2224,29 @@ a:hover {
 }
 
 .strip-btn:disabled {
-	opacity: 0.4;
+	opacity: 0.35;
 	cursor: not-allowed;
 }
 
 .exp-strip__track {
 	display: grid;
 	grid-auto-flow: column;
-	grid-auto-columns: minmax(250px, 78%);
-	gap: var(--space-md);
+	grid-auto-columns: 78%;
+	gap: 12px;
 	overflow-x: auto;
 	scroll-snap-type: x proximity;
-	padding-bottom: 8px;
-	scrollbar-width: thin;
+	padding-bottom: 4px;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
 }
 
 @media (min-width: 640px) {
 	.exp-strip__track {
 		grid-auto-columns: calc((100% - var(--space-md)) / 2);
+		gap: var(--space-md);
 	}
 }
 
@@ -2006,7 +2265,7 @@ a:hover {
 .exp-mini__media {
 	display: block;
 	aspect-ratio: 3 / 2;
-	border-radius: var(--radius-sm);
+	border-radius: 0;
 	overflow: hidden;
 	background: var(--surface-muted);
 	margin-bottom: var(--space-sm);
@@ -2034,6 +2293,7 @@ a:hover {
 
 .exp-mini__title {
 	font-size: 1.0625rem;
+	font-weight: 400;
 	margin: 0;
 
 	a {
@@ -2046,16 +2306,17 @@ a:hover {
 	}
 }
 
-// 7. Who We Are — 6-column portrait card row (2x3 on mobile).
+// 7. Who We Are — 2x3 mobile / 6-col desktop portrait grid with centered labels & sharp corners.
 .who-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--space-md);
+	gap: 12px 10px;
 }
 
 @media (min-width: 768px) {
 	.who-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-md);
 	}
 }
 
@@ -2068,7 +2329,7 @@ a:hover {
 .who-card {
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	gap: 8px;
 	text-decoration: none;
 	color: var(--paper);
 }
@@ -2076,24 +2337,26 @@ a:hover {
 .who-card__label {
 	display: flex;
 	align-items: flex-end;
-	min-height: 2.8em;
-	font-size: 0.72rem;
+	justify-content: center;
+	text-align: center;
+	min-height: 2.7em;
+	font-size: 0.6875rem;
 	font-weight: 700;
 	line-height: 1.35;
-	letter-spacing: 0.09em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	color: color-mix(in srgb, var(--paper) 88%, transparent);
+	color: color-mix(in srgb, var(--paper) 90%, transparent);
 	transition: color 0.16s ease;
 }
 
 .who-card:hover .who-card__label {
-	color: #e6c580;
+	color: #dfc07b;
 }
 
 .who-card__media {
 	display: block;
 	aspect-ratio: 3 / 4;
-	border-radius: var(--radius-sm);
+	border-radius: 0;
 	overflow: hidden;
 	background: var(--forest);
 
@@ -2130,7 +2393,19 @@ a:hover {
 .services-head__actions {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--space-sm);
+	gap: 10px;
+}
+
+@media (max-width: 639px) {
+	.services-head__actions {
+		width: 100%;
+		flex-direction: column;
+
+		.button {
+			width: 100%;
+			border-radius: 2px;
+		}
+	}
 }
 
 .services-list {
@@ -2154,14 +2429,13 @@ a:hover {
 	border-bottom: 1px solid var(--border);
 	text-decoration: none;
 	color: inherit;
-	transition: background-color 0.16s ease;
 }
 
 .service-row__num {
 	font-family: var(--font-body);
-	font-size: 0.8125rem;
-	font-weight: 800;
-	letter-spacing: 0.08em;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
 	color: var(--heritage-gold-ink);
 	padding-top: 6px;
 	font-variant-numeric: tabular-nums;
@@ -2172,7 +2446,8 @@ a:hover {
 }
 
 .service-row__title {
-	font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+	font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.45rem);
+	font-weight: 400;
 	color: var(--forest-deep);
 	margin: 0 0 4px;
 	transition: color 0.16s ease;
@@ -2210,16 +2485,16 @@ a:hover {
 	}
 }
 
-// 9. Closing Conversion / Intent Banner (full-bleed Halong Bay + gold rules).
+// 9. Closing Conversion / Intent Banner (full-bleed Halong Bay + gold hairlines + dark select).
 .closing-band {
 	position: relative;
 	display: flex;
 	align-items: center;
-	min-height: clamp(420px, 52vh, 560px);
+	min-height: clamp(440px, 56vh, 560px);
 	background: var(--forest-deep);
 	color: var(--paper);
-	border-top: 2px solid var(--heritage-gold);
-	border-bottom: 2px solid var(--heritage-gold);
+	border-top: 1px solid var(--heritage-gold);
+	border-bottom: 1px solid var(--heritage-gold);
 	overflow: hidden;
 }
 
@@ -2237,7 +2512,7 @@ a:hover {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(180deg, rgba(14, 34, 27, 0.72) 0%, rgba(14, 34, 27, 0.84) 100%);
+		background: linear-gradient(180deg, rgba(14, 34, 27, 0.7) 0%, rgba(14, 34, 27, 0.84) 100%);
 	}
 }
 
@@ -2249,6 +2524,7 @@ a:hover {
 
 	h2 {
 		color: var(--paper);
+		font-weight: 400;
 		margin-inline: auto;
 		max-width: 24ch;
 	}
@@ -2257,7 +2533,7 @@ a:hover {
 .closing-band__lead {
 	color: color-mix(in srgb, var(--paper) 86%, transparent);
 	margin: 0 auto var(--space-xl);
-	max-width: 58ch;
+	max-width: 56ch;
 }
 
 .intent-form {
@@ -2265,47 +2541,55 @@ a:hover {
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: var(--space-sm);
-	max-width: 620px;
+	max-width: 560px;
 	margin-inline: auto;
 }
 
 .intent-form__select {
-	flex: 1 1 320px;
+	flex: 1 1 300px;
 	min-height: 50px;
 	padding: 12px 16px;
-	border: 1px solid color-mix(in srgb, var(--heritage-gold) 70%, var(--paper));
-	border-radius: var(--radius-sm);
-	background: var(--paper);
-	color: var(--charcoal);
+	border: 1px solid color-mix(in srgb, var(--heritage-gold) 75%, var(--paper));
+	border-radius: 2px;
+	background: rgba(14, 34, 27, 0.78);
+	color: var(--paper);
 	font-family: var(--font-body);
 	font-size: 0.9375rem;
-	font-weight: 600;
+	font-weight: 500;
+
+	option {
+		background: var(--forest-deep);
+		color: var(--paper);
+	}
 }
 
 .intent-form__submit {
 	min-height: 50px;
-	padding-inline: 26px;
+	padding-inline: 28px;
 }
 
 @media (max-width: 559px) {
-	.intent-form__select,
-	.intent-form__submit {
+	.intent-form__select {
 		width: 100%;
+	}
+
+	.intent-form__submit {
+		min-width: 180px;
 	}
 }
 
-// 10. Travel Trade Recognition Strip.
+// 10. Travel Trade Recognition Strip (architectural marks instead of bubbly pills).
 .trust-band {
 	background: var(--ivory);
-	padding-block: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+	padding-block: clamp(2.25rem, 1.5rem + 1.5vw, 3.25rem);
 	text-align: center;
 }
 
 .trust-band__title {
 	font-family: var(--font-body);
-	font-size: 0.75rem;
-	font-weight: 800;
-	letter-spacing: 0.14em;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
 	color: var(--stone-muted);
 	margin: 0 0 var(--space-lg);
@@ -2315,7 +2599,7 @@ a:hover {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
-	gap: 10px 16px;
+	gap: 10px 12px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -2323,15 +2607,66 @@ a:hover {
 	li {
 		padding: 10px 16px;
 		border: 1px solid var(--border);
-		border-radius: 999px;
-		background: var(--paper);
+		border-radius: 2px;
+		background: transparent;
 		color: var(--forest-deep);
-		font-size: 0.8125rem;
-		font-weight: 700;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.03em;
 	}
 }
 
-// 3-Tier Footer (4 columns + 4 offices + legal bar).
+// 3-Tier Footer (centered brand + 2-col links on mobile; 4-col top tier on desktop).
+.site-footer__brand-block {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.site-footer__emblem {
+	display: inline-grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 12px;
+	border: 1px solid var(--heritage-gold);
+	border-radius: 2px;
+	color: #dfc07b;
+}
+
+.site-footer__brand {
+	font-family: var(--font-body);
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--paper);
+	margin: 0 0 8px;
+}
+
+.site-footer__cols {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-xl) var(--space-lg);
+}
+
+@media (min-width: 960px) {
+	.site-footer__grid {
+		grid-template-columns: 1.2fr 2.4fr;
+		align-items: start;
+	}
+
+	.site-footer__brand-block {
+		align-items: flex-start;
+		text-align: left;
+	}
+
+	.site-footer__cols {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
 .site-footer__offices {
 	display: grid;
 	gap: var(--space-xl);
@@ -2347,6 +2682,7 @@ a:hover {
 
 .office-grid {
 	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--space-md) var(--space-lg);
 
 	strong {
@@ -2361,12 +2697,6 @@ a:hover {
 		line-height: 1.5;
 		color: color-mix(in srgb, var(--paper) 74%, transparent);
 		margin: 0;
-	}
-}
-
-@media (min-width: 640px) {
-	.office-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
@@ -2399,7 +2729,7 @@ a:hover {
 	margin: 0;
 }
 
-// Mobile Sticky Quick-Contact Dock (matches realisticasia.com mobile dock).
+// Mobile Sticky Quick-Contact Dock: hidden at y=0, slides up after scrolling > 280px.
 .mobile-dock {
 	position: fixed;
 	z-index: 30;
@@ -2413,6 +2743,16 @@ a:hover {
 	background: var(--paper);
 	border-top: 1px solid var(--border);
 	box-shadow: 0 -8px 24px rgba(23, 53, 43, 0.12);
+	transform: translateY(110%);
+	opacity: 0;
+	pointer-events: none;
+	transition: transform 0.24s ease, opacity 0.24s ease;
+}
+
+.mobile-dock.is-visible {
+	transform: translateY(0);
+	opacity: 1;
+	pointer-events: auto;
 }
 
 .mobile-dock__btn {
@@ -2425,8 +2765,8 @@ a:hover {
 	min-height: 46px;
 	padding: 4px 10px;
 	border: 1px solid var(--border);
-	border-radius: var(--radius-sm);
-	background: var(--ivory);
+	border-radius: 2px;
+	background: var(--paper);
 	color: var(--forest-deep);
 	font-size: 0.6875rem;
 	font-weight: 700;
@@ -2439,7 +2779,7 @@ a:hover {
 	justify-content: center;
 	min-height: 46px;
 	padding: 10px 14px;
-	border-radius: var(--radius-sm);
+	border-radius: 2px;
 	background: var(--forest-deep);
 	color: var(--paper);
 	font-size: 0.875rem;

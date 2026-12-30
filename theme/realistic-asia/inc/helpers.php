@@ -639,8 +639,31 @@ function ra_destination_tagline( string $slug ): string {
 }
 
 /**
- * Resolve real attachment IDs for the homepage editorial bands without
- * hardcoding local database IDs.
+ * Minimalist dragonfly brand emblem SVG matching realisticasia.com's framed
+ * header and footer mark.
+ *
+ * @param string $class Optional CSS class.
+ */
+function ra_emblem_svg( string $class = 'ra-emblem' ): string {
+	return sprintf(
+		'<svg class="%s" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+		. '<path d="M16 7v18"/>'
+		. '<circle cx="16" cy="6.2" r="1.4" fill="currentColor" stroke="none"/>'
+		. '<path d="M16 11C12 7.5 6.2 7.8 4.8 10.6c-1.2 2.4 3.5 3.6 11.2 2.4"/>'
+		. '<path d="M16 11c4-3.5 9.8-3.2 11.2-.4 1.2 2.4-3.5 3.6-11.2 2.4"/>'
+		. '<path d="M16 14c-3.8-.5-8.5.8-8.8 3.2-.3 2.1 3.8 2 8.8-1.1"/>'
+		. '<path d="M16 14c3.8-.5 8.5.8 8.8 3.2.3 2.1-3.8 2-8.8-1.1"/>'
+		. '</svg>',
+		esc_attr( $class )
+	);
+}
+
+/**
+ * Resolve real, distinct attachment IDs for the homepage editorial bands
+ * without hardcoding local database IDs.
+ *
+ * Prefers authentic photography from tours, experiences, projects, and the
+ * Ha Long Bay guide rather than generic page thumbnails.
  *
  * @return array<string,int>
  */
@@ -653,14 +676,16 @@ function ra_get_home_editorial_images(): array {
 	$hero_id = ra_get_home_hero_image_id();
 	$pool    = array();
 
-	foreach ( array( 'ra_experience', 'ra_project', 'ra_tour', 'post', 'ra_destination' ) as $pt ) {
+	foreach ( array( 'ra_tour', 'ra_experience', 'ra_project', 'ra_destination' ) as $pt ) {
 		$ids = get_posts(
 			array(
 				'post_type'              => $pt,
-				'posts_per_page'         => 6,
+				'posts_per_page'         => 10,
 				'post_status'            => 'publish',
 				'fields'                 => 'ids',
-				'lang'                   => '',
+				'lang'                   => 'vi',
+				'orderby'                => 'menu_order date',
+				'order'                  => 'ASC',
 				'no_found_rows'          => true,
 				'update_post_term_cache' => false,
 				'meta_query'             => array(
@@ -679,6 +704,10 @@ function ra_get_home_editorial_images(): array {
 		}
 	}
 
+	// Prefer the Ha Long Bay photo for the closing banner when available.
+	$halong_post  = get_page_by_path( 'thoi-diem-dep-nhat-de-du-lich-viet-nam-theo-tung-thang', OBJECT, 'post' );
+	$halong_thumb = $halong_post ? (int) get_post_thumbnail_id( (int) $halong_post->ID ) : 0;
+
 	$pick = static function ( int $index ) use ( $pool, $hero_id ): int {
 		if ( isset( $pool[ $index ] ) ) {
 			return (int) $pool[ $index ];
@@ -686,20 +715,16 @@ function ra_get_home_editorial_images(): array {
 		return $pool ? (int) $pool[ $index % count( $pool ) ] : $hero_id;
 	};
 
-	$about_thumb = (int) get_post_thumbnail_id( ra_get_translated_page_id( 'gioi-thieu' ) );
-	$resp_thumb  = (int) get_post_thumbnail_id( ra_get_translated_page_id( 'du-lich-co-trach-nhiem' ) );
-	$cont_thumb  = (int) get_post_thumbnail_id( ra_get_translated_page_id( 'lien-he' ) );
-
 	$result = array(
-		'philosophy' => $about_thumb ?: $pick( 0 ),
-		'tailor'     => $resp_thumb ?: $pick( 1 ),
-		'closing'    => $cont_thumb ?: $pick( 2 ),
-		'who_story'  => $about_thumb ?: $pick( 3 ),
-		'who_tours'  => $pick( 4 ),
-		'who_resp'   => $resp_thumb ?: $pick( 5 ),
-		'who_blog'   => $pick( 6 ),
-		'who_proj'   => $pick( 7 ),
-		'who_contact'=> $cont_thumb ?: $pick( 8 ),
+		'philosophy'  => $pick( 0 ),
+		'tailor'      => $pick( 1 ),
+		'closing'     => $halong_thumb ?: $pick( 2 ),
+		'who_story'   => $pick( 3 ),
+		'who_tours'   => $pick( 4 ),
+		'who_resp'    => $pick( 5 ),
+		'who_blog'    => $pick( 6 ),
+		'who_proj'    => $pick( 7 ),
+		'who_contact' => $pick( 8 ),
 	);
 
 	set_transient( 'ra_home_editorial_imgs', $result, HOUR_IN_SECONDS );

@@ -223,39 +223,36 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 					class="hero-search__input"
 					type="search"
 					name="s"
-					placeholder="<?php esc_attr_e( 'Tìm điểm đến, thành phố hoặc hành trình...', 'realistic-asia' ); ?>"
+					placeholder="<?php esc_attr_e( 'Tìm điểm đến hoặc hành trình', 'realistic-asia' ); ?>"
 					autocomplete="off"
 				>
-				<button type="submit" class="button button--primary hero-search__submit">
-					<?php esc_html_e( 'Tìm kiếm', 'realistic-asia' ); ?>
+				<button type="submit" class="hero-search__submit" aria-label="<?php esc_attr_e( 'Tìm kiếm', 'realistic-asia' ); ?>">
+					<span class="hero-search__submit-label"><?php esc_html_e( 'Tìm kiếm', 'realistic-asia' ); ?></span>
 					<?php echo ra_icon( 'arrow-right', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 				</button>
 			</form>
 
 			<div class="hero__actions">
-				<a class="button button--primary" href="<?php echo esc_url( $ra_contact ); ?>">
+				<a class="button button--gold hero__cta" href="<?php echo esc_url( $ra_contact ); ?>">
 					<?php esc_html_e( 'Thiết kế hành trình', 'realistic-asia' ); ?>
 				</a>
 				<?php if ( $ra_nav['tour_archive'] ) : ?>
-					<a class="hero__text-link" href="<?php echo esc_url( $ra_nav['tour_archive'] ); ?>">
+					<a class="button button--outline-light hero__cta" href="<?php echo esc_url( $ra_nav['tour_archive'] ); ?>">
 						<?php esc_html_e( 'Xem hành trình gợi ý', 'realistic-asia' ); ?>
-						<?php echo ra_icon( 'arrow-right', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 					</a>
 				<?php endif; ?>
 			</div>
 		</div>
 	</section>
 
-	<!-- 2. Value Proposition Band — 3 unboxed editorial pillars -->
+	<!-- 2. Value Proposition Band — 3 centered unboxed editorial pillars -->
 	<section class="band band--ivory band--pattern">
 		<div class="container">
 			<header class="band__head band__head--center">
-				<p class="eyebrow"><?php esc_html_e( 'Vì sao đồng hành cùng chúng tôi', 'realistic-asia' ); ?></p>
+				<p class="eyebrow eyebrow--gold-ink"><?php esc_html_e( 'Vì sao đồng hành cùng chúng tôi', 'realistic-asia' ); ?></p>
 				<h2><?php esc_html_e( 'Đội ngũ bản địa như cánh tay nối dài cho hành trình của bạn', 'realistic-asia' ); ?></h2>
 				<p class="lead"><?php esc_html_e( 'Dù bạn đang lên kế hoạch cho chuyến đi trong mơ của gia đình hay tìm kiếm đối tác điều hành tin cậy tại châu Á, đội ngũ của chúng tôi luôn giúp mọi chặng đi nhẹ nhàng và trọn vẹn.', 'realistic-asia' ); ?></p>
 			</header>
-
-			<hr class="band__rule">
 
 			<div class="pillars-grid">
 				<?php foreach ( $ra_pillars as $ra_pillar ) : ?>
@@ -327,7 +324,8 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 					<?php
 					while ( $ra_destinations->have_posts() ) :
 						$ra_destinations->the_post();
-						$ra_d_slug = (string) get_post_field( 'post_name', get_the_ID() );
+						$ra_d_slug  = (string) get_post_field( 'post_name', get_the_ID() );
+						$ra_d_title = trim( (string) preg_replace( '/\s*\([^)]*\)/', '', (string) get_the_title() ) );
 						?>
 						<article class="dest-tile">
 							<?php if ( has_post_thumbnail() ) : ?>
@@ -338,7 +336,7 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 							<div class="dest-tile__content">
 								<p class="dest-tile__tag"><?php echo esc_html( ra_destination_tagline( $ra_d_slug ) ); ?></p>
 								<h3 class="dest-tile__title">
-									<a class="dest-tile__link" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+									<a class="dest-tile__link" href="<?php the_permalink(); ?>"><?php echo esc_html( $ra_d_title ); ?></a>
 								</h3>
 							</div>
 						</article>
@@ -352,7 +350,6 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 					<p class="band__center-cta">
 						<a class="editorial-link editorial-link--light" href="<?php echo esc_url( $ra_nav['dest_archive'] ); ?>">
 							<?php esc_html_e( 'Khám phá tất cả 15 điểm đến', 'realistic-asia' ); ?>
-							<?php echo ra_icon( 'arrow-right', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 						</a>
 					</p>
 				<?php endif; ?>
@@ -371,14 +368,16 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 				</header>
 
 				<article class="exp-spotlight">
-					<div class="exp-spotlight__media">
-						<?php if ( has_post_thumbnail( $ra_spotlight->ID ) ) : ?>
-							<?php ra_image( (int) get_post_thumbnail_id( $ra_spotlight->ID ), 'ra-hero' ); ?>
-						<?php endif; ?>
+					<div class="exp-spotlight__media-col">
+						<div class="exp-spotlight__media">
+							<?php if ( has_post_thumbnail( $ra_spotlight->ID ) ) : ?>
+								<?php ra_image( (int) get_post_thumbnail_id( $ra_spotlight->ID ), 'ra-hero' ); ?>
+							<?php endif; ?>
+						</div>
 						<p class="exp-spotlight__caption"><?php esc_html_e( 'Ba Vì · Việt Nam', 'realistic-asia' ); ?></p>
 					</div>
 					<div class="exp-spotlight__body">
-						<p class="eyebrow eyebrow--gold-ink"><?php esc_html_e( 'Ẩm thực & Đời sống làng quê', 'realistic-asia' ); ?></p>
+						<p class="eyebrow eyebrow--gold-ink">— <?php esc_html_e( 'Ẩm thực & Đời sống làng quê', 'realistic-asia' ); ?></p>
 						<h3 class="exp-spotlight__title">
 							<a href="<?php echo esc_url( (string) get_permalink( $ra_spotlight->ID ) ); ?>">
 								<?php echo esc_html( get_the_title( $ra_spotlight->ID ) ); ?>
@@ -388,12 +387,8 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 							<?php echo esc_html( get_the_excerpt( $ra_spotlight ) ?: wp_trim_words( wp_strip_all_tags( $ra_spotlight->post_content ), 38 ) ); ?>
 						</p>
 						<div class="exp-spotlight__actions">
-							<a class="button button--primary" href="<?php echo esc_url( add_query_arg( 'trai-nghiem', $ra_spotlight->post_name, $ra_contact ) ); ?>">
+							<a class="button button--gold exp-spotlight__cta" href="<?php echo esc_url( add_query_arg( 'trai-nghiem', $ra_spotlight->post_name, $ra_contact ) ); ?>">
 								<?php esc_html_e( 'Thêm vào yêu cầu tư vấn', 'realistic-asia' ); ?>
-							</a>
-							<a class="editorial-link" href="<?php echo esc_url( (string) get_permalink( $ra_spotlight->ID ) ); ?>">
-								<?php esc_html_e( 'Xem chi tiết', 'realistic-asia' ); ?>
-								<?php echo ra_icon( 'arrow-right', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 							</a>
 						</div>
 					</div>
@@ -477,7 +472,7 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 					<p class="lead"><?php esc_html_e( 'Một đối tác bản địa duy nhất cho mọi kiểu hành trình tại châu Á — từ cặp đôi, gia đình riêng đến đoàn doanh nghiệp.', 'realistic-asia' ); ?></p>
 				</div>
 				<div class="services-head__actions">
-					<a class="button button--primary" href="<?php echo esc_url( $ra_contact ); ?>">
+					<a class="button button--gold" href="<?php echo esc_url( $ra_contact ); ?>">
 						<?php esc_html_e( 'Thiết kế hành trình', 'realistic-asia' ); ?>
 					</a>
 					<a class="button button--secondary" href="<?php echo esc_url( $ra_about ); ?>">
@@ -552,9 +547,8 @@ $ra_home_search_action = ( 'en' === $ra_lang ) ? home_url( '/en/' ) : home_url( 
 					<option value="partner"><?php esc_html_e( 'Tôi là đại lý du lịch / Travel Advisor', 'realistic-asia' ); ?></option>
 					<option value="contact"><?php esc_html_e( 'Trao đổi trực tiếp với chuyên gia', 'realistic-asia' ); ?></option>
 				</select>
-				<button type="submit" class="button button--primary intent-form__submit">
+				<button type="submit" class="button button--gold intent-form__submit">
 					<?php esc_html_e( 'Tiếp tục', 'realistic-asia' ); ?>
-					<?php echo ra_icon( 'arrow-right', 'ra-icon ra-icon--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 				</button>
 			</form>
 		</div>
