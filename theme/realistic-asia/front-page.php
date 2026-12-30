@@ -19,10 +19,8 @@ $ra_destinations = new WP_Query(
 		'post_status'            => 'publish',
 		'no_found_rows'          => true,
 		'update_post_term_cache' => false,
-		// Show untranslated records while the translation backlog is worked
-		// through; see inc/multilingual.php.
-		'lang'                   => '',
-		'ra_untranslated_ok'     => true,
+		'orderby'                => 'menu_order title',
+		'order'                  => 'ASC',
 	)
 );
 
@@ -65,8 +63,6 @@ $ra_experiences = new WP_Query(
 		'post_status'            => 'publish',
 		'no_found_rows'          => true,
 		'update_post_term_cache' => false,
-		'lang'                   => '',
-		'ra_untranslated_ok'     => true,
 	)
 );
 
@@ -77,8 +73,6 @@ $ra_projects = new WP_Query(
 		'post_status'            => 'publish',
 		'no_found_rows'          => true,
 		'update_post_term_cache' => false,
-		'lang'                   => '',
-		'ra_untranslated_ok'     => true,
 	)
 );
 
