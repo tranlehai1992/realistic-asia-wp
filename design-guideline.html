@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Realistic Asia Design Guideline</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+  <style>
+    :root {
+      --forest-950: #17352b;
+      --forest-800: #245346;
+      --forest-100: #dfece4;
+      --clay-700: #ad5536;
+      --clay-100: #f3ded3;
+      --gold-600: #b9914b;
+      --ivory-50: #fbf8f1;
+      --ivory-100: #f5efe3;
+      --stone-800: #3b3933;
+      --stone-700: #514f49;
+      --stone-500: #766f64;
+      --stone-300: #d6d0c4;
+      --stone-100: #ebe5da;
+      --charcoal: #24231f;
+      --white: #fffdf8;
+      --success-700: #256b4d;
+      --success-100: #e3f1e9;
+      --warning-700: #7b5518;
+      --warning-100: #f8edd5;
+      --danger-700: #9d2f22;
+      --danger-100: #f9e4de;
+      --info-700: #245f78;
+      --info-100: #e3eff3;
+      --media-overlay: rgba(0, 0, 0, .72);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --sidebar: 306px;
+      --content: 1180px;
+      --shadow-menu: 0 12px 32px rgba(0, 0, 0, .12);
+      --shadow-overlay: 0 24px 64px rgba(0, 0, 0, .16);
+      --shadow-soft: 0 22px 70px rgba(0, 0, 0, .12);
+      --font-heading: "Noto Serif", Georgia, "Times New Roman", serif;
+      --font-body: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      /* Semantic aliases. DESIGN.md is the canonical token contract; the theme
+         ships these names. The numeric scale above is retained so this
+         guideline keeps rendering, but new work uses the semantic names. */
+      --forest-deep: var(--forest-950);
+      --forest: var(--forest-800);
+      --forest-soft: var(--forest-100);
+      --clay: var(--clay-700);
+      --clay-soft: var(--clay-100);
+      --heritage-gold: var(--gold-600);
+      --ivory: var(--ivory-50);
+      --ivory-deep: var(--ivory-100);
+      --stone-strong: var(--stone-800);
+      --stone: var(--stone-700);
+      --stone-muted: var(--stone-500);
+      --border: var(--stone-300);
+      --surface-muted: var(--stone-100);
+      --paper: var(--white);
+      --success: var(--success-700);
+      --info: var(--info-700);
+      --warning: var(--warning-700);
+      --danger: var(--danger-700);
+
+      /* Added 2026-09-02 after a WCAG audit. See the Contrast Rules in DESIGN.md. */
+      --heritage-gold-ink: #7a5c1f;
+      --border-strong: #8e8678;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--ivory-50);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    img { display: block; max-width: 100%; }
+    code { font-size: .92em; }
+
+    ::selection { background: var(--clay-100); color: var(--forest-950); }
+
+    :focus-visible {
+      outline: 3px solid rgba(173, 85, 54, .34);
+      outline-offset: 3px;
+    }
+
+    .app {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding: 28px;
+      border-right: 1px solid rgba(214, 208, 196, .9);
+      background: var(--forest-950);
+      color: var(--white);
+      overflow: auto;
+    }
+
+    .brand { margin-bottom: 28px; }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 28px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .brand-note {
+      margin: 10px 0 0;
+      color: rgba(255, 253, 248, .72);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .nav-title {
+      margin: 26px 0 10px;
+      color: var(--clay-100);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .tab-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .tab-button {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: rgba(255, 253, 248, .76);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .tab-button:hover,
+    .tab-button:focus-visible {
+      border-color: rgba(255, 253, 248, .2);
+      background: rgba(255, 253, 248, .08);
+      color: var(--white);
+      outline: none;
+    }
+
+    .tab-button[aria-selected="true"] {
+      background: var(--white);
+      color: var(--forest-950);
+    }
+
+    .tab-index {
+      color: inherit;
+      opacity: .55;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sidebar-meta {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 253, 248, .16);
+      color: rgba(255, 253, 248, .72);
+      font-size: 13px;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 34px;
+    }
+
+    .main-inner {
+      width: min(100%, var(--content));
+      margin: 0 auto;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+      color: var(--stone-700);
+      font-size: 14px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      border: 1px solid var(--stone-300);
+      border-radius: 999px;
+      background: var(--white);
+      padding: 7px 12px;
+      color: var(--forest-800);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--clay-700);
+    }
+
+    .panel {
+      display: none;
+      animation: panel-in .22s ease;
+    }
+
+    .panel.active { display: block; }
+
+    @keyframes panel-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-head {
+      margin-bottom: 30px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--stone-300);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--clay-700);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-heading);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    h1 { max-width: 880px; font-size: 56px; }
+    h2 { font-size: 36px; }
+    h3 { font-size: 24px; }
+
+    .lead {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--stone-700);
+      font-size: 18px;
+    }
+
+    .section { margin-top: 34px; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .section-note {
+      max-width: 480px;
+      margin: 0;
+      color: var(--stone-700);
+      font-size: 14px;
+    }
+
+    .grid { display: grid; gap: 18px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .doc-block {
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 24px;
+    }
+
+    .doc-block > :is(h2, h3) + * {
+      margin-top: 20px;
+    }
+
+    .doc-block.dark {
+      border-color: transparent;
+      background: var(--forest-950);
+      color: var(--white);
+    }
+
+    .doc-block.dark .muted,
+    .doc-block.dark li,
+    .doc-block.dark p {
+      color: rgba(255, 253, 248, .74);
+    }
+
+    .muted { color: var(--stone-700); }
+
+    .rule-list {
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+
+    .rule-list li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      color: var(--stone-700);
+    }
+
+    .rule-list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: 9px;
+      border-radius: 50%;
+      background: var(--clay-700);
+    }
+
+    .token-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .token-table th,
+    .token-table td {
+      border-bottom: 1px solid var(--stone-100);
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .token-table th {
+      background: var(--ivory-100);
+      color: var(--forest-950);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .swatch {
+      min-height: 155px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: var(--white);
+    }
+
+    .swatch strong,
+    .swatch small { display: block; }
+
+    .swatch small {
+      margin-top: 2px;
+      opacity: .78;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .swatch-forest-deep { background: var(--forest-950); }
+    .swatch-forest { background: var(--forest-800); }
+    .swatch-clay { background: var(--clay-700); }
+    .swatch-gold { background: var(--gold-600); color: var(--charcoal); }
+    .swatch-ivory { background: var(--ivory-100); color: var(--charcoal); }
+    .swatch-charcoal { background: var(--charcoal); }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--stone-100);
+    }
+
+    .type-row:last-child { border-bottom: 0; }
+
+    .type-label {
+      color: var(--stone-700);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .sample-h1 { font-family: var(--font-heading); font-size: 56px; line-height: 1.08; }
+    .sample-h2 { font-family: var(--font-heading); font-size: 36px; line-height: 1.14; }
+    .sample-h3 { font-family: var(--font-heading); font-size: 24px; line-height: 1.2; }
+    .sample-display { font-family: var(--font-heading); font-size: 68px; font-weight: 700; line-height: 1.04; }
+    .sample-h4 { font-family: var(--font-heading); font-size: 20px; font-weight: 700; line-height: 1.3; }
+    .sample-h5 { font-family: var(--font-body); font-size: 17px; font-weight: 800; line-height: 1.4; }
+    .sample-h6 { font-family: var(--font-body); font-size: 14px; font-weight: 800; line-height: 1.45; }
+    .sample-lead { max-width: 680px; color: var(--stone-700); font-size: 18px; line-height: 1.7; }
+    .sample-body { max-width: 620px; color: var(--stone-700); font-size: 16px; }
+    .sample-small { color: var(--stone-700); font-size: 14px; line-height: 1.55; }
+    .sample-caption { color: var(--stone-500); font-size: 12px; line-height: 1.5; }
+    .sample-label { color: var(--forest-950); font-size: 14px; font-weight: 800; line-height: 1.4; }
+    .sample-eyebrow { color: var(--clay-700); font-size: 12px; font-weight: 800; letter-spacing: .1em; line-height: 1.4; text-transform: uppercase; }
+
+    .type-meta {
+      display: block;
+      margin-top: 7px;
+      color: var(--stone-500);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary { background: var(--clay-700); color: var(--white); }
+    .btn-forest { background: var(--forest-950); color: var(--white); }
+    .btn-secondary { border-color: var(--stone-300); background: var(--white); color: var(--forest-950); }
+    .btn-ghost { border-color: transparent; background: transparent; color: var(--forest-800); }
+    .btn-danger { background: var(--danger-700); color: var(--white); }
+    .btn-small { min-height: 38px; padding: 9px 14px; font-size: 13px; }
+    .btn-large { min-height: 52px; padding: 15px 22px; font-size: 16px; }
+    .btn-icon { width: 46px; padding: 0; }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .preview-hover { transform: translateY(-1px); filter: brightness(.92); }
+    .preview-focus { outline: 3px solid rgba(173, 85, 54, .34); outline-offset: 3px; }
+
+    .image-hero {
+      min-height: 430px;
+      display: flex;
+      align-items: flex-end;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(10, 27, 21, .88), rgba(10, 27, 21, .42), rgba(10, 27, 21, .1)),
+        url("https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1800&q=84") center/cover;
+      color: var(--white);
+    }
+
+    .image-hero-content { max-width: 620px; padding: 40px; }
+    .image-hero-content p { color: rgba(255, 253, 248, .82); }
+
+    .destination-card {
+      position: relative;
+      min-height: 330px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      color: var(--white);
+      background: var(--forest-800);
+    }
+
+    .destination-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(0, 0, 0, .05), var(--media-overlay));
+    }
+
+    .destination-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .destination-card:hover img { transform: scale(1.04); }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+      padding: 22px;
+    }
+
+    .card-content p {
+      margin: 9px 0 0;
+      color: rgba(255, 253, 248, .78);
+    }
+
+    .tour-card {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      overflow: hidden;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      background: var(--white);
+    }
+
+    .tour-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      object-fit: cover;
+    }
+
+    .tour-body { padding: 24px; }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      border: 1px solid var(--stone-300);
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: var(--forest-800);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--forest-950);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-sm);
+      background: var(--ivory-50);
+      color: var(--charcoal);
+      padding: 11px 12px;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--clay-700);
+      outline: 3px solid rgba(173, 85, 54, .22);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .template-flow {
+      display: grid;
+      gap: 10px;
+      counter-reset: flow;
+    }
+
+    .flow-step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 16px;
+    }
+
+    .flow-step::before {
+      counter-increment: flow;
+      content: counter(flow);
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--forest-950);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .flow-step strong { display: block; margin-bottom: 3px; color: var(--forest-950); }
+    .flow-step p { margin: 0; color: var(--stone-700); }
+    .copy-table td:first-child { width: 210px; color: var(--forest-950); font-weight: 800; }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .spec {
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 18px;
+    }
+
+    .spec small {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--stone-500);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .spec strong {
+      display: block;
+      color: var(--forest-950);
+      font-size: 18px;
+    }
+
+    .spec p {
+      margin: 8px 0 0;
+      color: var(--stone-700);
+      font-size: 14px;
+    }
+
+    .state-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--stone-100);
+    }
+
+    .state-row:last-child { border-bottom: 0; }
+
+    .state-name {
+      color: var(--forest-950);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .semantic-copy { font-weight: 800; }
+    .semantic-copy-success { color: var(--success-700); }
+    .semantic-copy-warning { color: var(--warning-700); }
+    .semantic-copy-danger { color: var(--danger-700); }
+    .semantic-copy-info { color: var(--info-700); }
+
+    .btn-disabled {
+      background: var(--stone-300);
+      color: var(--stone-700);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-loading {
+      position: relative;
+      padding-left: 42px;
+      background: var(--clay-700);
+      color: var(--white);
+    }
+
+    .btn-loading::before {
+      content: "";
+      position: absolute;
+      left: 17px;
+      width: 13px;
+      height: 13px;
+      border: 2px solid rgba(255, 253, 248, .42);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .alert {
+      border: 1px solid rgba(173, 85, 54, .4);
+      border-radius: var(--radius-sm);
+      background: var(--clay-100);
+      padding: 16px 18px;
+      color: var(--stone-800);
+    }
+
+    .mini-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      background: var(--forest-950);
+      color: var(--white);
+      padding: 16px 18px;
+    }
+
+    .mini-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: rgba(255, 253, 248, .76);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--stone-700);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .breadcrumb span:not(:last-child)::after {
+      content: "/";
+      margin-left: 8px;
+      color: var(--stone-500);
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--stone-300);
+      padding: 18px 0;
+    }
+
+    .faq-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--forest-950);
+    }
+
+    .quote {
+      border-left: 1px solid var(--gold-600);
+      margin: 0;
+      padding: 6px 0 6px 18px;
+      color: var(--stone-700);
+      font-size: 18px;
+    }
+
+    .field-error {
+      border-color: var(--danger-700);
+      background: var(--danger-100);
+    }
+
+    .error-text {
+      color: var(--danger-700);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      background: var(--stone-300);
+    }
+
+    .coverage-item {
+      min-height: 112px;
+      background: var(--white);
+      padding: 18px;
+    }
+
+    .coverage-item strong { display: block; color: var(--forest-950); }
+    .coverage-item p { margin: 6px 0 0; color: var(--stone-700); font-size: 14px; }
+
+    .coverage-status {
+      display: inline-flex;
+      margin-top: 12px;
+      color: var(--forest-800);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .system-preview {
+      overflow: hidden;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      background: var(--white);
+    }
+
+    .header-preview {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 22px;
+      min-height: 72px;
+      padding: 0 20px;
+      background: var(--forest-950);
+      color: var(--white);
+    }
+
+    .header-preview nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: rgba(255, 253, 248, .78);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .header-tools { display: flex; align-items: center; gap: 10px; }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .footer-preview {
+      display: grid;
+      grid-template-columns: 1.35fr repeat(3, 1fr);
+      gap: 28px;
+      padding: 28px 20px;
+      background: var(--forest-950);
+      color: rgba(255, 253, 248, .72);
+      font-size: 13px;
+    }
+
+    .footer-preview strong { display: block; margin-bottom: 10px; color: var(--white); }
+    .footer-preview p { margin: 4px 0; }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(2, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+      padding: 16px;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      background: var(--white);
+    }
+
+    .filter-bar label { color: var(--stone-700); font-size: 12px; font-weight: 800; }
+
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .page-button {
+      min-width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--forest-950);
+      font-weight: 800;
+    }
+
+    .page-button.current { border-color: var(--forest-950); background: var(--forest-950); color: var(--white); }
+
+    .notice-stack { display: grid; gap: 10px; }
+
+    .notice {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      padding: 14px 16px;
+      color: var(--stone-700);
+    }
+
+    .notice strong { display: block; color: var(--charcoal); }
+    .notice svg { width: 20px; height: 20px; }
+    .notice.success { border-color: rgba(37, 107, 77, .34); background: var(--success-100); }
+    .notice.success > svg { color: var(--success-700); }
+    .notice.warning { border-color: rgba(123, 85, 24, .34); background: var(--warning-100); }
+    .notice.warning > svg { color: var(--warning-700); }
+    .notice.error { border-color: rgba(157, 47, 34, .34); background: var(--danger-100); }
+    .notice.error > svg { color: var(--danger-700); }
+
+    .component-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--stone-300);
+    }
+
+    .component-nav a {
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--forest-800);
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .component-nav a:hover { border-color: var(--forest-800); }
+
+    .component-rule {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-md);
+      background: var(--stone-300);
+    }
+
+    .component-rule > div { min-height: 104px; background: var(--white); padding: 16px; }
+    .component-rule small { display: block; color: var(--stone-500); font-size: 12px; font-weight: 800; }
+    .component-rule strong { display: block; margin-top: 8px; color: var(--forest-950); }
+
+    .state-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+    }
+
+    .state-matrix th,
+    .state-matrix td {
+      min-width: 132px;
+      border-bottom: 1px solid var(--stone-100);
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .state-matrix th { color: var(--stone-700); font-size: 12px; }
+    .state-matrix th:first-child,
+    .state-matrix td:first-child { min-width: 110px; color: var(--forest-950); text-align: left; font-size: 13px; font-weight: 800; }
+
+    .table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--stone-300); border-radius: var(--radius-md); background: var(--white); padding: 8px; }
+    .table-scroll .state-matrix { border: 0; }
+
+    .field-stack { display: grid; gap: 18px; }
+    .field-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .field-head small, .helper-text { color: var(--stone-500); font-size: 12px; font-weight: 600; }
+    .required { color: var(--danger-700); }
+    .field-success { border-color: var(--success-700); background: var(--success-100); }
+    .field-readonly { border-color: var(--stone-100); background: var(--stone-100); color: var(--stone-700); }
+
+    .selection-list { display: grid; gap: 12px; }
+    .selection-control { display: flex; grid-template-columns: none; align-items: center; gap: 10px; font-size: 14px; }
+    .selection-control input { width: 20px; min-height: 20px; margin: 0; accent-color: var(--forest-800); }
+
+    .stepper { width: 168px; display: grid; grid-template-columns: 46px 1fr 46px; border: 1px solid var(--stone-300); border-radius: var(--radius-sm); overflow: hidden; }
+    .stepper button { min-height: 46px; border: 0; background: var(--white); color: var(--forest-950); cursor: pointer; }
+    .stepper output { display: grid; place-items: center; border-inline: 1px solid var(--stone-300); background: var(--ivory-50); font-weight: 800; }
+
+    .mega-preview {
+      display: grid;
+      grid-template-columns: 1.1fr repeat(2, 1fr);
+      gap: 24px;
+      border: 0;
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 24px;
+      box-shadow: var(--shadow-menu);
+    }
+
+    .mega-preview h3 { font-size: 20px; }
+    .mega-preview strong { display: block; margin-bottom: 10px; color: var(--forest-950); }
+    .mega-preview p { margin: 6px 0; color: var(--stone-700); font-size: 14px; }
+
+    .overlay-grid { display: grid; grid-template-columns: 1fr 320px; gap: 18px; align-items: stretch; }
+    .overlay-grid-spaced { margin-top: 18px; }
+    .search-overlay, .drawer-preview { border-radius: var(--radius-md); background: var(--white); padding: 22px; }
+    .search-overlay { border: 1px solid var(--stone-300); }
+    .search-overlay { display: grid; align-content: center; min-height: 250px; background: var(--forest-950); color: var(--white); }
+    .search-overlay label { color: var(--white); }
+    .drawer-preview { box-shadow: var(--shadow-overlay); }
+    .drawer-preview nav { display: grid; gap: 4px; margin-top: 18px; }
+    .drawer-preview nav a { border-bottom: 1px solid var(--stone-100); color: var(--forest-950); padding: 12px 0; text-decoration: none; font-weight: 800; }
+    .drawer-actions { margin-top: 20px; }
+    .stepper-row { margin-top: 24px; }
+    .pagination-row { margin-top: 16px; }
+
+    .feedback-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .feedback-example { border: 1px solid var(--stone-300); border-radius: var(--radius-md); background: var(--white); padding: 20px; }
+    .feedback-example h3 { font-size: 20px; }
+
+    .skeleton { display: grid; gap: 12px; }
+    .skeleton span { display: block; height: 14px; border-radius: 4px; background: var(--stone-100); animation: skeleton-pulse 1.4s ease-in-out infinite alternate; }
+    .skeleton span:first-child { height: 130px; }
+    .skeleton span:nth-child(3) { width: 68%; }
+    @keyframes skeleton-pulse { to { background: var(--stone-300); } }
+
+    .empty-state { text-align: center; }
+    .empty-state svg { width: 30px; height: 30px; color: var(--stone-500); }
+    .empty-state p { color: var(--stone-700); }
+
+    .token-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .semantic-token { border: 1px solid var(--stone-300); border-radius: var(--radius-md); padding: 16px; }
+    .semantic-token strong, .semantic-token code { display: block; }
+    .semantic-token code { margin-top: 5px; font-size: 12px; }
+    .semantic-token.success { background: var(--success-100); color: var(--success-700); }
+    .semantic-token.warning { background: var(--warning-100); color: var(--warning-700); }
+    .semantic-token.danger { background: var(--danger-100); color: var(--danger-700); }
+    .semantic-token.info { background: var(--info-100); color: var(--info-700); }
+
+    .wp-contract td:first-child { width: 170px; color: var(--forest-950); font-weight: 800; }
+
+    .media-ratios {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 1fr;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .ratio-sample { margin: 0; }
+    .ratio-frame { overflow: hidden; border-radius: var(--radius-md); background: var(--stone-100); }
+    .ratio-frame.hero { aspect-ratio: 16 / 7; }
+    .ratio-frame.card { aspect-ratio: 4 / 3; }
+    .ratio-frame.portrait { aspect-ratio: 3 / 4; }
+    .ratio-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .ratio-sample figcaption { margin-top: 8px; color: var(--stone-700); font-size: 12px; font-weight: 700; }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .icon-category + .icon-category { margin-top: 28px; }
+
+    .icon-category-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .icon-category-head h3 { font-family: var(--font-body); font-size: 16px; }
+
+    .icon-category-head p {
+      margin: 0;
+      color: var(--stone-700);
+      font-size: 12px;
+    }
+
+    .icon-sample {
+      min-height: 104px;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 9px;
+      padding: 12px 8px;
+      border: 1px solid var(--stone-300);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--forest-950);
+      transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
+    }
+
+    .icon-sample:hover {
+      border-color: var(--clay-700);
+      background: var(--clay-100);
+      color: var(--clay-700);
+      transform: translateY(-2px);
+    }
+
+    .icon-sample svg { width: 26px; height: 26px; stroke-width: 1.8; }
+
+    .icon-sample small {
+      max-width: 100%;
+      padding: 0 6px;
+      overflow-wrap: anywhere;
+      color: var(--stone-700);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .icon-size-demo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .icon-size-item {
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+      color: var(--forest-950);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .icon-size-item:nth-child(1) svg { width: 16px; height: 16px; }
+    .icon-size-item:nth-child(2) svg { width: 20px; height: 20px; }
+    .icon-size-item:nth-child(3) svg { width: 24px; height: 24px; }
+    .icon-size-item:nth-child(4) svg { width: 32px; height: 32px; }
+
+    .gallery-preview {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: repeat(2, 180px);
+      gap: 8px;
+    }
+
+    .gallery-preview img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm); }
+    .gallery-preview img:first-child { grid-row: 1 / -1; }
+
+    .field-map td:first-child { color: var(--forest-950); font-weight: 800; }
+
+    .approval-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid var(--gold-600);
+      border-radius: var(--radius-md);
+      background: #fffaf0;
+      padding: 18px;
+    }
+
+    .approval-bar p { margin: 0; color: var(--stone-700); }
+
+    .compare-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--forest-800);
+      background: var(--forest-100);
+      color: var(--forest-950);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .compare-link:hover {
+      background: var(--forest-950);
+      color: var(--white);
+    }
+
+    .compare-link--orig {
+      border-color: var(--stone-300);
+      background: var(--ivory-100);
+      color: var(--stone-800);
+    }
+
+    .compare-link--orig:hover {
+      border-color: var(--clay-700);
+      background: var(--clay-100);
+      color: var(--clay-700);
+    }
+
+    .compare-link--spec {
+      border-color: var(--gold-600);
+      background: #fffaf0;
+      color: var(--heritage-gold-ink);
+      cursor: pointer;
+    }
+
+    .compare-link--spec:hover {
+      background: var(--gold-600);
+      color: var(--white);
+    }
+
+    @media (max-width: 1050px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; padding: 20px; }
+      .tab-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main { padding: 24px; }
+      .grid.three, .swatches, .spec-grid, .coverage-grid, .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .header-preview, .footer-preview, .filter-bar { grid-template-columns: 1fr; padding: 18px; }
+      .header-preview nav { justify-content: flex-start; }
+      .component-rule { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .feedback-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      h1, .sample-h1 { font-size: 38px; }
+      h2, .sample-h2 { font-size: 28px; }
+      .sample-display { font-size: 44px; }
+      .sample-h3 { font-size: 23px; }
+      .sample-h4 { font-size: 19px; }
+      .sidebar { padding: 16px 18px 12px; overflow: hidden; }
+      .brand { margin-bottom: 12px; }
+      .brand-title { font-size: 24px; }
+      .brand-note { margin-top: 4px; font-size: 12px; }
+      .nav-title { margin: 14px 0 8px; }
+      .tab-list {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+      }
+      .tab-button { width: auto; min-width: max-content; flex: 0 0 auto; scroll-snap-align: start; padding-inline: 14px; }
+      .tab-index { display: none; }
+      .sidebar-meta { display: none; }
+      .main { padding: 18px; }
+      .topline, .section-head { align-items: flex-start; flex-direction: column; }
+      .grid.two, .grid.three, .swatches, .form-grid, .tour-card, .spec-grid, .state-row, .coverage-grid, .media-ratios, .component-rule, .feedback-grid, .token-strip, .mega-preview, .overlay-grid { grid-template-columns: 1fr; }
+      .icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .type-row { grid-template-columns: 1fr; gap: 8px; }
+      .image-hero { min-height: 360px; }
+      .image-hero-content { padding: 24px; }
+      .btn { width: 100%; }
+      .gallery-preview { grid-template-columns: 1fr; grid-template-rows: repeat(3, 220px); }
+      .gallery-preview img:first-child { grid-row: auto; }
+      .notice { grid-template-columns: 24px 1fr; }
+      .icon-category-head { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .section { min-width: 0; }
+      .token-table { display: block; max-width: 100%; overflow-x: auto; }
+      .token-table th, .token-table td { min-width: 150px; }
+      .component-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .component-nav a { text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Điều hướng Design Guideline">
+      <div class="brand">
+        <h1 class="brand-title">Realistic Asia</h1>
+        <p class="brand-note">Design Guideline v0.8<br>Vietnamese-first WordPress custom theme.</p>
+      </div>
+
+      <p class="nav-title">Nội dung chính</p>
+      <div class="tab-list" role="tablist" aria-label="Design guideline tabs">
+        <button class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Tổng quan <span class="tab-index">01</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-brand" data-tab="brand">Thương hiệu <span class="tab-index">02</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-color" data-tab="color">Màu sắc <span class="tab-index">03</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-type" data-tab="type">Typography <span class="tab-index">04</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-layout" data-tab="layout">Layout <span class="tab-index">05</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-components" data-tab="components">Components <span class="tab-index">06</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-templates" data-tab="templates">Templates <span class="tab-index">07</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-copy" data-tab="copy">Nội dung VI <span class="tab-index">08</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-motion" data-tab="motion">Tương tác <span class="tab-index">09</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-qa" data-tab="qa">SEO &amp; QA <span class="tab-index">10</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-media" data-tab="media">Ảnh &amp; icons <span class="tab-index">11</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-handoff" data-tab="handoff">WordPress handoff <span class="tab-index">12</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-compare" data-tab="compare">Đối chiếu URL <span class="tab-index">13</span></button>
+      </div>
+
+      <div class="sidebar-meta">
+        <strong>Quyết định đã chốt</strong><br>
+        Build tiếng Việt trước, root URL là tiếng Việt, tiếng Anh chuẩn bị dưới <code>/en/</code>.
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="topline">
+          <span>Website du lịch tailor-made, WordPress CMS, custom coded theme, không Elementor.</span>
+          <span class="status">Bản duyệt v0.8</span>
+        </div>
+
+        <section class="panel active" id="panel-overview" role="tabpanel" data-panel="overview">
+          <header class="page-head">
+            <p class="eyebrow">01 / Tổng quan</p>
+            <h1>Design system để code đồng bộ, không chỉ một trang đẹp.</h1>
+            <p class="lead">Bản guideline này chuyển từ dạng landing page sang tài liệu có tab, giúp duyệt từng lớp nền: thương hiệu, màu, font, layout, components, templates, nội dung tiếng Việt và QA.</p>
+          </header>
+
+          <div class="image-hero">
+            <div class="image-hero-content">
+              <p class="eyebrow">Visual thesis</p>
+              <h2>Du lịch cao cấp, chạm vào bản sắc Á châu.</h2>
+              <p>Hình ảnh thật, nhịp trình bày rộng rãi, chữ tiếng Việt rõ và CTA hướng về tư vấn hành trình riêng.</p>
+              <div class="button-row">
+                <a class="btn btn-primary" href="#">Thiết kế hành trình</a>
+                <a class="btn btn-secondary" href="#">Khám phá điểm đến</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="section grid three">
+            <article class="doc-block"><h3>Website là hệ thống</h3><p class="muted">WordPress quản lý nội dung. Theme quản lý layout. CPT, taxonomy và custom field là hợp đồng giữa admin và frontend.</p></article>
+            <article class="doc-block"><h3>Tiếng Việt trước</h3><p class="muted">Toàn bộ labels, CTA, component sample và tone copy phải duyệt bằng tiếng Việt trước khi mở rộng English.</p></article>
+            <article class="doc-block"><h3>Ảnh dẫn dắt</h3><p class="muted">Không dùng layout tour agency đại trà. Ảnh thật và crop tốt phải là tín hiệu thương hiệu đầu tiên.</p></article>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h2>Phạm vi guideline v1</h2>
+              <p class="section-note">Bản này cần đủ để từ đây code được homepage, listing, detail page và form tư vấn mà không phải đoán lại style.</p>
+            </div>
+            <div class="spec-grid">
+              <div class="spec"><small>Foundation</small><strong>Màu, font, spacing</strong><p>Token dùng lại trong CSS/theme.json.</p></div>
+              <div class="spec"><small>Components</small><strong>Button, card, form</strong><p>Có default, hover, focus, disabled, error.</p></div>
+              <div class="spec"><small>Sections</small><strong>Hero, CTA, FAQ</strong><p>Các khối ghép thành template.</p></div>
+              <div class="spec"><small>Templates</small><strong>Home, tour, blog</strong><p>Flow nội dung và data source.</p></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h2>Độ phủ bản duyệt v0.8</h2>
+              <p class="section-note">Mỗi nhóm dưới đây đã có quy tắc hoặc mẫu trực quan để chốt trước khi dựng theme.</p>
+            </div>
+            <div class="coverage-grid">
+              <div class="coverage-item"><strong>Nhận diện</strong><p>Brand voice, màu, chữ, ảnh, icon và logo-safe-area.</p><span class="coverage-status">Đủ để duyệt</span></div>
+              <div class="coverage-item"><strong>UI nền tảng</strong><p>Grid, spacing, controls, navigation, trạng thái và motion.</p><span class="coverage-status">Đủ để code</span></div>
+              <div class="coverage-item"><strong>Nội dung</strong><p>Tiếng Việt, CTA, độ dài copy và thuật ngữ nhất quán.</p><span class="coverage-status">Đủ để viết mẫu</span></div>
+              <div class="coverage-item"><strong>Trang &amp; luồng</strong><p>Home, archive, detail, trang công ty, search, 404 và enquiry.</p><span class="coverage-status">Đủ để wireframe</span></div>
+              <div class="coverage-item"><strong>CMS</strong><p>CPT, taxonomy, custom field, Polylang và nguồn dữ liệu component.</p><span class="coverage-status">Đủ để lập schema</span></div>
+              <div class="coverage-item"><strong>Chất lượng</strong><p>Responsive, accessibility, SEO, performance và nghiệm thu.</p><span class="coverage-status">Đủ để QA</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-brand" role="tabpanel" data-panel="brand">
+          <header class="page-head">
+            <p class="eyebrow">02 / Thương hiệu</p>
+            <h1>Ấm, bản địa, đáng tin và có gu.</h1>
+            <p class="lead">Realistic Asia cần cảm giác như một chuyên gia địa phương đang tư vấn hành trình riêng, không như sàn bán tour giá rẻ.</p>
+          </header>
+
+          <div class="grid two">
+            <div class="doc-block">
+              <h2>Được phép</h2>
+              <ul class="rule-list">
+                <li>Dùng ảnh người thật, hoạt động thật, địa điểm nhận diện được.</li>
+                <li>Viết lời tư vấn rõ ràng, ít phô trương, có sự chăm chút.</li>
+                <li>Nhấn vào kinh nghiệm địa phương, cá nhân hóa, trách nhiệm với cộng đồng.</li>
+                <li>CTA mềm nhưng rõ: tư vấn, thiết kế hành trình, trao đổi với chuyên gia.</li>
+              </ul>
+            </div>
+            <div class="doc-block">
+              <h2>Cần tránh</h2>
+              <ul class="rule-list">
+                <li>Không dùng phong cách sale gấp: tour hot, siêu ưu đãi, đặt ngay.</li>
+                <li>Không dùng quá nhiều badge, icon, shadow và card trang trí.</li>
+                <li>Không đặt chữ lên vùng ảnh quá rối hoặc thiếu tương phản.</li>
+                <li>Không viết mỗi trang như một brochure rời rạc.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section doc-block dark">
+            <h2>Giọng thương hiệu</h2>
+            <p>Điềm tĩnh, am hiểu, gợi mở. Không quá kiểu quảng cáo. Không quá học thuật. Nên tạo cảm giác du khách được lắng nghe và được thiết kế hành trình riêng.</p>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h2>Brand attributes</h2>
+              <p class="section-note">Dùng để kiểm tra nhanh mọi section trước khi đưa vào theme.</p>
+            </div>
+            <table class="token-table">
+              <thead><tr><th>Thuộc tính</th><th>Thể hiện trong UI</th><th>Ví dụ copy</th></tr></thead>
+              <tbody>
+                <tr><td>Am hiểu địa phương</td><td>Ảnh người dẫn địa phương, chi tiết bối cảnh, itinerary có lý do chọn điểm.</td><td>Được tư vấn bởi đội ngũ hiểu từng cung đường.</td></tr>
+                <tr><td>Cá nhân hóa</td><td>CTA tư vấn riêng, form hỏi nhu cầu, không ép chọn tour cố định.</td><td>Chia sẻ mong muốn, chúng tôi gợi ý hành trình phù hợp.</td></tr>
+                <tr><td>Cao cấp vừa phải</td><td>Khoảng trắng rộng, ít màu, ít sticker khuyến mại.</td><td>Một hành trình riêng, nhịp nhàng và được chăm chút.</td></tr>
+                <tr><td>Có trách nhiệm</td><td>Section community, sustainable stays, local hosts, impact story.</td><td>Du lịch sâu hơn và để lại tác động tốt hơn.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h3>Ảnh thương hiệu</h3>
+              <ul class="rule-list">
+                <li>Ưu tiên người thật trong bối cảnh thật: chợ, làng nghề, bàn ăn, thuyền, đền, phố cổ.</li>
+                <li>Không dùng ảnh quá tối, quá stock, chỉ có phong cảnh trống nếu section cần tạo niềm tin.</li>
+                <li>Hero cần vùng trống đủ để đặt text; nếu không có, dùng layout text ngoài ảnh.</li>
+              </ul>
+            </div>
+            <div class="doc-block">
+              <h3>Logo và nhận diện</h3>
+              <ul class="rule-list">
+                <li>Logo phải hiện rõ ở header, footer và các tài liệu chia sẻ.</li>
+                <li>Không đặt logo lên ảnh quá rối hoặc contrast thấp.</li>
+                <li>Không tự tạo thêm lockup/slogan nếu chưa được duyệt.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-color" role="tabpanel" data-panel="color">
+          <header class="page-head">
+            <p class="eyebrow">03 / Màu sắc</p>
+            <h1>Bảng màu ít, có điểm nhấn rõ.</h1>
+            <p class="lead">Forest green tạo nền tin cậy và sustainable. Warm clay dùng cho conversion. Ivory giúp ảnh và typography thở tốt hơn.</p>
+          </header>
+
+          <div class="swatches">
+            <div class="swatch swatch-forest-deep"><strong>Forest 950</strong><small>#17352B</small></div>
+            <div class="swatch swatch-forest"><strong>Forest 800</strong><small>#245346</small></div>
+            <div class="swatch swatch-clay"><strong>Warm Clay</strong><small>#AD5536</small></div>
+            <div class="swatch swatch-gold"><strong>Muted Gold</strong><small>#B9914B</small></div>
+            <div class="swatch swatch-ivory"><strong>Ivory</strong><small>#F5EFE3</small></div>
+            <div class="swatch swatch-charcoal"><strong>Charcoal</strong><small>#24231F</small></div>
+          </div>
+
+          <div class="section">
+            <table class="token-table">
+              <thead><tr><th>Token</th><th>Vai trò</th><th>Quy tắc dùng</th></tr></thead>
+              <tbody>
+                <tr><td>Forest 950</td><td>Primary dark</td><td>Header, footer, CTA nền tối, vùng responsible travel.</td></tr>
+                <tr><td>Warm Clay</td><td>Conversion accent</td><td>Primary button, active state, marker nhỏ. Không dùng tràn lan.</td></tr>
+                <tr><td>Ivory</td><td>Main background</td><td>Nền trang, section sáng, giúp ảnh nổi hơn.</td></tr>
+                <tr><td>Muted Gold</td><td>Luxury accent</td><td>Rating, chi tiết nhỏ, award. Dùng tiết chế.</td></tr>
+                <tr><td>Charcoal</td><td>Text</td><td>Text chính, heading trên nền sáng.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h2>Tỉ lệ sử dụng</h2>
+              <ul class="rule-list">
+                <li>Ivory/white: khoảng 55-65% bề mặt trang.</li>
+                <li>Forest: khoảng 20-30%, dùng cho header/footer/section nhấn.</li>
+                <li>Warm Clay: khoảng 5-8%, chủ yếu cho CTA và active state.</li>
+                <li>Gold: dưới 3%. Chỉ dùng cho đường kẻ, chi tiết trang trí và dấu nhấn luxury. <strong>Không dùng làm màu chữ</strong> — xem Quy tắc tương phản bên dưới.</li>
+              </ul>
+            </div>
+            <div class="doc-block">
+              <h2>Color states</h2>
+              <div class="state-row"><div class="state-name">Success</div><div class="semantic-copy semantic-copy-success">#256B4D trên #E3F1E9 cho hoàn tất và gửi thành công.</div></div>
+              <div class="state-row"><div class="state-name">Warning</div><div class="semantic-copy semantic-copy-warning">#7B5518 trên #F8EDD5 cho thiếu thông tin hoặc cần chú ý.</div></div>
+              <div class="state-row"><div class="state-name">Error</div><div class="semantic-copy semantic-copy-danger">#9D2F22 trên #F9E4DE cho lỗi và hành động phá hủy.</div></div>
+              <div class="state-row"><div class="state-name">Info</div><div class="semantic-copy semantic-copy-info">#245F78 trên #E3EFF3 cho thông tin trung tính.</div></div>
+            </div>
+            <div class="doc-block">
+              <h2>Quy tắc tương phản</h2>
+              <p>Đo theo WCAG 2.1 AA ngày 02/09/2026. Đây là ràng buộc kỹ thuật, không phải sở thích thẩm mỹ.</p>
+
+              <h3>Gold không bao giờ là màu chữ</h3>
+              <p><code>heritage-gold</code> (#B9914B) đạt 2.74 trên nền ivory và 2.86 khi làm nền cho chữ paper. Cả hai đều dưới ngưỡng 4.5 bắt buộc cho chữ thường.</p>
+              <ul>
+                <li>Cần chữ sắc vàng: dùng <code>heritage-gold-ink</code> (#7A5C1F), đạt 5.86 trên ivory.</li>
+                <li>Gold làm nền đặc: chỉ ghép với chữ <code>charcoal</code> (5.40). Tuyệt đối không dùng <code>paper</code> trên gold.</li>
+                <li>Gold dùng cho đường kẻ, divider và dấu nhấn trang trí lớn.</li>
+              </ul>
+
+              <h3>Viền input dùng border-strong</h3>
+              <p><code>border</code> (#D6D0C4) chỉ đạt 1.45 trên ivory, thấp hơn nhiều so với mức 3.0 mà WCAG 1.4.11 yêu cầu cho thành phần giao diện. Viền input gần như vô hình là vấn đề thật trên một website mà chuyển đổi chính là form.</p>
+              <ul>
+                <li><code>border</code>: chỉ cho divider và đường kẻ phân cách trang trí.</li>
+                <li><code>border-strong</code> (#8E8678, đạt 3.40 trên ivory): <strong>bắt buộc</strong> cho mọi input, select, textarea, checkbox và radio.</li>
+              </ul>
+
+              <h3>Cặp màu chỉ dùng cho chữ lớn</h3>
+              <p>Hai cặp đạt chuẩn từ 18px trở lên nhưng không đạt cho chữ thường:</p>
+              <ul>
+                <li><code>stone-muted</code> trên <code>surface-muted</code> — 3.96</li>
+                <li><code>clay</code> trên <code>clay-soft</code> — 3.92</li>
+              </ul>
+
+              <h3>Đã kiểm tra đạt</h3>
+              <p>charcoal trên ivory 14.83 · forest trên ivory 8.25 · clay trên ivory 4.79 · paper trên forest 8.60 · paper trên clay 5.00 · bốn màu trạng thái trên nền tint tương ứng đạt 5.48 đến 6.00.</p>
+              <p class="note">Chạy lại kiểm tra tương phản mỗi khi thay đổi token màu.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-type" role="tabpanel" data-panel="type">
+          <header class="page-head">
+            <p class="eyebrow">04 / Typography</p>
+            <h1>Headline có chất editorial, body phải dễ đọc.</h1>
+            <p class="lead">Tiếng Việt nhiều dấu nên cần font rõ, line-height thoáng và không dùng chữ quá mảnh.</p>
+          </header>
+
+          <div class="doc-block">
+            <div class="type-row"><div class="type-label">Display / 68px</div><div class="sample-display">Chạm vào bản sắc Á châu.<span class="type-meta">Noto Serif · 700 · line-height 1.04 · Chỉ dùng cho hero lớn</span></div></div>
+            <div class="type-row"><div class="type-label">H1 / 56px</div><div class="sample-h1">Khám phá Đông Dương theo cách của riêng bạn.<span class="type-meta">Noto Serif · 700 · line-height 1.08 · Tiêu đề chính của trang</span></div></div>
+            <div class="type-row"><div class="type-label">H2 / 36px</div><div class="sample-h2">Những hành trình được thiết kế quanh bạn.<span class="type-meta">Noto Serif · 700 · line-height 1.14 · Tiêu đề section lớn</span></div></div>
+            <div class="type-row"><div class="type-label">H3 / 24px</div><div class="sample-h3">Ẩm thực, văn hóa và nhịp sống bản địa.<span class="type-meta">Noto Serif · 700 · line-height 1.20 · Subsection hoặc card nổi bật</span></div></div>
+            <div class="type-row"><div class="type-label">H4 / 20px</div><div class="sample-h4">Ngày 3 · Khám phá phố cổ Hội An<span class="type-meta">Noto Serif · 700 · line-height 1.30 · Itinerary, FAQ group, nội dung dài</span></div></div>
+            <div class="type-row"><div class="type-label">H5 / 17px</div><div class="sample-h5">Thông tin lưu trú và dịch vụ đi kèm<span class="type-meta">Be Vietnam Pro · 800 · line-height 1.40 · Heading nhỏ trong card/panel</span></div></div>
+            <div class="type-row"><div class="type-label">H6 / 14px</div><div class="sample-h6">Điều kiện áp dụng cho hành trình<span class="type-meta">Be Vietnam Pro · 800 · line-height 1.45 · Nhóm thông tin nhỏ, không viết hoa cả câu</span></div></div>
+          </div>
+
+          <div class="section doc-block">
+            <div class="type-row"><div class="type-label">Lead / 18px</div><div class="sample-lead">Những hành trình riêng được thiết kế quanh sở thích, nhịp đi và cách bạn muốn cảm nhận điểm đến.</div></div>
+            <div class="type-row"><div class="type-label">Body / 16px</div><div class="sample-body">Mỗi hành trình nên được trình bày bằng ngôn ngữ rõ ràng, đủ cảm xúc nhưng không cường điệu. Nội dung tour, lịch trình và FAQ cần ưu tiên khả năng đọc.</div></div>
+            <div class="type-row"><div class="type-label">Small / 14px</div><div class="sample-small">Thời lượng 12 ngày · Tour riêng · Khởi hành linh hoạt</div></div>
+            <div class="type-row"><div class="type-label">Caption / 12px</div><div class="sample-caption">Thuyền trên Vịnh Hạ Long vào buổi sớm · Ảnh: Realistic Asia</div></div>
+            <div class="type-row"><div class="type-label">Label / 14px</div><div class="sample-label">Tháng dự kiến khởi hành</div></div>
+            <div class="type-row"><div class="type-label">Eyebrow / 12px</div><div class="sample-eyebrow">Trải nghiệm bản địa</div></div>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block"><h2>Font đề xuất</h2><ul class="rule-list"><li>Heading: Noto Serif để giữ chất editorial và hiển thị dấu tiếng Việt ổn định.</li><li>Body: Be Vietnam Pro để nội dung dài, form và navigation đọc rõ.</li><li>Không dùng quá hai font family trong website chính.</li></ul></div>
+            <div class="doc-block"><h2>Quy tắc</h2><ul class="rule-list"><li>Không scale font trực tiếp theo viewport width.</li><li>Body tối thiểu 16px, line-height 1.55 đến 1.7.</li><li>Heading trong card phải gọn, không dùng hero-scale type.</li><li>Không bỏ cấp heading chỉ để đạt kích thước mong muốn; semantic và style phải được chọn riêng.</li><li>Không dùng uppercase cho cụm tiếng Việt dài hơn ba từ.</li><li>Số ngày, giá, rating và dữ liệu so sánh dùng <code>font-variant-numeric: tabular-nums</code>.</li></ul></div>
+          </div>
+
+          <div class="section">
+            <table class="token-table">
+              <thead><tr><th>Style</th><th>Desktop</th><th>Mobile</th><th>Use case</th></tr></thead>
+              <tbody>
+                <tr><td>Display</td><td>64-72px / 1.05</td><td>40-44px / 1.1</td><td>Homepage hero, major campaign hero.</td></tr>
+                <tr><td>H1</td><td>48-56px / 1.1</td><td>34-38px / 1.15</td><td>Destination, tour, style, blog title.</td></tr>
+                <tr><td>H2</td><td>32-40px / 1.16</td><td>26-30px / 1.22</td><td>Section title.</td></tr>
+                <tr><td>H3</td><td>22-26px / 1.24</td><td>21-24px / 1.28</td><td>Card title, subsection.</td></tr>
+                <tr><td>H4</td><td>19-21px / 1.3</td><td>18-20px / 1.35</td><td>Itinerary day, FAQ group, nested content.</td></tr>
+                <tr><td>H5</td><td>16-18px / 1.4</td><td>16-17px / 1.4</td><td>Compact card/panel heading.</td></tr>
+                <tr><td>H6</td><td>14-15px / 1.45</td><td>14px / 1.45</td><td>Minor information group; sentence case.</td></tr>
+                <tr><td>Body Large</td><td>18px / 1.7</td><td>17px / 1.65</td><td>Intro paragraph.</td></tr>
+                <tr><td>Body</td><td>16px / 1.65</td><td>16px / 1.62</td><td>Content, itinerary, FAQ.</td></tr>
+                <tr><td>Small</td><td>13-14px / 1.5</td><td>13px / 1.5</td><td>Meta, caption, form helper.</td></tr>
+                <tr><td>Label</td><td>14px / 1.4 · 700-800</td><td>14px / 1.4</td><td>Form label, filter label, UI control.</td></tr>
+                <tr><td>Eyebrow</td><td>11-12px / 1.4 · 800</td><td>11-12px / 1.4</td><td>Nhãn ngắn phía trên heading; uppercase có kiểm soát.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h3>Heading semantic</h3>
+              <ul class="rule-list">
+                <li>Mỗi trang có đúng một <code>h1</code> mô tả chủ đề chính.</li>
+                <li><code>h2</code> mở section chính; <code>h3-h6</code> phản ánh cấu trúc con theo thứ tự.</li>
+                <li>Không dùng heading chỉ để làm chữ lớn; dùng class style nếu semantic không đổi.</li>
+                <li>Không nhảy từ <code>h2</code> xuống <code>h5</code> trong cùng một nhánh nội dung.</li>
+              </ul>
+            </div>
+            <div class="doc-block">
+              <h3>Giới hạn nội dung</h3>
+              <ul class="rule-list">
+                <li>Display: tối đa 8-10 từ, 2 dòng desktop và 3 dòng mobile.</li>
+                <li>H1: khoảng 6-14 từ; ưu tiên không quá 3 dòng trên mobile.</li>
+                <li>H2: khoảng 4-10 từ; H3-H6 cần ngắn, dễ scan.</li>
+                <li>Không dùng ellipsis cho heading nội dung chính; card title có thể giới hạn 2-3 dòng.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section doc-block">
+            <h3>Test tiếng Việt bắt buộc</h3>
+            <p class="quote">Du lịch cao cấp, chạm vào bản sắc Á châu. Khám phá Đông Dương theo cách của riêng bạn.</p>
+            <ul class="rule-list">
+              <li>Kiểm tra các dấu: ă, â, ê, ô, ơ, ư, đ, dấu hỏi, dấu ngã, dấu nặng.</li>
+              <li>Không dùng text-transform uppercase cho câu tiếng Việt dài.</li>
+              <li>Letter spacing mặc định bằng 0; chỉ eyebrow ngắn mới được spacing nhẹ.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-layout" role="tabpanel" data-panel="layout">
+          <header class="page-head">
+            <p class="eyebrow">05 / Layout</p>
+            <h1>Khoảng thở rộng, grid rõ, section có một nhiệm vụ.</h1>
+            <p class="lead">Layout cần giúp content team thêm tour, destination và experience mà không phá nhịp thiết kế.</p>
+          </header>
+
+          <table class="token-table">
+            <thead><tr><th>Token</th><th>Giá trị</th><th>Cách dùng</th></tr></thead>
+            <tbody>
+              <tr><td>Container</td><td>1180-1220px</td><td>Nội dung chính của section.</td></tr>
+              <tr><td>Text width</td><td>680-760px</td><td>Intro, body copy, blog content.</td></tr>
+              <tr><td>Section desktop</td><td>88-112px</td><td>Home và landing section.</td></tr>
+              <tr><td>Section mobile</td><td>48-64px</td><td>Giữ nhịp thoáng nhưng không kéo trang quá dài.</td></tr>
+              <tr><td>Grid gap</td><td>18 / 24 / 32px</td><td>Cards, media/text, listing.</td></tr>
+              <tr><td>Radius</td><td>6-8px</td><td>Button, form, card. Không dùng radius quá tròn.</td></tr>
+              <tr><td>Spacing scale</td><td>4 / 8 / 12 / 16 / 24 / 32 / 48 / 64px</td><td>Không thêm khoảng cách tùy ý nếu scale đã có giá trị phù hợp.</td></tr>
+              <tr><td>Elevation menu</td><td><code>0 12px 32px rgba(0,0,0,.12)</code></td><td>Mega menu, dropdown và popover.</td></tr>
+              <tr><td>Elevation overlay</td><td><code>0 24px 64px rgba(0,0,0,.16)</code></td><td>Drawer, modal và lightbox có lớp phủ.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="section grid two">
+            <div class="doc-block"><h2>Elevation &amp; surface</h2><ul class="rule-list"><li>Trang và card mặc định dùng border hoặc thay đổi sắc độ, không vừa border vừa shadow.</li><li>Shadow chỉ xuất hiện khi bề mặt thực sự nổi lên khỏi luồng: dropdown, drawer, modal, lightbox.</li><li>Overlay luôn có nút đóng, Esc và quản lý focus.</li></ul></div>
+            <div class="doc-block"><h2>Z-index contract</h2><table class="token-table"><tbody><tr><td>Base content</td><td>0</td></tr><tr><td>Sticky CTA/header</td><td>20</td></tr><tr><td>Dropdown/mega menu</td><td>40</td></tr><tr><td>Drawer backdrop</td><td>60</td></tr><tr><td>Drawer/modal</td><td>70</td></tr><tr><td>Toast</td><td>80</td></tr></tbody></table></div>
+          </div>
+
+          <div class="section grid three">
+            <div class="doc-block"><h3>Home</h3><p class="muted">Image-led hero, proof, destinations, signature experiences, travel styles, reviews, final CTA.</p></div>
+            <div class="doc-block"><h3>Listing</h3><p class="muted">Bộ lọc rõ, card ổn định tỉ lệ, pagination hoặc load more có trạng thái.</p></div>
+            <div class="doc-block"><h3>Detail</h3><p class="muted">Hero, intro, nội dung chính, related content, FAQ, sticky enquiry CTA.</p></div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h2>Breakpoints</h2>
+              <p class="section-note">Dùng để quy hoạch CSS theme và kiểm tra responsive.</p>
+            </div>
+            <div class="spec-grid">
+              <div class="spec"><small>Mobile</small><strong>360-767px</strong><p>1 column, bottom CTA nếu cần, menu drawer.</p></div>
+              <div class="spec"><small>Tablet</small><strong>768-1023px</strong><p>2 column linh hoạt, giảm padding section.</p></div>
+              <div class="spec"><small>Desktop</small><strong>1024-1439px</strong><p>Header đầy đủ, grid 3 cột, sidebar tour detail.</p></div>
+              <div class="spec"><small>Wide</small><strong>1440px+</strong><p>Không kéo text quá dài; ảnh có thể mở rộng.</p></div>
+            </div>
+          </div>
+
+          <div class="section doc-block">
+            <h3>Empty và long-content rules</h3>
+            <ul class="rule-list">
+              <li>Nếu card thiếu ảnh, dùng fallback image theo destination, không để ô xám trống.</li>
+              <li>Title card tối đa 2-3 dòng; nếu dài hơn thì layout vẫn giữ chiều cao ổn định.</li>
+              <li>Form error không được làm layout nhảy quá mạnh; message nằm dưới field.</li>
+              <li>Không để button có text dài tràn khỏi container trên mobile.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-components" role="tabpanel" data-panel="components">
+          <header class="page-head">
+            <p class="eyebrow">06 / Components</p>
+            <h1>Component được đặc tả đủ để code, kiểm thử và nối dữ liệu.</h1>
+            <p class="lead">Mỗi component phải có anatomy, variant, size, state, nội dung, responsive, accessibility và data source WordPress rõ ràng.</p>
+          </header>
+
+          <nav class="component-nav" aria-label="Nhóm component">
+            <a href="#component-actions">Actions</a>
+            <a href="#component-content">Content cards</a>
+            <a href="#component-forms">Forms</a>
+            <a href="#component-navigation">Navigation &amp; overlays</a>
+            <a href="#component-feedback">Feedback &amp; states</a>
+            <a href="#component-contract">WordPress contract</a>
+          </nav>
+
+          <div class="section">
+            <div class="section-head"><h2>Hợp đồng component</h2><p class="section-note">Không duyệt component chỉ bằng một trạng thái đẹp. Tất cả mục dưới đây phải có trước khi chuyển sang template part.</p></div>
+            <div class="component-rule">
+              <div><small>Purpose</small><strong>Khi nào dùng và không dùng</strong></div>
+              <div><small>Anatomy</small><strong>Các phần tử bắt buộc</strong></div>
+              <div><small>Variants &amp; sizes</small><strong>Biến thể có chủ đích</strong></div>
+              <div><small>States</small><strong>Tương tác và trạng thái biên</strong></div>
+              <div><small>Delivery</small><strong>A11y, responsive và WordPress</strong></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Semantic colors</h2><p class="section-note">Trạng thái luôn có icon hoặc label bằng chữ; màu không bao giờ là tín hiệu duy nhất.</p></div>
+            <div class="token-strip">
+              <div class="semantic-token success"><strong>Success</strong><code>#256b4d / #e3f1e9</code></div>
+              <div class="semantic-token warning"><strong>Warning</strong><code>#7b5518 / #f8edd5</code></div>
+              <div class="semantic-token danger"><strong>Error</strong><code>#9d2f22 / #f9e4de</code></div>
+              <div class="semantic-token info"><strong>Information</strong><code>#245f78 / #e3eff3</code></div>
+            </div>
+          </div>
+
+          <div class="section" id="component-actions">
+            <div class="section-head"><h2>Buttons</h2><p class="section-note">CTA chính dùng Warm Clay. CTA phụ dùng border hoặc Forest tùy nền.</p></div>
+            <div class="doc-block"><div class="button-row"><button class="btn btn-primary" type="button"><i data-lucide="route"></i>Thiết kế hành trình</button><button class="btn btn-forest" type="button">Trao đổi với chuyên gia</button><button class="btn btn-secondary" type="button">Khám phá điểm đến</button><button class="btn btn-ghost" type="button">Xem lịch trình</button><button class="btn btn-icon" type="button" aria-label="Lưu hành trình" title="Lưu hành trình"><i data-lucide="bookmark"></i></button></div></div>
+          </div>
+
+          <div class="section doc-block">
+            <h2>Variant × state</h2>
+            <div class="table-scroll">
+              <table class="state-matrix">
+                <thead><tr><th>Variant</th><th>Default</th><th>Hover</th><th>Focus</th><th>Loading</th><th>Disabled</th></tr></thead>
+                <tbody>
+                  <tr><td>Primary</td><td><button class="btn btn-primary" type="button">Gửi yêu cầu</button></td><td><button class="btn btn-primary preview-hover" type="button">Gửi yêu cầu</button></td><td><button class="btn btn-primary preview-focus" type="button">Gửi yêu cầu</button></td><td><button class="btn btn-loading" type="button">Đang gửi</button></td><td><button class="btn btn-disabled" type="button" disabled>Gửi yêu cầu</button></td></tr>
+                  <tr><td>Secondary</td><td><button class="btn btn-secondary" type="button">Xem lịch trình</button></td><td><button class="btn btn-secondary preview-hover" type="button">Xem lịch trình</button></td><td><button class="btn btn-secondary preview-focus" type="button">Xem lịch trình</button></td><td><button class="btn btn-secondary" type="button" aria-busy="true"><i data-lucide="loader-circle"></i>Đang tải</button></td><td><button class="btn btn-disabled" type="button" disabled>Xem lịch trình</button></td></tr>
+                  <tr><td>Destructive</td><td><button class="btn btn-danger" type="button">Xóa lựa chọn</button></td><td><button class="btn btn-danger preview-hover" type="button">Xóa lựa chọn</button></td><td><button class="btn btn-danger preview-focus" type="button">Xóa lựa chọn</button></td><td><button class="btn btn-danger" type="button" aria-busy="true"><i data-lucide="loader-circle"></i>Đang xóa</button></td><td><button class="btn btn-disabled" type="button" disabled>Xóa lựa chọn</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted">Một vùng chỉ có một primary action. Destructive không dùng cho luồng marketing thông thường; chỉ xuất hiện khi người dùng thực sự xóa dữ liệu đã lưu và phải có bước xác nhận phù hợp.</p>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h2>Button sizes</h2>
+              <div class="button-row"><button class="btn btn-primary btn-small" type="button">Nhỏ · 38px</button><button class="btn btn-primary" type="button">Mặc định · 46px</button><button class="btn btn-primary btn-large" type="button">CTA lớn · 52px</button></div>
+              <p class="muted">Mặc định dùng 46px. Size nhỏ dành cho toolbar hoặc filter; size lớn chỉ dành cho CTA cuối luồng hoặc hero có đủ không gian.</p>
+            </div>
+            <div class="doc-block">
+              <h2>Content rules</h2>
+              <ul class="rule-list"><li>Dùng động từ rõ: “Gửi yêu cầu”, “Xem lịch trình”, “Xóa bộ lọc”.</li><li>Không dùng “Click here”, “Submit” hoặc CTA mơ hồ.</li><li>Icon đứng một mình có tooltip và accessible name.</li><li>Button giữ ổn định chiều rộng khi chuyển sang loading nếu có thể.</li></ul>
+            </div>
+          </div>
+
+          <div class="section" id="component-navigation">
+            <div class="section-head"><h2>Navigation</h2><p class="section-note">Header thật cần có mega menu, language switcher và CTA rõ. Preview này định nghĩa cảm giác nền.</p></div>
+            <div class="mini-nav">
+              <strong>Realistic Asia</strong>
+              <div class="mini-nav-links"><span>Điểm đến</span><span>Hành trình</span><span>Trải nghiệm</span><span>Blog</span><span>VI / EN</span></div>
+              <a class="btn btn-primary" href="#">Tư vấn</a>
+            </div>
+            <div class="section doc-block">
+              <h3>Breadcrumb</h3>
+              <div class="breadcrumb"><span>Trang chủ</span><span>Điểm đến</span><span>Việt Nam</span></div>
+            </div>
+          </div>
+
+          <div class="section" id="component-content">
+            <div class="section-head"><h2>Destination Cards</h2><p class="section-note">Dùng ảnh rõ địa điểm, overlay chỉ để tăng contrast, không biến ảnh thành nền tối chung chung.</p></div>
+            <div class="grid three">
+              <article class="destination-card"><img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=82" alt="Vịnh biển đá vôi tại Việt Nam"><div class="card-content"><p class="eyebrow">Điểm đến</p><h3>Việt Nam</h3><p>Văn hóa, ẩm thực, đường biển và trải nghiệm bản địa.</p></div></article>
+              <article class="destination-card"><img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=82" alt="Đền chùa tại Thái Lan"><div class="card-content"><p class="eyebrow">Điểm đến</p><h3>Thái Lan</h3><p>Đảo biển, đền chùa, gia đình và luxury nhẹ nhàng.</p></div></article>
+              <article class="destination-card"><img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=82" alt="Đền Angkor tại Campuchia"><div class="card-content"><p class="eyebrow">Điểm đến</p><h3>Campuchia</h3><p>Câu chuyện cổ xưa và nhịp khám phá chậm.</p></div></article>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Tour Card</h2><p class="section-note">Metadata phải giúp scan nhanh: thời lượng, điểm đến, phong cách, loại tour.</p></div>
+            <article class="tour-card">
+              <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=82" alt="Hành trình tại Đông Nam Á">
+              <div class="tour-body">
+                <div class="meta"><span class="badge">12 ngày</span><span class="badge">Việt Nam</span><span class="badge">Tour riêng</span></div>
+                <h3>Hành trình gia đình tại Việt Nam</h3>
+                <p class="muted">Lịch trình riêng kết hợp ẩm thực, văn hóa, thiên nhiên và các trải nghiệm bản địa phù hợp với gia đình.</p>
+                <div class="button-row"><a class="btn btn-primary" href="#">Bắt đầu tư vấn</a><a class="btn btn-secondary" href="#">Xem lịch trình</a></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="section" id="component-forms">
+            <div class="section-head"><h2>Lead Form</h2><p class="section-note">Form cần giống một bước tư vấn, không giống contact form lạnh.</p></div>
+            <form class="doc-block">
+              <div class="form-grid">
+                <label>Điểm đến<select><option>Việt Nam</option><option>Thái Lan</option><option>Campuchia</option><option>Multi-country</option></select></label>
+                <label>Tháng khởi hành<input type="text" value="Tháng 10/2026"></label>
+                <label>Số khách<input type="number" value="2"></label>
+                <label>Phong cách du lịch<select><option>Trải nghiệm bản địa</option><option>Gia đình</option><option>Cao cấp</option><option>Ẩm thực</option></select></label>
+                <label class="full">Ý tưởng hành trình<textarea>Chúng tôi muốn một hành trình riêng có ẩm thực, văn hóa và vài trải nghiệm địa phương yên tĩnh.</textarea></label>
+                <div class="full"><button class="btn btn-primary" type="submit">Gửi yêu cầu tư vấn</button></div>
+              </div>
+            </form>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h2>Field anatomy &amp; states</h2>
+              <div class="field-stack">
+                <label><span class="field-head"><span>Thời gian dự kiến <span class="required" aria-hidden="true">*</span></span><small>Bắt buộc</small></span><input type="text" placeholder="Ví dụ: Tháng 10/2026" aria-describedby="departure-help"><span class="helper-text" id="departure-help">Có thể chọn khoảng thời gian nếu ngày chưa cố định.</span></label>
+                <label>Đã điền<input type="text" value="Tháng 10/2026"></label>
+                <label>Focus preview<input class="preview-focus" type="tel" value="+84 977 860 338"></label>
+                <label>Email có lỗi<input class="field-error" type="email" value="khachhang@" aria-invalid="true" aria-describedby="email-error"><span class="error-text" id="email-error">Email chưa đúng định dạng. Kiểm tra phần sau dấu @.</span></label>
+                <label>Mã yêu cầu hợp lệ<input class="field-success" type="text" value="RA-2026-0451" readonly></label>
+                <label>Thông tin hệ thống<input class="field-readonly" type="text" value="Nguồn: trang Việt Nam" readonly></label>
+              </div>
+            </div>
+            <div class="doc-block">
+              <h2>Selection &amp; numeric controls</h2>
+              <div class="selection-list">
+                <label class="selection-control"><input type="checkbox" checked>Ẩm thực và trải nghiệm địa phương</label>
+                <label class="selection-control"><input type="checkbox">Nghỉ dưỡng biển</label>
+                <label class="selection-control"><input type="radio" name="pace" checked>Nhịp đi thư thả</label>
+                <label class="selection-control"><input type="radio" name="pace">Khám phá nhiều điểm</label>
+              </div>
+              <div class="section-head stepper-row"><div><strong>Số khách</strong><p class="section-note">Nút trừ/cộng có accessible name và không xuống dưới giá trị tối thiểu.</p></div><div class="stepper"><button type="button" aria-label="Giảm số khách"><i data-lucide="minus"></i></button><output aria-live="polite">2</output><button type="button" aria-label="Tăng số khách"><i data-lucide="plus"></i></button></div></div>
+              <label class="selection-control"><input type="checkbox">Tôi đồng ý với chính sách bảo mật và cho phép Realistic Asia liên hệ về yêu cầu này.</label>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Input inventory cho enquiry</h2><p class="section-note">Chỉ triển khai loại control có nhiệm vụ thật trong luồng tư vấn; không thêm input vì bộ UI khác có nó.</p></div>
+            <table class="token-table">
+              <thead><tr><th>Control</th><th>Dữ liệu</th><th>Mobile</th><th>Validation / trợ giúp</th></tr></thead>
+              <tbody>
+                <tr><td>Text / email / tel</td><td>Họ tên, email, điện thoại</td><td><code>autocomplete</code> và <code>inputmode</code> phù hợp</td><td>Lỗi cụ thể, giữ nguyên dữ liệu đã nhập</td></tr>
+                <tr><td>Select / combobox</td><td>Điểm đến, phong cách</td><td>Native select hoặc drawer khi danh sách dài</td><td>Tìm kiếm khi có trên 10 lựa chọn</td></tr>
+                <tr><td>Month / date range</td><td>Thời gian khởi hành</td><td>Không ép chọn ngày chính xác quá sớm</td><td>Cho phép “chưa chắc chắn”</td></tr>
+                <tr><td>Stepper</td><td>Số người lớn, trẻ em</td><td>Tap target tối thiểu 44px</td><td>Min/max rõ, báo giá trị bằng live region</td></tr>
+                <tr><td>Textarea</td><td>Ý tưởng hành trình</td><td>Không chiếm toàn màn hình lúc đầu</td><td>Helper + giới hạn ký tự hợp lý</td></tr>
+                <tr><td>Consent checkbox</td><td>Chấp thuận liên hệ và privacy</td><td>Label bấm được toàn dòng</td><td>Không tick sẵn consent bắt buộc</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h3>Form error state</h3>
+              <label>Email
+                <input class="field-error" type="email" value="khachhang@">
+                <span class="error-text">Vui lòng nhập email hợp lệ để chuyên gia có thể liên hệ.</span>
+              </label>
+            </div>
+            <div class="doc-block">
+              <h3>FAQ accordion visual</h3>
+              <div class="faq-item"><strong>Khi nào nên đặt tour riêng?</strong><p class="muted">Nên gửi yêu cầu trước 2-3 tháng để có thời gian tối ưu lịch trình và dịch vụ.</p></div>
+              <div class="faq-item"><strong>Hành trình có thể thay đổi không?</strong><p class="muted">Có. Lịch trình được thiết kế theo nhu cầu, ngân sách và nhịp đi của từng nhóm khách.</p></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Header &amp; Footer</h2><p class="section-note">Hai vùng toàn site phải có cấu trúc cố định; nội dung menu, văn phòng và liên hệ lấy từ WordPress.</p></div>
+            <div class="system-preview">
+              <div class="header-preview">
+                <strong>Realistic Asia</strong>
+                <nav aria-label="Navigation preview"><span>Điểm đến</span><span>Hành trình</span><span>Phong cách</span><span>Về chúng tôi</span></nav>
+                <div class="header-tools"><button class="icon-button" type="button" aria-label="Tìm kiếm" title="Tìm kiếm"><i data-lucide="search"></i></button><span>VI · EN</span></div>
+              </div>
+              <div class="footer-preview">
+                <div><strong>Realistic Asia</strong><p>Hành trình riêng tại châu Á, được thiết kế bởi chuyên gia địa phương.</p></div>
+                <div><strong>Khám phá</strong><p>Điểm đến</p><p>Hành trình</p><p>Trải nghiệm</p></div>
+                <div><strong>Thông tin</strong><p>Về chúng tôi</p><p>Du lịch có trách nhiệm</p><p>Điều khoản</p></div>
+                <div><strong>Liên hệ</strong><p>enquiry@realisticasia.com</p><p>+84 977 860 338</p><p>Việt Nam · Thái Lan</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Mega menu &amp; overlays</h2><p class="section-note">Overlay chỉ dùng khi cần tập trung hoặc giữ ngữ cảnh. Drawer mobile khóa scroll nền và trả focus về nút mở khi đóng.</p></div>
+            <div class="mega-preview">
+              <div><h3>Khám phá châu Á</h3><p>Đi từ mong muốn của khách tới điểm đến phù hợp, không trình bày menu như một danh sách URL dài.</p><button class="btn btn-ghost" type="button">Xem tất cả điểm đến <i data-lucide="arrow-right"></i></button></div>
+              <div><strong>Đông Nam Á</strong><p>Việt Nam</p><p>Thái Lan</p><p>Campuchia</p><p>Lào</p></div>
+              <div><strong>Đông Á &amp; Nam Á</strong><p>Nhật Bản</p><p>Hàn Quốc</p><p>Sri Lanka</p><p>Bhutan</p></div>
+            </div>
+            <div class="overlay-grid overlay-grid-spaced">
+              <div class="search-overlay"><label>Tìm hành trình, điểm đến hoặc cảm hứng<input type="search" placeholder="Ví dụ: hành trình gia đình tại Việt Nam"></label><p>Gợi ý theo nhóm: Điểm đến · Hành trình · Bài viết. Nhấn Esc để đóng.</p></div>
+              <aside class="drawer-preview" aria-label="Minh họa menu mobile"><div class="section-head"><strong>Menu</strong><button class="icon-button" type="button" aria-label="Đóng menu" title="Đóng menu"><i data-lucide="x"></i></button></div><nav aria-label="Điều hướng mobile mẫu"><a href="#">Điểm đến</a><a href="#">Hành trình</a><a href="#">Trải nghiệm</a><a href="#">Về chúng tôi</a></nav><div class="button-row drawer-actions"><button class="btn btn-primary" type="button">Thiết kế hành trình</button></div></aside>
+            </div>
+          </div>
+
+          <div class="section">
+            <table class="token-table">
+              <thead><tr><th>Navigation state</th><th>Desktop</th><th>Mobile</th><th>Accessibility</th></tr></thead>
+              <tbody>
+                <tr><td>Default / current</td><td>Current page có text và marker rõ</td><td>Mục hiện tại vẫn nhận biết trong drawer</td><td><code>aria-current="page"</code></td></tr>
+                <tr><td>Mega menu open</td><td>Mở dưới trigger, không che trigger</td><td>Chuyển thành drill-down hoặc accordion</td><td><code>aria-expanded</code>, Esc đóng, quản lý focus</td></tr>
+                <tr><td>Sticky header</td><td>Thu gọn nhẹ, không đổi thứ tự CTA</td><td>Giữ logo, menu và CTA thiết yếu</td><td>Không gây layout shift</td></tr>
+                <tr><td>Language switcher</td><td>Hiển thị VI / EN và ngôn ngữ hiện tại</td><td>Đặt cuối drawer</td><td>Ẩn liên kết tới bản dịch chưa publish</td></tr>
+                <tr><td>Search overlay</td><td>Focus vào ô tìm kiếm khi mở</td><td>Full-width, nút đóng trong thumb zone</td><td>Dialog label, Esc, focus trap phù hợp</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Search, Filter &amp; Pagination</h2><p class="section-note">Bộ lọc ưu tiên ba tiêu chí có giá trị nhất; trên mobile mở trong drawer và luôn có nút xóa lọc.</p></div>
+            <div class="filter-bar">
+              <label>Tìm hành trình<input type="search" placeholder="Tên hành trình hoặc điểm đến"></label>
+              <label>Điểm đến<select><option>Tất cả điểm đến</option><option>Việt Nam</option><option>Thái Lan</option></select></label>
+              <label>Thời lượng<select><option>Mọi thời lượng</option><option>Dưới 7 ngày</option><option>8-14 ngày</option></select></label>
+              <button class="btn btn-primary" type="button">Xem kết quả</button>
+            </div>
+            <div class="section-head pagination-row"><p class="section-note">Hiển thị 12 trong 36 hành trình</p><nav class="pagination" aria-label="Pagination preview"><span class="page-button current">1</span><span class="page-button">2</span><span class="page-button">3</span><span class="page-button">→</span></nav></div>
+          </div>
+
+          <div class="section" id="component-feedback">
+            <div class="section-head"><h2>Feedback &amp; system states</h2><p class="section-note">Phản hồi phải nói điều gì xảy ra, người dùng cần làm gì tiếp theo và không làm mất dữ liệu đã nhập.</p></div>
+            <div class="notice-stack">
+              <div class="notice success" role="status"><i data-lucide="circle-check"></i><div><strong>Đã gửi yêu cầu</strong>Chuyên gia sẽ liên hệ trong vòng một ngày làm việc.</div></div>
+              <div class="notice warning" role="status"><i data-lucide="triangle-alert"></i><div><strong>Thông tin chưa hoàn tất</strong>Chọn tháng dự kiến khởi hành hoặc đánh dấu “chưa chắc chắn”.</div></div>
+              <div class="notice error" role="alert"><i data-lucide="circle-alert"></i><div><strong>Chưa thể gửi yêu cầu</strong>Kết nối bị gián đoạn. Nội dung vẫn được giữ lại; hãy thử gửi lại.</div><button class="btn btn-secondary btn-small" type="button">Thử lại</button></div>
+            </div>
+          </div>
+
+          <div class="section feedback-grid">
+            <div class="doc-block">
+              <h2>Loading</h2><div class="skeleton" role="status" aria-label="Đang tải danh sách hành trình"><span></span><span></span><span></span></div><p class="muted">Skeleton giữ đúng kích thước card để tránh layout shift. Với screen reader, dùng một thông báo trạng thái duy nhất.</p>
+            </div>
+            <div class="doc-block">
+              <div class="empty-state"><i data-lucide="search-x"></i><h2>Không có kết quả phù hợp</h2><p>Thử bỏ bộ lọc “Trên 14 ngày” hoặc cho chúng tôi biết mong muốn của bạn.</p><div class="button-row"><button class="btn btn-secondary" type="button">Xóa bộ lọc</button></div></div>
+            </div>
+            <div class="doc-block"><div class="empty-state"><i data-lucide="image-off"></i><h2>Ảnh đang được cập nhật</h2><p>Dùng ảnh fallback của điểm đến và giữ nguyên tỷ lệ media; không để khung xám hoặc làm card thay đổi chiều cao.</p></div></div>
+          </div>
+
+          <div class="section" id="component-contract">
+            <div class="section-head"><h2>Component delivery contract</h2><p class="section-note">Bảng này là checklist bàn giao từ guideline sang PHP template part, CSS và cấu hình WordPress.</p></div>
+            <table class="token-table wp-contract">
+              <thead><tr><th>Component</th><th>Anatomy / variants</th><th>Data source WordPress</th><th>States &amp; responsive</th><th>Accessibility / QA</th></tr></thead>
+              <tbody>
+                <tr><td>Destination card</td><td>Image, type, title, intro; image/text variants</td><td>CPT Destination: title, featured image, short intro, permalink</td><td>Hover, missing image, long title; 3→2→1 columns</td><td>Alt text, linked-card focus, title không bị cắt giữa từ</td></tr>
+                <tr><td>Tour card</td><td>Image, title, duration, destination, style, CTA</td><td>CPT Tour + destination/style relationships</td><td>No duration, long title, loading; horizontal→vertical</td><td>Một link chính, metadata đọc đúng thứ tự</td></tr>
+                <tr><td>Lead form</td><td>Identity, trip intent, travelers, consent, submit</td><td>Form plugin + hidden source URL and content IDs</td><td>Focus, error, loading, offline/retry, success</td><td>Labels, error summary, preserve input, chống submit lặp</td></tr>
+                <tr><td>FAQ</td><td>Question trigger + answer panel</td><td>FAQ entity hoặc nhóm lặp lại (custom meta box)</td><td>Collapsed, expanded, long answer</td><td>Button thật, <code>aria-expanded</code>, keyboard focus</td></tr>
+                <tr><td>Header / mega menu</td><td>Logo, nav, search, language, CTA</td><td>WP menus + options + Polylang language data</td><td>Sticky, open, drawer, missing translation</td><td>Current page, Esc, focus return, 44px targets</td></tr>
+                <tr><td>Filter/search</td><td>Query, selects, active chips, count, reset</td><td><code>WP_Query</code> + taxonomy terms + URL parameters</td><td>Loading, active, no result, error; mobile drawer</td><td>URL giữ state, result count live region, clear all</td></tr>
+                <tr><td>Gallery/lightbox</td><td>Lead image, thumbnails, caption, credit</td><td>Nhóm lặp lại gallery + attachment metadata</td><td>Missing image, loading, portrait/landscape mix</td><td>Dialog semantics, Esc, focus trap, meaningful alt</td></tr>
+                <tr><td>System notice</td><td>Icon, title, message, optional recovery action</td><td>Form/API response hoặc session state</td><td>Success, warning, error, dismissible</td><td><code>role=status</code>/<code>alert</code>; không chỉ dựa vào màu</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="doc-block">
+            <h2>CTA là component nhận tham số</h2>
+            <p>Vùng CTA không hard-code một nút cụ thể. Nó nhận danh sách hành động và tự bố cục. Lý do: v1.0 chỉ có hành động tư vấn, v2.0 sẽ thêm đặt cọc giữ chỗ. Nếu hard-code, việc thêm hành động sau này phải sửa mọi template có CTA.</p>
+            <table class="spec-table">
+              <thead><tr><th>Tham số</th><th>Kiểu</th><th>Ghi chú</th></tr></thead>
+              <tbody>
+                <tr><td><code>actions</code></td><td>Mảng có thứ tự</td><td>Tối đa 2 hành động hiển thị. Phần tử đầu là primary.</td></tr>
+                <tr><td><code>variant</code></td><td>inline / band / sticky</td><td>Sticky chỉ dùng trên mobile ở trang chi tiết.</td></tr>
+                <tr><td><code>context</code></td><td>Chuỗi</td><td>Dùng cho tracking chuyển đổi, không hiển thị.</td></tr>
+              </tbody>
+            </table>
+            <h3>Quy tắc bố cục</h3>
+            <ul>
+              <li>Một hành động: nút primary chiếm toàn chiều rộng khả dụng trên mobile.</li>
+              <li>Hai hành động: primary trước, secondary sau. Trên mobile xếp dọc, primary ở trên.</li>
+              <li>Không bao giờ hiển thị quá hai hành động. Hành động thứ ba là dấu hiệu của vấn đề thông tin kiến trúc.</li>
+              <li>Khoảng cách chạm tối thiểu 44px cho mọi hành động ở mọi biến thể.</li>
+            </ul>
+            <p class="note">v1.0 luôn truyền một hành động: <em>Thiết kế hành trình</em>. Biến thể hai hành động được đặc tả sẵn nhưng chưa dùng.</p>
+          </div>
+
+          <div class="doc-block">
+            <h2>Trạng thái rỗng của đánh giá</h2>
+            <p>Đã kiểm tra nguồn dữ liệu ngày 02/09/2026: <strong>không có đánh giá nào tồn tại</strong>. 0/30 tour có <code>review_count</code> khác 0, và mọi endpoint đánh giá đều trả 404. Review CPT sẽ ra mắt rỗng.</p>
+            <p><code>PRODUCT.md</code> cấm bịa đặt lời chứng thực, xếp hạng và số liệu. Vì vậy trạng thái rỗng phải trung thực, không được gợi ý rằng đánh giá tồn tại.</p>
+            <h3>Bắt buộc</h3>
+            <ul>
+              <li>Không hiển thị sao rỗng, sao xám hay bất kỳ hình sao nào khi chưa có đánh giá.</li>
+              <li>Không hiển thị badge &ldquo;0 đánh giá&rdquo; hoặc &ldquo;0.0&rdquo; trông giống một xếp hạng.</li>
+              <li><strong>Không phát ra schema <code>AggregateRating</code></strong> khi không có đánh giá thật. Đây là vi phạm structured data và có nguy cơ bị Google phạt thủ công.</li>
+              <li>Khi rỗng, ẩn hoàn toàn khối đánh giá thay vì hiển thị khung trống.</li>
+              <li>Thay thế bằng tín hiệu tin cậy có thật: kinh nghiệm địa phương, chứng nhận, dự án du lịch có trách nhiệm.</li>
+            </ul>
+            <p class="note">Nếu sau này thu thập được đánh giá thật, khối này hiện lại và schema được bật cùng lúc.</p>
+          </div>
+
+          <div class="doc-block">
+            <h2>Nhóm lặp lại trong trang quản trị</h2>
+            <p>Dự án không dùng ACF Pro. Lớp field do theme tự code. Thay vì viết một giao diện riêng cho từng loại nội dung, xây <strong>một</strong> component nhóm lặp lại và tái sử dụng cho tất cả.</p>
+            <p>Bốn thứ sau cùng một hình dạng — danh sách bản ghi có thứ tự: hành trình theo ngày, điểm nhấn, mục bao gồm/không bao gồm, và gallery.</p>
+            <h3>Yêu cầu giao diện quản trị</h3>
+            <ul>
+              <li>Mỗi hàng thu gọn được, hiển thị tiêu đề khi thu gọn để duyệt nhanh 6-14 ngày hành trình.</li>
+              <li>Kéo thả để đổi thứ tự, kèm nút lên/xuống cho người dùng bàn phím.</li>
+              <li>Nút thêm ở cuối danh sách, nút xóa trên từng hàng có xác nhận.</li>
+              <li>Đánh số hàng tự động, không lưu vào dữ liệu.</li>
+              <li>Hoạt động được khi JavaScript lỗi: các hàng vẫn sửa và lưu được, chỉ mất kéo thả.</li>
+            </ul>
+            <h3>Ràng buộc khả dụng</h3>
+            <ul>
+              <li>Mỗi trường có <code>&lt;label&gt;</code> thật, không dùng placeholder thay label.</li>
+              <li>Nút kéo thả có nhãn văn bản cho screen reader, không chỉ icon.</li>
+              <li>Thứ tự tab đi đúng theo thứ tự hiển thị của hàng.</li>
+              <li>Thông báo khi thêm/xóa hàng qua <code>role="status"</code>.</li>
+            </ul>
+            <p class="note">Team nội dung dùng giao diện này hàng ngày trên 234 tour. Đây không phải màn hình phụ — chất lượng của nó quyết định chi phí vận hành lâu dài.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-templates" role="tabpanel" data-panel="templates">
+          <header class="page-head">
+            <p class="eyebrow">07 / Templates</p>
+            <h1>Mỗi template có cấu trúc rõ trước khi code.</h1>
+            <p class="lead">Các trang không nên được dựng thủ công từng cái. Template nhận dữ liệu từ CPT, taxonomy, custom field và tự hiển thị đúng hệ thống.</p>
+          </header>
+
+          <div class="grid two">
+            <div class="doc-block">
+              <h2>Trang chủ</h2>
+              <div class="template-flow">
+                <div class="flow-step"><div><strong>Hero</strong><p>Ảnh/video thật, headline tiếng Việt, CTA thiết kế hành trình.</p></div></div>
+                <div class="flow-step"><div><strong>Proof</strong><p>Review, kinh nghiệm, local experts, hỗ trợ 24/7.</p></div></div>
+                <div class="flow-step"><div><strong>Destinations</strong><p>Các điểm đến chính và tour liên quan.</p></div></div>
+                <div class="flow-step"><div><strong>Final CTA</strong><p>Gửi yêu cầu tư vấn hoặc chat WhatsApp.</p></div></div>
+              </div>
+            </div>
+            <div class="doc-block">
+              <h2>Tour detail</h2>
+              <div class="template-flow">
+                <div class="flow-step"><div><strong>Hero</strong><p>Tên hành trình, ảnh, duration, destination, style.</p></div></div>
+                <div class="flow-step"><div><strong>Itinerary</strong><p>Lịch trình từng ngày từ nhóm lặp lại (custom meta box).</p></div></div>
+                <div class="flow-step"><div><strong>Related</strong><p>Trải nghiệm và tour liên quan.</p></div></div>
+                <div class="flow-step"><div><strong>Sticky CTA</strong><p>Form hoặc nút tư vấn luôn dễ tiếp cận.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section grid three">
+            <div class="doc-block"><h3>Destination</h3><p class="muted">Overview, best time, top places, suggested tours, experiences, FAQ.</p></div>
+            <div class="doc-block"><h3>Experience</h3><p class="muted">Local story, host, gallery, related tours, CTA.</p></div>
+            <div class="doc-block"><h3>Blog</h3><p class="muted">SEO title, intro, TOC nếu dài, related destination/tour, FAQ.</p></div>
+          </div>
+
+          <div class="section">
+            <table class="token-table">
+              <thead><tr><th>Template</th><th>Sections bắt buộc</th><th>Sections tùy chọn</th><th>SEO note</th></tr></thead>
+              <tbody>
+                <tr><td>Home</td><td>Hero, proof, destinations, travel styles, CTA.</td><td>Reviews, responsible travel, blog highlights.</td><td>H1 nói rõ offer chính bằng tiếng Việt.</td></tr>
+                <tr><td>Destination detail</td><td>Hero, overview, best time, places, tours, FAQ, CTA.</td><td>Map, travel tips, reviews.</td><td>Internal link tới tour và blog liên quan.</td></tr>
+                <tr><td>Tour detail</td><td>Hero, highlights, itinerary, inclusions, FAQ, enquiry CTA.</td><td>Map, gallery, hotel notes, expert note.</td><td>Có schema Product/Trip phù hợp nếu triển khai.</td></tr>
+                <tr><td>Experience detail</td><td>Hero, story, what happens, location, related tours, CTA.</td><td>Host profile, gallery, sustainability note.</td><td>Liên kết ngược về destination và tour.</td></tr>
+                <tr><td>Blog detail</td><td>Hero/title, intro, content, related posts, CTA.</td><td>TOC, author box, FAQ.</td><td>Article schema, meta description riêng.</td></tr>
+                <tr><td>About / Team</td><td>Brand story, values, local team, offices, trust proof, CTA.</td><td>Timeline, certifications, partners.</td><td>Organization và Person data nhất quán.</td></tr>
+                <tr><td>Contact / Enquiry</td><td>Contact routes, offices, lead form, response promise.</td><td>Map, WhatsApp, emergency contact note.</td><td>Không index trang cảm ơn; chống spam form.</td></tr>
+                <tr><td>Search results</td><td>Search field, result count, grouped results, pagination.</td><td>Suggested destinations, popular articles.</td><td>Trang tìm kiếm nội bộ đặt noindex.</td></tr>
+                <tr><td>404</td><td>Thông báo rõ, search, primary navigation, CTA tư vấn.</td><td>Popular destinations.</td><td>Trả đúng HTTP 404, không redirect về home.</td></tr>
+                <tr><td>Legal</td><td>Title, updated date, readable content, anchor navigation.</td><td>Download/print.</td><td>Canonical riêng, không dùng layout bán hàng.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h3>Archive/listing rules</h3>
+              <ul class="rule-list">
+                <li>Filter không được chiếm quá nhiều chiều cao ở mobile.</li>
+                <li>Card grid phải có ảnh cùng tỉ lệ để tránh layout lộn xộn.</li>
+                <li>Khi không có kết quả, hiển thị CTA tư vấn thay vì trang trống.</li>
+              </ul>
+            </div>
+            <div class="doc-block">
+              <h3>Detail page rules</h3>
+              <ul class="rule-list">
+                <li>Nội dung chính có chiều rộng đọc thoải mái, không full width.</li>
+                <li>CTA tư vấn xuất hiện sau intro, giữa trang và cuối trang.</li>
+                <li>Related content lấy tự động theo taxonomy/relationship.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section doc-block">
+            <h3>Trạng thái template bắt buộc</h3>
+            <div class="spec-grid">
+              <div class="spec"><small>Default</small><strong>Dữ liệu đầy đủ</strong><p>Dùng làm mẫu duyệt chính.</p></div>
+              <div class="spec"><small>Minimum</small><strong>Chỉ field bắt buộc</strong><p>Trang vẫn liền mạch khi thiếu block tùy chọn.</p></div>
+              <div class="spec"><small>Long content</small><strong>Tiêu đề &amp; nội dung dài</strong><p>Không tràn, không đổi chiều cao bất thường.</p></div>
+              <div class="spec"><small>Empty/error</small><strong>Không có dữ liệu</strong><p>Có fallback, đường thoát và CTA phù hợp.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-copy" role="tabpanel" data-panel="copy">
+          <header class="page-head">
+            <p class="eyebrow">08 / Nội dung tiếng Việt</p>
+            <h1>Chốt thuật ngữ để giao diện và content không lệch nhau.</h1>
+            <p class="lead">Vì build tiếng Việt trước, cần thống nhất cách gọi trong menu, CTA, form, card và template.</p>
+          </header>
+
+          <table class="token-table copy-table">
+            <thead><tr><th>Khái niệm</th><th>Nên dùng</th><th>Tránh dùng</th></tr></thead>
+            <tbody>
+              <tr><td>Tour</td><td>Hành trình, tour riêng</td><td>Gói tour giá rẻ, combo tour</td></tr>
+              <tr><td>Tailor-made</td><td>Thiết kế riêng, cá nhân hóa</td><td>May đo nếu ngữ cảnh nghe cứng</td></tr>
+              <tr><td>Enquiry</td><td>Yêu cầu tư vấn, gửi yêu cầu tư vấn</td><td>Đặt ngay, mua ngay</td></tr>
+              <tr><td>Destination</td><td>Điểm đến</td><td>Địa điểm hot</td></tr>
+              <tr><td>Experience</td><td>Trải nghiệm</td><td>Hoạt động vui chơi nếu không đúng tone</td></tr>
+              <tr><td>Travel Style</td><td>Phong cách du lịch</td><td>Danh mục tour nếu muốn giữ cảm giác premium</td></tr>
+            </tbody>
+          </table>
+
+          <div class="section grid two">
+            <div class="doc-block"><h2>CTA chính</h2><ul class="rule-list"><li>Thiết kế hành trình</li><li>Gửi yêu cầu tư vấn</li><li>Trao đổi với chuyên gia</li></ul></div>
+            <div class="doc-block"><h2>CTA phụ</h2><ul class="rule-list"><li>Khám phá điểm đến</li><li>Xem lịch trình</li><li>Xem trải nghiệm</li></ul></div>
+          </div>
+
+          <div class="section">
+            <table class="token-table">
+              <thead><tr><th>Vị trí</th><th>Độ dài nên dùng</th><th>Ví dụ tốt</th><th>Ghi chú</th></tr></thead>
+              <tbody>
+                <tr><td>Hero H1</td><td>6-14 từ</td><td>Khám phá Việt Nam theo cách của riêng bạn</td><td>Không nhồi keyword quá lộ.</td></tr>
+                <tr><td>Section intro</td><td>1-2 câu</td><td>Những hành trình riêng được thiết kế quanh sở thích, nhịp đi và ngân sách của bạn.</td><td>Giúp người đọc hiểu ngay section.</td></tr>
+                <tr><td>Card title</td><td>3-8 từ</td><td>Hành trình gia đình tại Việt Nam</td><td>Tránh quá dài trên mobile.</td></tr>
+                <tr><td>Form helper</td><td>1 câu ngắn</td><td>Chia sẻ mong muốn, chúng tôi sẽ gợi ý lịch trình phù hợp.</td><td>Tạo cảm giác được tư vấn.</td></tr>
+                <tr><td>Error message</td><td>Rõ, lịch sự</td><td>Vui lòng nhập số điện thoại để chuyên gia có thể liên hệ.</td><td>Không dùng giọng trách người dùng.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section alert">
+            Quy tắc tiếng Việt: ưu tiên "bạn" khi nói trực tiếp với du khách, dùng "du khách/khách hàng" trong nội dung mô tả chung, tránh giọng bán hàng quá mạnh.
+          </div>
+        </section>
+
+        <section class="panel" id="panel-motion" role="tabpanel" data-panel="motion">
+          <header class="page-head">
+            <p class="eyebrow">09 / Tương tác</p>
+            <h1>Chuyển động ít, chậm và có mục đích.</h1>
+            <p class="lead">Motion nên giúp người dùng hiểu trạng thái và cảm nhận sự cao cấp, không tạo nhiễu.</p>
+          </header>
+
+          <div class="grid three">
+            <div class="doc-block"><h2>Hero</h2><p class="muted">Fade-up nhẹ cho headline, CTA xuất hiện sau copy. Không dùng chuyển động phức tạp ở trên fold.</p></div>
+            <div class="doc-block"><h2>Cards</h2><p class="muted">Hover zoom ảnh rất nhẹ, không làm layout shift, không đổi chiều cao card.</p></div>
+            <div class="doc-block"><h2>Forms</h2><p class="muted">Focus state rõ, loading state khi submit, error message đặt gần field.</p></div>
+          </div>
+
+          <div class="section doc-block">
+            <h3>Responsive interaction</h3>
+            <ul class="rule-list">
+              <li>Mobile menu dùng drawer đơn giản, tap target tối thiểu 44px.</li>
+              <li>Tour detail có bottom sticky CTA trên mobile nếu không che nội dung.</li>
+              <li>FAQ accordion mở mượt, có trạng thái keyboard focus.</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <table class="token-table">
+              <thead><tr><th>Tương tác</th><th>Thời lượng</th><th>Easing</th><th>Điều kiện</th></tr></thead>
+              <tbody>
+                <tr><td>Button hover</td><td>160-200ms</td><td>ease-out</td><td>Không làm dịch layout xung quanh.</td></tr>
+                <tr><td>Image hover</td><td>450-600ms</td><td>ease</td><td>Zoom tối đa 1.04-1.06.</td></tr>
+                <tr><td>Accordion</td><td>220-280ms</td><td>ease</td><td>Đóng/mở rõ, keyboard accessible.</td></tr>
+                <tr><td>Mobile drawer</td><td>240-320ms</td><td>ease-out</td><td>Lock scroll nền khi mở.</td></tr>
+                <tr><td>Form submit</td><td>Ngay lập tức</td><td>N/A</td><td>Button loading và chống submit lặp.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-qa" role="tabpanel" data-panel="qa">
+          <header class="page-head">
+            <p class="eyebrow">10 / SEO &amp; QA</p>
+            <h1>Guideline phải giúp code đúng ngay từ đầu.</h1>
+            <p class="lead">Mỗi template cần đạt các điều kiện cơ bản về SEO, accessibility, performance và multilingual readiness trước khi coi là hoàn thành.</p>
+          </header>
+
+          <div class="grid two">
+            <div class="doc-block">
+              <h2>SEO checklist</h2>
+              <ul class="rule-list">
+                <li>Mỗi page có đúng một H1.</li>
+                <li>Có breadcrumb trên trang detail/listing quan trọng.</li>
+                <li>Có intro gần đầu trang để hỗ trợ SEO và người đọc.</li>
+                <li>Có FAQ khi phù hợp và schema tương ứng.</li>
+                <li>Có related tour, related destination hoặc related blog.</li>
+              </ul>
+            </div>
+            <div class="doc-block">
+              <h2>Code QA</h2>
+              <ul class="rule-list">
+                <li>Dynamic output phải được escape đúng.</li>
+                <li>Ảnh dùng WordPress responsive image functions.</li>
+                <li>Theme strings dùng translation functions.</li>
+                <li>Không hard-code content động trong template.</li>
+                <li>Kiểm tra mobile, focus state, alt text và contrast.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="doc-block">
+              <h2>Skip to content</h2>
+              <p>Mọi trang có link bỏ qua điều hướng, đặt là phần tử focus được đầu tiên trong <code>&lt;body&gt;</code>. Yêu cầu WCAG 2.4.1. Với mega menu nhiều cấp, người dùng bàn phím phải tab qua hàng chục link trước khi tới nội dung nếu thiếu nó.</p>
+              <ul>
+                <li>Ẩn khỏi tầm nhìn cho tới khi nhận focus, không dùng <code>display:none</code>.</li>
+                <li>Khi focus, hiện rõ ở góc trên bên trái với nền đặc và viền tương phản.</li>
+                <li>Trỏ tới <code>#main</code>, và <code>&lt;main id="main" tabindex="-1"&gt;</code> để focus thật sự chuyển.</li>
+                <li>Nhãn tiếng Việt: &ldquo;Chuyển tới nội dung chính&rdquo;.</li>
+              </ul>
+            </div>
+
+            <div class="doc-block">
+              <h2>Print stylesheet cho trang tour</h2>
+              <p>Khách du lịch in hành trình mang theo. Đây là hành vi thật với loại nội dung này, không phải trường hợp hiếm. Không có print stylesheet, bản in sẽ có cả mega menu, sticky CTA và footer.</p>
+              <h3>Ẩn khi in</h3>
+              <ul>
+                <li>Header, mega menu, search overlay, language switcher.</li>
+                <li>Sticky CTA, form tư vấn, nút chia sẻ.</li>
+                <li>Footer điều hướng, khối related, breadcrumb.</li>
+              </ul>
+              <h3>Giữ và điều chỉnh</h3>
+              <ul>
+                <li>Tên tour, thời lượng, danh sách thành phố, toàn bộ hành trình theo ngày.</li>
+                <li>Mục bao gồm và không bao gồm.</li>
+                <li>Thông tin liên hệ, hiển thị dạng văn bản đầy đủ.</li>
+                <li>Chuyển nền tối sang nền trắng, chữ sang đen. Mực in đắt và bản in cần đọc được.</li>
+                <li>Ảnh hero giữ một ảnh, bỏ gallery.</li>
+                <li>URL của link nội dung hiện sau nhãn qua <code>content: " (" attr(href) ")"</code>.</li>
+                <li>Tránh ngắt trang giữa một ngày hành trình: <code>break-inside: avoid</code>.</li>
+              </ul>
+            </div>
+
+            <div class="doc-block">
+              <h2>Độ dài chuỗi hai ngôn ngữ</h2>
+              <p><code>PRODUCT.md</code> yêu cầu component chịu được cả tiếng Việt và tiếng Anh mà không vỡ. Tiếng Anh trong lĩnh vực du lịch thường dài hơn tiếng Việt khoảng 15-20% ở nhãn nút và tiêu đề card.</p>
+              <table class="spec-table">
+                <thead><tr><th>Thành phần</th><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Ràng buộc</th></tr></thead>
+                <tbody>
+                  <tr><td>CTA chính</td><td>Thiết kế hành trình</td><td>Design your journey</td><td>Nút không xuống dòng ở 360px</td></tr>
+                  <tr><td>CTA phụ</td><td>Gửi yêu cầu tư vấn</td><td>Request a consultation</td><td>Không cắt chữ, không ellipsis</td></tr>
+                  <tr><td>Nhãn filter</td><td>Phong cách du lịch</td><td>Travel style</td><td>Chip giữ một dòng</td></tr>
+                  <tr><td>Tiêu đề card tour</td><td>Hành trình gia đình tại Việt Nam</td><td>Family journey through Vietnam</td><td>Tối đa 2 dòng, cao bằng nhau trong grid</td></tr>
+                  <tr><td>Nhãn form</td><td>Số người tham gia dự kiến</td><td>Estimated number of travellers</td><td>Không đè lên input</td></tr>
+                </tbody>
+              </table>
+              <p class="note">Kiểm tra mọi component với chuỗi tiếng Anh dài nhất trước khi coi là xong. Tiếng Việt có dấu cũng làm tăng chiều cao dòng — kiểm tra cả hai.</p>
+            </div>
+
+            <div class="doc-block">
+              <h2>Dark mode: quyết định không làm</h2>
+              <p>Hệ màu ivory/forest là một hệ sáng có chủ đích. Bảng màu, quy tắc lớp phủ ảnh và tỉ lệ bề mặt đều xây quanh nền giấy ấm.</p>
+              <p><strong>v1.0 không hỗ trợ dark mode.</strong> Đây là quyết định có chủ đích, không phải thiếu sót. Thêm dark mode nghĩa là nhân đôi công QA tương phản, làm lại quy tắc lớp phủ ảnh, và kiểm tra lại mọi component ở hai chế độ.</p>
+              <p>Hệ quả bắt buộc: khai báo <code>color-scheme: light</code> ở <code>:root</code> để trình duyệt không tự đảo màu form control. Không khai báo thì input, select và scrollbar sẽ bị hệ điều hành ép sang tối trong khi trang vẫn sáng.</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <table class="token-table">
+              <thead><tr><th>Kiểm tra</th><th>Tiêu chuẩn đạt</th><th>Ai chịu trách nhiệm</th></tr></thead>
+              <tbody>
+                <tr><td>Responsive</td><td>Không overlap text, không vỡ grid ở 360/768/1024/1440px.</td><td>Frontend dev</td></tr>
+                <tr><td>Accessibility</td><td>Label thật, focus state, alt text, contrast đủ đọc.</td><td>Frontend dev + content</td></tr>
+                <tr><td>Performance</td><td>Ảnh responsive, lazy-load phần dưới fold, CSS/JS gọn.</td><td>Frontend dev</td></tr>
+                <tr><td>Multilingual</td><td>Theme strings translatable, slug và SEO fields chuẩn bị cho English.</td><td>Dev + content</td></tr>
+                <tr><td>CMS editing</td><td>Content team sửa được nội dung chính không chạm code.</td><td>Dev + admin reviewer</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section doc-block dark">
+            <h2>Definition of done</h2>
+            <p>Một component hoặc template chỉ được coi là xong khi có preview, có data source rõ, có responsive behavior, có state lỗi/trống nếu liên quan, và không phụ thuộc vào nội dung hard-code.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-media" role="tabpanel" data-panel="media">
+          <header class="page-head">
+            <p class="eyebrow">11 / Ảnh &amp; icons</p>
+            <h1>Tài sản hình ảnh phải kể đúng câu chuyện và crop được ở mọi màn hình.</h1>
+            <p class="lead">Ảnh là thành phần nhận diện chính của website du lịch. Guideline này chốt tỉ lệ, tiêu chí chọn, cách crop, alt text và ngôn ngữ icon trước khi nhập media vào WordPress.</p>
+          </header>
+
+          <div class="section">
+            <div class="section-head"><h2>Tỉ lệ ảnh chuẩn</h2><p class="section-note">Luôn lưu ảnh gốc đủ rộng; giao diện tạo crop theo ngữ cảnh bằng WordPress image sizes.</p></div>
+            <div class="media-ratios">
+              <figure class="ratio-sample"><div class="ratio-frame hero"><img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=82" alt="Vịnh biển đá vôi nhìn từ trên cao"></div><figcaption>Hero 16:7 · tối thiểu 1920×840</figcaption></figure>
+              <figure class="ratio-sample"><div class="ratio-frame card"><img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=700&q=82" alt="Đền chùa tại Thái Lan"></div><figcaption>Card 4:3 · tối thiểu 960×720</figcaption></figure>
+              <figure class="ratio-sample"><div class="ratio-frame portrait"><img src="https://images.unsplash.com/photo-1552550049-db097c9480d1?auto=format&fit=crop&w=600&q=82" alt="Người dân địa phương tại châu Á"></div><figcaption>Portrait 3:4 · tối thiểu 720×960</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h3>Tiêu chí chọn ảnh</h3>
+              <ul class="rule-list">
+                <li>Chủ thể và địa điểm phải nhận diện được; ưu tiên khoảnh khắc thật hơn ảnh tạo dáng.</li>
+                <li>Hero cần một vùng tương phản ổn định để đặt chữ nhưng vẫn nhìn rõ cảnh chính.</li>
+                <li>Mỗi destination có bộ ảnh đa dạng: phong cảnh, con người, văn hóa, ẩm thực và chỗ ở.</li>
+                <li>Không dùng ảnh có watermark, logo bên thứ ba hoặc quyền sử dụng không rõ.</li>
+              </ul>
+            </div>
+            <div class="doc-block">
+              <h3>Crop &amp; xử lý</h3>
+              <ul class="rule-list">
+                <li>Dùng focal point để giữ mặt người và điểm nhận diện khi chuyển desktop sang mobile.</li>
+                <li>Không phủ lớp màu tối quá 45%; nếu chữ vẫn khó đọc, đổi ảnh hoặc đổi vị trí chữ.</li>
+                <li>Không kéo giãn ảnh. Không upscale ảnh nhỏ trong CMS.</li>
+                <li>Ảnh nội dung xuất WebP/AVIF khi hạ tầng hỗ trợ; giữ JPEG làm fallback phù hợp.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Gallery pattern</h2><p class="section-note">Ảnh đầu là câu chuyện chính. Nút “Xem tất cả ảnh” mở lightbox, hỗ trợ bàn phím và chú thích.</p></div>
+            <div class="gallery-preview">
+              <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1000&q=82" alt="Vịnh Hạ Long với thuyền giữa các đảo đá">
+              <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=600&q=82" alt="Kiến trúc chùa tại Đông Nam Á">
+              <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=600&q=82" alt="Thành phố Bangkok nhìn từ trên cao">
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Iconography</h2><p class="section-note">Bộ 42 icon lõi dùng Lucide; tên dưới mỗi icon chính là tên kỹ thuật để import khi code theme.</p></div>
+
+            <div class="icon-category">
+              <div class="icon-category-head"><h3>Điều hướng &amp; khám phá</h3><p>Header, menu, breadcrumb, liên kết và tìm kiếm.</p></div>
+              <div class="icon-grid" role="group" aria-label="Icon điều hướng">
+                <div class="icon-sample" title="Tìm kiếm"><i data-lucide="search"></i><small>search</small></div>
+                <div class="icon-sample" title="Mở menu"><i data-lucide="menu"></i><small>menu</small></div>
+                <div class="icon-sample" title="Đóng"><i data-lucide="x"></i><small>x</small></div>
+                <div class="icon-sample" title="Mở danh sách"><i data-lucide="chevron-down"></i><small>chevron-down</small></div>
+                <div class="icon-sample" title="Đi tiếp"><i data-lucide="arrow-right"></i><small>arrow-right</small></div>
+                <div class="icon-sample" title="Quay lại"><i data-lucide="arrow-left"></i><small>arrow-left</small></div>
+                <div class="icon-sample" title="Mở liên kết ngoài"><i data-lucide="external-link"></i><small>external-link</small></div>
+              </div>
+            </div>
+
+            <div class="icon-category">
+              <div class="icon-category-head"><h3>Metadata hành trình</h3><p>Tour card, hero detail, bộ lọc và thông tin nhanh.</p></div>
+              <div class="icon-grid" role="group" aria-label="Icon metadata hành trình">
+                <div class="icon-sample" title="Điểm đến"><i data-lucide="map-pin"></i><small>map-pin</small></div>
+                <div class="icon-sample" title="Bản đồ"><i data-lucide="map"></i><small>map</small></div>
+                <div class="icon-sample" title="Ngày khởi hành"><i data-lucide="calendar-days"></i><small>calendar-days</small></div>
+                <div class="icon-sample" title="Thời lượng"><i data-lucide="clock-3"></i><small>clock-3</small></div>
+                <div class="icon-sample" title="Số khách"><i data-lucide="users"></i><small>users</small></div>
+                <div class="icon-sample" title="Ngôn ngữ"><i data-lucide="languages"></i><small>languages</small></div>
+                <div class="icon-sample" title="Mức giá"><i data-lucide="circle-dollar-sign"></i><small>circle-dollar-sign</small></div>
+              </div>
+            </div>
+
+            <div class="icon-category">
+              <div class="icon-category-head"><h3>Di chuyển &amp; lưu trú</h3><p>Itinerary, inclusions và dịch vụ trong hành trình.</p></div>
+              <div class="icon-grid" role="group" aria-label="Icon di chuyển và lưu trú">
+                <div class="icon-sample" title="Chuyến bay"><i data-lucide="plane"></i><small>plane</small></div>
+                <div class="icon-sample" title="Du thuyền"><i data-lucide="ship"></i><small>ship</small></div>
+                <div class="icon-sample" title="Xe riêng"><i data-lucide="car-front"></i><small>car-front</small></div>
+                <div class="icon-sample" title="Tàu hỏa"><i data-lucide="train-front"></i><small>train-front</small></div>
+                <div class="icon-sample" title="Lưu trú"><i data-lucide="hotel"></i><small>hotel</small></div>
+                <div class="icon-sample" title="Hành lý"><i data-lucide="luggage"></i><small>luggage</small></div>
+                <div class="icon-sample" title="Ẩm thực"><i data-lucide="utensils"></i><small>utensils</small></div>
+              </div>
+            </div>
+
+            <div class="icon-category">
+              <div class="icon-category-head"><h3>Trải nghiệm &amp; phong cách</h3><p>Travel style, điểm nổi bật và câu chuyện bản địa.</p></div>
+              <div class="icon-grid" role="group" aria-label="Icon trải nghiệm">
+                <div class="icon-sample" title="Văn hóa và lịch sử"><i data-lucide="landmark"></i><small>landmark</small></div>
+                <div class="icon-sample" title="Phiêu lưu"><i data-lucide="mountain-snow"></i><small>mountain-snow</small></div>
+                <div class="icon-sample" title="Biển"><i data-lucide="waves"></i><small>waves</small></div>
+                <div class="icon-sample" title="Đạp xe"><i data-lucide="bike"></i><small>bike</small></div>
+                <div class="icon-sample" title="Trải nghiệm ẩm thực"><i data-lucide="cooking-pot"></i><small>cooking-pot</small></div>
+                <div class="icon-sample" title="Lãng mạn"><i data-lucide="heart"></i><small>heart</small></div>
+                <div class="icon-sample" title="Du lịch có trách nhiệm"><i data-lucide="leaf"></i><small>leaf</small></div>
+              </div>
+            </div>
+
+            <div class="icon-category">
+              <div class="icon-category-head"><h3>Liên hệ &amp; hành động</h3><p>CTA, chia sẻ, tải tài liệu và kênh tư vấn.</p></div>
+              <div class="icon-grid" role="group" aria-label="Icon liên hệ và hành động">
+                <div class="icon-sample" title="Gọi điện"><i data-lucide="phone"></i><small>phone</small></div>
+                <div class="icon-sample" title="Email"><i data-lucide="mail"></i><small>mail</small></div>
+                <div class="icon-sample" title="Nhắn tin"><i data-lucide="message-circle"></i><small>message-circle</small></div>
+                <div class="icon-sample" title="Gửi"><i data-lucide="send"></i><small>send</small></div>
+                <div class="icon-sample" title="Tải xuống"><i data-lucide="download"></i><small>download</small></div>
+                <div class="icon-sample" title="Chia sẻ"><i data-lucide="share-2"></i><small>share-2</small></div>
+                <div class="icon-sample" title="Lưu hành trình"><i data-lucide="bookmark"></i><small>bookmark</small></div>
+              </div>
+            </div>
+
+            <div class="icon-category">
+              <div class="icon-category-head"><h3>Trạng thái &amp; công cụ</h3><p>Form, filter, feedback và các điều khiển hệ thống.</p></div>
+              <div class="icon-grid" role="group" aria-label="Icon trạng thái và công cụ">
+                <div class="icon-sample" title="Hoàn tất"><i data-lucide="circle-check"></i><small>circle-check</small></div>
+                <div class="icon-sample" title="Thông tin"><i data-lucide="info"></i><small>info</small></div>
+                <div class="icon-sample" title="Cảnh báo"><i data-lucide="triangle-alert"></i><small>triangle-alert</small></div>
+                <div class="icon-sample" title="Có lỗi"><i data-lucide="circle-alert"></i><small>circle-alert</small></div>
+                <div class="icon-sample" title="Đang tải"><i data-lucide="loader-circle"></i><small>loader-circle</small></div>
+                <div class="icon-sample" title="Bộ lọc"><i data-lucide="filter"></i><small>filter</small></div>
+                <div class="icon-sample" title="Tùy chỉnh lọc"><i data-lucide="sliders-horizontal"></i><small>sliders-horizontal</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h3>Kích thước chuẩn</h3>
+              <div class="icon-size-demo">
+                <div class="icon-size-item"><i data-lucide="map-pin"></i><span>16px · inline</span></div>
+                <div class="icon-size-item"><i data-lucide="map-pin"></i><span>20px · control</span></div>
+                <div class="icon-size-item"><i data-lucide="map-pin"></i><span>24px · default</span></div>
+                <div class="icon-size-item"><i data-lucide="map-pin"></i><span>32px · feature</span></div>
+              </div>
+            </div>
+            <div class="doc-block">
+              <h3>Quy tắc sử dụng</h3>
+              <ul class="rule-list">
+                <li>Stroke mặc định 1.8px; không trộn icon filled và outline trong cùng giao diện.</li>
+                <li>Icon trong nút không vượt quá 20px; feature icon tối đa 32px.</li>
+                <li>Icon chỉ dùng khi giúp nhận diện hoặc thao tác nhanh hơn, không dùng để trang trí mọi heading.</li>
+                <li>Icon đứng một mình phải có tooltip và <code>aria-label</code>; icon kèm text đặt <code>aria-hidden="true"</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section">
+            <table class="token-table">
+              <thead><tr><th>Ngữ cảnh</th><th>Kích thước</th><th>Màu</th><th>Label</th><th>Không được dùng</th></tr></thead>
+              <tbody>
+                <tr><td>Navigation / icon button</td><td>20-24px, tap target 44px</td><td>Theo foreground của header/control</td><td>Tooltip + aria-label</td><td>Icon tự vẽ không cùng stroke</td></tr>
+                <tr><td>Tour metadata</td><td>16-18px</td><td>Stone 700 hoặc Forest</td><td>Luôn đi cùng text/value</td><td>Dùng icon thay hoàn toàn dữ liệu</td></tr>
+                <tr><td>Feature / travel style</td><td>24-32px</td><td>Forest hoặc Clay</td><td>Có heading ngắn bên cạnh</td><td>Đặt trong vòng tròn màu nếu không có lý do</td></tr>
+                <tr><td>Success / warning / error</td><td>20-24px</td><td>Màu semantic tương ứng</td><td>Có message bằng chữ</td><td>Chỉ dựa vào màu hoặc icon để báo trạng thái</td></tr>
+                <tr><td>Social brand</td><td>20-24px</td><td>Một màu, theo foreground</td><td>Accessible name bắt buộc</td><td>Dùng Lucide thay logo thương hiệu chính thức</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section">
+            <table class="token-table">
+              <thead><tr><th>Loại media</th><th>Field WordPress</th><th>Yêu cầu nội dung</th><th>Hiệu năng</th></tr></thead>
+              <tbody>
+                <tr><td>Featured image</td><td>Core featured image + focal point tùy chọn.</td><td>Alt text mô tả nội dung; không nhồi keyword.</td><td>Preload chỉ ảnh LCP; có srcset/sizes.</td></tr>
+                <tr><td>Gallery</td><td>Nhóm lặp lại gallery: image, caption, credit.</td><td>6-12 ảnh có thứ tự kể chuyện.</td><td>Lazy-load ảnh ngoài viewport.</td></tr>
+                <tr><td>Team portrait</td><td>Image + name + role + bio.</td><td>Nền và ánh sáng nhất quán.</td><td>Crop 3:4, không tải ảnh gốc quá lớn.</td></tr>
+                <tr><td>Video</td><td>Poster image + URL/host ID.</td><td>Có caption/transcript nếu có lời thoại.</td><td>Không autoplay có âm thanh; click mới tải player.</td></tr>
+                <tr><td>Logo/mark</td><td>Theme options hoặc Site Logo.</td><td>SVG sạch, có bản sáng và tối.</td><td>Kích thước hiển thị ổn định, tránh layout shift.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-handoff" role="tabpanel" data-panel="handoff">
+          <header class="page-head">
+            <p class="eyebrow">12 / WordPress handoff</p>
+            <h1>Nối thẳng thiết kế với cấu trúc dữ liệu và trách nhiệm vận hành.</h1>
+            <p class="lead">Tab này là hợp đồng giữa người duyệt, content team và lập trình viên: nội dung nào được sửa, nằm ở đâu, field nào bắt buộc và component nào sẽ render dữ liệu đó.</p>
+          </header>
+
+          <div class="section">
+            <div class="section-head"><h2>Content architecture</h2><p class="section-note">Giữ editor đơn giản bằng dữ liệu có cấu trúc; không cho người nhập nội dung tự dựng layout tùy ý.</p></div>
+            <table class="token-table field-map">
+              <thead><tr><th>Đối tượng</th><th>WordPress model</th><th>Taxonomy / quan hệ</th><th>Template</th></tr></thead>
+              <tbody>
+                <tr><td>Điểm đến</td><td>CPT Destination</td><td>Country/region; related Tour, Experience, Post.</td><td><code>single-destination.php</code></td></tr>
+                <tr><td>Hành trình</td><td>CPT Tour</td><td>Destination, Travel Style; related Experience.</td><td><code>single-tour.php</code></td></tr>
+                <tr><td>Trải nghiệm</td><td>CPT Experience</td><td>Destination, Travel Style; related Tour.</td><td><code>single-experience.php</code></td></tr>
+                <tr><td>Đánh giá</td><td>CPT Review</td><td>Destination/Tour relationship.</td><td>Template part trong proof/review sections.</td></tr>
+                <tr><td>Đội ngũ</td><td>CPT Team Member</td><td>Office, expertise, language.</td><td>About, destination expert và author box.</td></tr>
+                <tr><td>Bài viết</td><td>Core Post</td><td>Category, Destination, Travel Style.</td><td><code>single.php</code></td></tr>
+                <tr><td>FAQ</td><td>FAQ entity hoặc nhóm lặp lại (custom meta box)</td><td>Gắn theo page/tour/destination.</td><td>FAQ template part + schema khi hợp lệ.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Field contract mẫu: Tour</h2><p class="section-note">Tên field kỹ thuật dùng tiếng Anh ổn định; label admin hiển thị tiếng Việt và có hướng dẫn nhập.</p></div>
+            <table class="token-table field-map">
+              <thead><tr><th>Field key</th><th>Label admin</th><th>Kiểu</th><th>Bắt buộc</th><th>Hiển thị</th></tr></thead>
+              <tbody>
+                <tr><td><code>tour_summary</code></td><td>Tóm tắt hành trình</td><td>Textarea, 180-260 ký tự</td><td>Có</td><td>Hero/card intro</td></tr>
+                <tr><td><code>duration_days</code></td><td>Số ngày</td><td>Number</td><td>Có</td><td>Hero, card, filter</td></tr>
+                <tr><td><code>destinations</code></td><td>Điểm đến</td><td>Relationship</td><td>Có</td><td>Breadcrumb, metadata, related</td></tr>
+                <tr><td><code>itinerary</code></td><td>Lịch trình từng ngày</td><td>Repeater</td><td>Có</td><td>Accordion/timeline</td></tr>
+                <tr><td><code>highlights</code></td><td>Điểm nổi bật</td><td>Repeater, tối đa 6</td><td>Có</td><td>Intro section</td></tr>
+                <tr><td><code>inclusions</code></td><td>Bao gồm / không bao gồm</td><td>Grouped lists</td><td>Có</td><td>Thông tin tour</td></tr>
+                <tr><td><code>gallery</code></td><td>Bộ ảnh</td><td>Gallery</td><td>Không</td><td>Media gallery</td></tr>
+                <tr><td><code>expert_note</code></td><td>Gợi ý từ chuyên gia</td><td>Relationship + rich text</td><td>Không</td><td>Trust section</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Token → WordPress implementation</h2><p class="section-note">Một nguồn token được xuất sang editor và frontend; không duy trì palette hoặc spacing riêng trong từng template.</p></div>
+            <table class="token-table">
+              <thead><tr><th>Design source</th><th>WordPress / code target</th><th>Quy tắc</th><th>Kiểm tra</th></tr></thead>
+              <tbody>
+                <tr><td>Color tokens</td><td><code>theme.json settings.color.palette</code> + CSS custom properties</td><td>Editor chỉ thấy màu đã duyệt; semantic colors không dùng làm màu trang trí</td><td>So khớp tên, giá trị và contrast</td></tr>
+                <tr><td>Typography</td><td><code>theme.json settings.typography</code> + font-face/enqueue</td><td>Chỉ Noto Serif và Be Vietnam Pro; preload đúng font cần cho LCP</td><td>Vietnamese glyph, fallback, CLS</td></tr>
+                <tr><td>Spacing / radius</td><td>CSS custom properties và utility nội bộ của theme</td><td>Không mở arbitrary spacing cho content editor</td><td>Không có magic number không giải thích</td></tr>
+                <tr><td>Components</td><td><code>template-parts/</code> hoặc block có schema cố định</td><td>Variant là API rõ, không truyền class tùy ý từ admin</td><td>Snapshot desktop/mobile và state matrix</td></tr>
+                <tr><td>Global content</td><td>WP menus, Site Logo và options page</td><td>Contact, office, social, default CTA có một nơi quản lý</td><td>Fallback khi field rỗng hoặc bản dịch thiếu</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block"><h2>Field validation &amp; fallback</h2><ul class="rule-list"><li>Mỗi field có label, instruction, required, min/max và giới hạn ký tự khi phù hợp.</li><li>Fallback ảnh: featured image → destination image → global fallback đã duyệt.</li><li>Field tùy chọn rỗng thì ẩn cả component hoặc dùng fallback có nghĩa; không để heading rỗng.</li><li>Repeater có giới hạn item để bảo vệ layout và thời gian nhập liệu.</li><li>Rich text chỉ cho phép heading/list/link cần thiết; không cho editor tự đặt màu và cỡ chữ.</li></ul></div>
+            <div class="doc-block"><h2>Polylang content contract</h2><ul class="rule-list"><li>Kiểm thử label và CTA bằng chuỗi English dài hơn 30-40%.</li><li>Slug, SEO metadata, taxonomy và menu được dịch theo cùng trạng thái publish.</li><li>Không trộn relationship giữa bài tiếng Việt và bài tiếng Anh.</li><li>Không hiển thị switcher tới bản dịch nháp hoặc thiếu canonical/hreflang.</li><li>Alt text, caption và form message dịch độc lập theo ngôn ngữ.</li></ul></div>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h3>Đa ngôn ngữ</h3>
+              <ul class="rule-list">
+                <li>Tiếng Việt là ngôn ngữ gốc ở root; English dự kiến dưới <code>/en/</code>.</li>
+                <li>Polylang dịch post, taxonomy, menu và SEO metadata; theme strings qua file .po.</li>
+                <li>Không hiển thị language switcher tới bản dịch chưa publish.</li>
+                <li>Relationship giữa các bản dịch phải giữ đúng đối tượng tương ứng.</li>
+                <li>Ảnh có thể dùng chung; alt text và caption dịch riêng theo ngôn ngữ.</li>
+              </ul>
+            </div>
+            <div class="doc-block">
+              <h3>Theme ownership</h3>
+              <ul class="rule-list">
+                <li><code>theme.json</code>: palette, typography, spacing và editor constraints.</li>
+                <li><code>functions.php</code> / includes: đăng ký CPT, taxonomy, assets và integrations.</li>
+                <li><code>template-parts/</code>: component dùng lại, không chứa content hard-code.</li>
+                <li>Định nghĩa custom field tập trung trong inc/fields.php, tài liệu hoá trong repo để review và đồng bộ môi trường.</li>
+                <li>Theme options chỉ dùng cho dữ liệu toàn site như contact, office và social links.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><h2>Quy trình duyệt → code</h2><p class="section-note">Mỗi vòng thay đổi cần chỉ rõ tác động tới token, component, template và dữ liệu.</p></div>
+            <div class="template-flow">
+              <div class="flow-step"><div><strong>Duyệt foundation</strong><p>Chốt màu, font, spacing, ảnh, icon và giọng nội dung.</p></div></div>
+              <div class="flow-step"><div><strong>Duyệt component &amp; state</strong><p>Kiểm tra desktop/mobile, hover, focus, loading, empty và error.</p></div></div>
+              <div class="flow-step"><div><strong>Chốt field contract</strong><p>Xác định CPT, taxonomy, custom field, field bắt buộc và fallback.</p></div></div>
+              <div class="flow-step"><div><strong>Code template</strong><p>Dùng component đã duyệt, dữ liệu mẫu sát nội dung thật và không dựng layout tự do.</p></div></div>
+              <div class="flow-step"><div><strong>Content QA &amp; nghiệm thu</strong><p>Content team nhập thử; dev kiểm tra accessibility, SEO, responsive và hiệu năng.</p></div></div>
+            </div>
+          </div>
+
+          <div class="section approval-bar">
+            <div><strong>Điều kiện chốt Design Guideline v1.0</strong><p>Duyệt foundation, bộ component cốt lõi, template matrix, quy tắc ảnh và field contract trước khi bắt đầu code theme.</p></div>
+            <span class="status">Đang chờ duyệt v0.8</span>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-compare" role="tabpanel" data-panel="compare">
+          <header class="page-head">
+            <p class="eyebrow">13 / Đối chiếu giao diện</p>
+            <h1>Đối chiếu trực tiếp: Bản WordPress mới ↔ Design Guideline ↔ Site gốc.</h1>
+            <p class="lead">Mở song song từng cặp URL giữa bản preview theme WordPress mới (GitHub Pages, gắn <code>noindex</code>) và website gốc <code>realisticasia.com</code>, đối chiếu trực tiếp với đặc tả trong Design Guideline này.</p>
+          </header>
+
+          <div class="section">
+            <div class="section-head">
+              <h2>Bảng cặp URL đối chiếu các trang chính</h2>
+              <p class="section-note">Tất cả đường dẫn bên dưới mở trong tab mới để tiện so sánh trên cả mobile và desktop.</p>
+            </div>
+            <div class="table-scroll">
+              <table class="token-table">
+                <thead>
+                  <tr>
+                    <th>Trang</th>
+                    <th>Giao diện WordPress mới (Preview)</th>
+                    <th>Website gốc (realisticasia.com)</th>
+                    <th>Mục đối chiếu trong Guideline</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Trang chủ (VI)</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/" target="_blank" rel="noopener">Mở bản mới (VI)</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/" target="_blank" rel="noopener">Mở site gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Trang chủ</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Trang chủ (EN)</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/en/" target="_blank" rel="noopener">Mở bản mới (EN)</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/" target="_blank" rel="noopener">Mở site gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="qa">10 / SEO &amp; QA — Song ngữ</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Danh sách Hành trình</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/hanh-trinh/" target="_blank" rel="noopener">Mở Hành trình</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/ready-to-book-tours" target="_blank" rel="noopener">Mở Ready-to-book Tours</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="components">06 / Components — Tour Card</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chi tiết Tour 17 ngày</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/hanh-trinh/adventure-vietnam-in-17-days/" target="_blank" rel="noopener">Mở Tour 17 ngày</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/tour-item/adventure-vietnam-in-17-days" target="_blank" rel="noopener">Mở Tour gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Tour detail</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Danh sách Điểm đến</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/diem-den/" target="_blank" rel="noopener">Mở Điểm đến</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/destinations" target="_blank" rel="noopener">Mở Destinations</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="components">06 / Components — Destination Cards</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Điểm đến Việt Nam</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/diem-den/viet-nam/" target="_blank" rel="noopener">Mở Việt Nam</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/destinations/vietnam" target="_blank" rel="noopener">Mở Vietnam gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Destination</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Điểm đến Thái Lan</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/diem-den/thai-lan/" target="_blank" rel="noopener">Mở Thái Lan</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/destinations/thailand" target="_blank" rel="noopener">Mở Thailand gốc</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Destination</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Trải nghiệm độc bản</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/trai-nghiem/" target="_blank" rel="noopener">Mở Trải nghiệm</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/travel-experiences" target="_blank" rel="noopener">Mở Travel Experiences</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Experience</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Du lịch có trách nhiệm</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/du-lich-co-trach-nhiem/" target="_blank" rel="noopener">Mở Du lịch có trách nhiệm</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/responsible" target="_blank" rel="noopener">Mở Responsible Travel</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="brand">02 / Thương hiệu</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Dự án cộng đồng</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/du-an-cong-dong/" target="_blank" rel="noopener">Mở Dự án cộng đồng</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/our-project" target="_blank" rel="noopener">Mở Our Project</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="brand">02 / Thương hiệu</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Câu chuyện / Blog</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/cau-chuyen/" target="_blank" rel="noopener">Mở Câu chuyện</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/travel-blogs" target="_blank" rel="noopener">Mở Travel Blogs</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — Blog</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Giới thiệu</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/gioi-thieu/" target="_blank" rel="noopener">Mở Giới thiệu</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/about-us" target="_blank" rel="noopener">Mở About Us</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="templates">07 / Templates — About / Team</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Liên hệ / Tư vấn</strong></td>
+                    <td><a class="compare-link" href="https://tranlehai1992.github.io/realistic-asia-wp/lien-he/" target="_blank" rel="noopener">Mở Liên hệ</a></td>
+                    <td><a class="compare-link compare-link--orig" href="https://realisticasia.com/contact-us" target="_blank" rel="noopener">Mở Contact Us</a></td>
+                    <td><button class="compare-link compare-link--spec" type="button" data-jump-tab="components">06 / Components — Lead Form</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section grid two">
+            <div class="doc-block">
+              <h3>Các điểm lệch đã ghi nhận ở Trang chủ hiện tại</h3>
+              <ul class="rule-list">
+                <li><strong>Destination Cards</strong> đang render dạng hộp chữ nền trắng thay vì card ảnh full-bleed phủ gradient nhẹ + chữ trắng trên ảnh như mục <code>06 / Components → Destination Cards</code>.</li>
+                <li><strong>Trùng lặp song ngữ VI/EN</strong> trong lưới Điểm đến trang chủ (hiện cả <code>Bali</code> lẫn <code>Bali (Indonesia)</code>, <code>Cambodia</code> lẫn <code>Campuchia</code>) và sắp xếp theo chữ cái thay vì ưu tiên điểm đến chủ lực (Việt Nam, Thái Lan, Campuchia…).</li>
+                <li><strong>Thiếu dải Proof / Tín nhiệm</strong> ngay dưới Hero theo thứ tự <code>Hero → Proof → Destinations → Final CTA</code> trong mục <code>07 / Templates → Trang chủ</code>.</li>
+                <li><strong>Tour Card</strong> cần làm rõ metadata badge (thời lượng, điểm đến, phong cách) và phân cấp thị giác khớp guideline &amp; site gốc hơn.</li>
+              </ul>
+            </div>
+            <div class="doc-block">
+              <h3>Lưu ý phạm vi bản Preview tĩnh</h3>
+              <ul class="rule-list">
+                <li>Toàn bộ trang preview đều gắn <code>noindex,nofollow,noarchive,nosnippet</code> và chặn <code>robots.txt</code>.</li>
+                <li>Mega menu, mobile drawer, search overlay, FAQ accordion và ảnh thật hoạt động trực tiếp trên GitHub Pages.</li>
+                <li>Gửi form tư vấn và bộ lọc tour động bằng PHP sẽ chạy đầy đủ khi cài theme lên WordPress thật.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@1.34.0"></script>
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons({ attrs: { "stroke-width": 1.8, "aria-hidden": "true" } });
+    }
+
+    const buttons = Array.from(document.querySelectorAll("[data-tab]"));
+    const panels = Array.from(document.querySelectorAll("[data-panel]"));
+
+    function activateTab(tab, options = {}) {
+      if (!panels.some((panel) => panel.dataset.panel === tab)) return;
+
+      let activeButton;
+      buttons.forEach((button) => {
+        const isActive = button.dataset.tab === tab;
+        if (isActive) activeButton = button;
+        button.setAttribute("aria-selected", String(isActive));
+        button.setAttribute("tabindex", isActive ? "0" : "-1");
+      });
+
+      panels.forEach((panel) => {
+        const isActive = panel.dataset.panel === tab;
+        panel.classList.toggle("active", isActive);
+        panel.hidden = !isActive;
+      });
+
+      history.replaceState(null, "", `#${tab}`);
+      if (options.scroll !== false) window.scrollTo({ top: 0, behavior: "instant" });
+      activeButton?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+
+    buttons.forEach((button, index) => {
+      button.id = `tab-${button.dataset.tab}`;
+      const panel = panels.find((item) => item.dataset.panel === button.dataset.tab);
+      if (panel) panel.setAttribute("aria-labelledby", button.id);
+
+      button.addEventListener("click", () => activateTab(button.dataset.tab));
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        let nextIndex = index;
+        if (["ArrowDown", "ArrowRight"].includes(event.key)) nextIndex = (index + 1) % buttons.length;
+        if (["ArrowUp", "ArrowLeft"].includes(event.key)) nextIndex = (index - 1 + buttons.length) % buttons.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = buttons.length - 1;
+        buttons[nextIndex].focus();
+        activateTab(buttons[nextIndex].dataset.tab);
+      });
+    });
+
+    document.querySelectorAll("[data-jump-tab]").forEach((trigger) => {
+      trigger.addEventListener("click", () => activateTab(trigger.dataset.jumpTab));
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hashTab = location.hash.slice(1);
+      if (hashTab) activateTab(hashTab, { scroll: true });
+    });
+
+    const initialTab = location.hash.slice(1);
+    activateTab(initialTab || "overview", { scroll: false });
+  </script>
+</body>
+</html>
