@@ -6,8 +6,7 @@
  * and packages only production theme files so the resulting zip can be uploaded
  * directly via WP Admin -> Appearance -> Themes -> Add New -> Upload Theme.
  *
- * Usage: node scripts/package-theme.mjs --theme=tripadeal
- *        node scripts/package-theme.mjs --theme=realistic-asia
+ * Usage: node scripts/package-theme.mjs --theme=realistic-asia
  */
 
 import { execFile } from "node:child_process";
@@ -31,31 +30,16 @@ console.log(`Packaging WordPress theme "${slug}" from ${loaded.dir}...`);
 // 1. Design tokens & WCAG contrast contract
 await run(process.execPath, [resolve("scripts/build-tokens.mjs"), `--theme=${slug}`]);
 
-// 2. Compile SCSS bundles
+// 2. Compile SCSS bundle
 const sassBin = resolve("node_modules/sass/sass.js");
-if (slug === "tripadeal") {
-  await run(process.execPath, [
-    sassBin,
-    "--no-source-map",
-    "--no-charset",
-    "--style=compressed",
-    `${join(themeDir, "assets/src/scss/main.scss")}:${join(themeDir, "assets/dist/main.css")}`,
-    `${join(themeDir, "assets/src/scss/page-booking-picker.scss")}:${join(themeDir, "assets/dist/booking-picker.css")}`,
-    `${join(themeDir, "assets/src/scss/page-checkout.scss")}:${join(themeDir, "assets/dist/checkout.css")}`,
-    `${join(themeDir, "assets/src/scss/page-category.scss")}:${join(themeDir, "assets/dist/category.css")}`,
-    `${join(themeDir, "assets/src/scss/page-support.scss")}:${join(themeDir, "assets/dist/support.css")}`,
-    `${join(themeDir, "assets/src/scss/page-editorial.scss")}:${join(themeDir, "assets/dist/editorial.css")}`,
-  ]);
-} else {
-  await run(process.execPath, [
-    sassBin,
-    "--no-source-map",
-    "--no-charset",
-    "--style=compressed",
-    join(themeDir, "assets/src/scss/main.scss"),
-    join(themeDir, "assets/dist/main.css"),
-  ]);
-}
+await run(process.execPath, [
+  sassBin,
+  "--no-source-map",
+  "--no-charset",
+  "--style=compressed",
+  join(themeDir, "assets/src/scss/main.scss"),
+  join(themeDir, "assets/dist/main.css"),
+]);
 
 // 3. Minify JS & syntax-check
 await run(process.execPath, [resolve("scripts/build-js.mjs"), `--theme=${slug}`]);

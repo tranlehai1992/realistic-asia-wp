@@ -1,56 +1,54 @@
-# AI Continuity Plan
+# AI Continuity Plan — Realistic Asia (`realistic-asia-wp`)
 
-This document explains how project knowledge should be stored so Codex or another AI assistant can continue work across new chats, context resets, or different coding sessions.
+This document explains how project knowledge is organized so any AI assistant can resume development immediately across new chats, machines, or sessions without losing context.
 
 ## Source Of Truth Order
 
-When starting a new task (on any computer or with any AI assistant), read these files first:
+When starting a new session on this repository, read these files first in order:
 
-1. `docs/AI-HANDOFF.md` (Master portable context for both Phase 1 TripADeal & Phase 2 Realistic Asia)
-2. `docs/ROADMAP-2-PHASES.md` (Approved 2-phase plan & current milestone status)
-3. `AGENTS.md` (Global engineering & design rules)
-4. **For Phase 1 (TripADeal):** `docs/tripadeal/UI-SITEMAP.md`, `docs/tripadeal/USER-GUIDE-VI.md`, `docs/tripadeal/design-guideline.html`, `theme/tripadeal/DESIGN.md`
-5. **For Phase 2 (Realistic Asia):** `PRODUCT.md`, `docs/decisions.md`, `DESIGN.md`, `docs/project-brief.md`, `docs/theme-architecture.md`, `docs/content-model.md`, `docs/design-guideline.html`, `docs/site-inventory/implementation-scope.md`, `docs/roadmap.md`
+1. `AGENTS.md` — non-negotiable engineering, WordPress, i18n, and design rules.
+2. `HANDOVER.md` — current repository state, implemented modules, local setup, known gaps, and immediate next tasks.
+3. `docs/roadmap.md` — current status snapshot and track-by-track remaining checklist.
+4. `PRODUCT.md` — durable product truth (positioning, users, non-fabrication rules).
+5. `DESIGN.md` — locked v1.0 machine-readable visual tokens and WCAG contrast contract.
+6. `docs/decisions.md` — approved architectural, multilingual, and migration decisions.
+7. `docs/theme-architecture.md`, `docs/content-model.md`, `docs/design-guideline.html`, and `docs/site-inventory/implementation-scope.md` — detailed architecture, fields, visual guideline, and legacy URL footprint (`803` URLs).
 
 ## What Goes Where
 
-Use `AGENTS.md` for instructions Codex should always follow.
-
-Use `PRODUCT.md` for durable product truth: users, purpose, positioning, capabilities, constraints, evidence, and product principles.
-
-Use `DESIGN.md` for the portable, machine-readable visual system. Its current status follows the approval status recorded in `docs/decisions.md`.
-
-Use `docs/project-brief.md` for the business goal, audience, positioning, and website scope.
-
-Use `docs/decisions.md` for decisions that are already approved. Each decision should include date, status, and reason.
-
-Use `docs/content-model.md` for custom post types, taxonomies, fields, and relationships.
-
-Use `docs/theme-architecture.md` for theme folder structure, template rules, component rules, and build tooling.
-
-Use `docs/design-guideline.html` for the visual direction and component preview.
-
-Use `.impeccable/config.json` for Impeccable workflow settings. Use `.impeccable/design.json` as the generated design-system sidecar; do not treat it as a second product specification.
-
-Use `docs/roadmap.md` for phases, tasks, and implementation status.
+- `AGENTS.md` — instructions every AI session must follow.
+- `HANDOVER.md` — living operational status, environment setup, commands, and handover notes.
+- `PRODUCT.md` — durable product contract.
+- `DESIGN.md` — canonical visual tokens + contrast pairs validated by `scripts/build-tokens.mjs`.
+- `docs/project-brief.md` — business goal, audience, positioning, and website scope.
+- `docs/decisions.md` — dated, approved decisions (with reasons and trade-offs).
+- `docs/content-model.md` — CPTs, taxonomies, custom meta box fields, and relationships.
+- `docs/theme-architecture.md` — theme folder structure, template rules, and build pipeline.
+- `docs/design-guideline.html` — human-reviewable visual design guideline.
+- `docs/roadmap.md` — tracks A–I status and remaining backlog.
+- `migration/` — URL decisions (`URL-DECISIONS.md`), proxy ranking (`content-ranking.json`), terminology glossary (`glossary.md`), translation JSON batches (`translations/`), and legacy mirror text (`mirror/`).
+- `.impeccable/config.json` — code-first design audit configuration.
 
 ## Update Rules
 
-- When a decision is approved, add it to `docs/decisions.md`.
-- When a content type or field changes, update `docs/content-model.md`.
-- When the theme structure changes, update `docs/theme-architecture.md`.
-- When a phase starts or ends, update `docs/roadmap.md`.
-- When visual direction changes, update both `docs/design-guideline.html` and a written note in `docs/decisions.md`.
-- When approved visual tokens or component rules change, update `DESIGN.md` and `.impeccable/design.json` in the same task.
-- Keep Impeccable installed at project scope. Do not add a global installation for this project.
-- Use Impeccable as a design QA layer. It must not override `AGENTS.md`, `PRODUCT.md`, URL migration evidence, or approved design decisions.
+- When a decision is approved, record it in `docs/decisions.md`.
+- When a content type or field changes, update `docs/content-model.md` and `theme/realistic-asia/inc/fields.php`.
+- When templates or scripts change, update `HANDOVER.md` and `docs/roadmap.md`.
+- When visual tokens or component rules change, update `DESIGN.md` and `docs/design-guideline.html` together, then run `npm run build` (which fails on any contrast regression).
+- After editing any PHP or `.po` file, run `npm run lint:php` and `npm run lang:check`.
 
-## New Chat Starter Prompt
+## New Chat Starter Prompt (Copy-Paste for Next AI)
 
-Use this prompt when opening a new chat:
-
+### Tiếng Việt
 ```text
-Read AGENTS.md, PRODUCT.md, DESIGN.md, and the docs folder first. Continue the Realistic Asia WordPress custom theme project based on the stored decisions, content model, URL inventory, roadmap, and design guideline. Do not use Elementor or page builders.
-Build and review the first website experience in Vietnamese. Keep English planned as the next multilingual version under /en/.
-Impeccable is installed project-locally for design QA; its advice must follow the project's established product, technical, migration, and visual authorities.
+Hãy đọc kỹ AGENTS.md, HANDOVER.md, docs/roadmap.md, PRODUCT.md, DESIGN.md và docs/decisions.md trước khi làm bất kỳ việc gì.
+Đây là repo độc lập cho giao diện WordPress custom-coded của Realistic Asia (https://realisticasia.com/) — không dùng Elementor, không dùng ACF Pro, không dùng WPML (dùng custom meta boxes + Polylang Free, tiếng Việt ở `/` và tiếng Anh ở `/en/`).
+Dựa trên trạng thái thực tế trong HANDOVER.md và docs/roadmap.md, hãy rà soát nhanh bộ code hiện tại trong theme/realistic-asia/, chạy `npm run build` và `npm run lint:php` để xác nhận nền tảng, rồi đề xuất kế hoạch triển khai bước tiếp theo (đối chiếu UI với realisticasia.com, hoàn thiện template/responsive/QA, và dịch thuật/di trú nội dung theo thứ tự ưu tiên).
+```
+
+### English
+```text
+Read AGENTS.md, HANDOVER.md, docs/roadmap.md, PRODUCT.md, DESIGN.md, and docs/decisions.md first.
+Continue developing the Realistic Asia custom-coded WordPress theme (theme/realistic-asia/) without Elementor, ACF Pro, or WPML (custom meta boxes + Polylang Free; Vietnamese at root `/`, English at `/en/`).
+Verify the baseline with `npm run build`, `npm run lint:php`, and `npm run lang:check`, then propose and execute the next milestone based on HANDOVER.md and docs/roadmap.md.
 ```

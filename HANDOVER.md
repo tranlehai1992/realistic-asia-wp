@@ -1,206 +1,105 @@
-# Handover: Local Site
+# Handover: Realistic Asia WordPress Theme
 
-Date: 2026-09-02
-Status: v1.0 running locally with the full legacy content set imported.
+Last updated: 2026-12-30
+Repository: `https://github.com/tranlehai1992/realistic-asia-wp`
+Status: Standalone repository extracted for dedicated Phase 2 execution. Core WordPress theme foundation (`theme/realistic-asia/`), custom field layer, multilingual `.po/.mo` pipeline, enquiry spam protection, SEO/JSON-LD, and legacy redirect layer are built and verified.
 
-## Start it
+## What Is Already Built & Verified (`2026-12-30`)
 
-```bash
-cd /c/wp-local/wordpress
-php -S localhost:8080 -t . router.php
-```
+- **Theme location:** `theme/realistic-asia/` (`60` files, `48` PHP files — all passing `npm run lint:php`).
+- **Root templates (`17`):**
+  - `front-page.php`, `home.php`, `index.php`, `archive.php`, `singular.php`, `single.php`, `search.php`, `404.php`, `header.php`, `footer.php`
+  - `archive-ra_tour.php`, `single-ra_tour.php`, `single-ra_destination.php`, `single-ra_city.php`, `single-ra_experience.php`, `single-ra_project.php`, `single-ra_job.php`
+  - Page template: `page-templates/enquiry.php`
+- **Reusable components (`15` template-parts):**
+  - `cards/`: `tour.php`, `post.php`, `generic.php`
+  - `forms/`: `enquiry.php`, `enquiry-status.php`
+  - `global/`: `branding.php`, `breadcrumb.php`, `cta.php`, `faq.php`
+  - `navigation/`: `primary.php`, `drawer.php`, `search-overlay.php`, `language-switcher.php`
+  - `sections/`: `tour-filters.php`, `reviews.php`
+- **Centralized modules (`14` files in `inc/`):**
+  - `setup.php`, `enqueue.php`, `post-types/register.php`, `taxonomies.php`, `fields.php`, `meta-boxes/repeatable-group.php`, `helpers.php`, `multilingual.php`, `enquiry.php`, `seo.php`, `redirects.php`, `staging.php`, `translation-review.php`, `demo-content.php`.
+- **Custom field layer (no ACF Pro):**
+  - One reusable repeatable-group meta box (`inc/meta-boxes/repeatable-group.php` + `assets/src/js/repeatable-group.js`) powers day-by-day itineraries, highlights, inclusions, galleries, and FAQs.
+  - Scalar post meta registered centrally in `inc/fields.php`.
+- **Enquiry handling + built-in spam protection (`inc/enquiry.php`):**
+  - Stores submissions privately as `ra_enquiry` CPT and sends admin email notification.
+  - Protected with nonce verification, hidden honeypot field (`ra_website`), and IP-hashed transient rate limiting (max 5 submissions per 10 minutes).
+- **Multilingual (`Polylang Free`, no WPML):**
+  - Vietnamese primary at `/`, English under `/en/`.
+  - Theme string translations compiled and verified: `languages/realistic-asia.pot`, `languages/en_US.po`, `languages/en_US.mo` (built/checked via `scripts/build-mo.mjs`).
+  - Untranslated English records remain visible in Vietnamese archives with a language badge via `inc/multilingual.php` until the translation backlog is cleared.
+- **Design system & asset build:**
+  - Locked v1.0 tokens in `DESIGN.md` → `scripts/build-tokens.mjs` generates `theme/realistic-asia/assets/src/scss/_tokens.scss` and **fails the build** if any of the 12 WCAG contrast pairs regress.
+  - Sass compiles compressed `assets/dist/main.css`; `scripts/build-js.mjs` builds minified `assets/dist/theme.min.js`.
+- **SEO & Legacy Redirects:**
+  - `inc/seo.php` emits titles/descriptions, Open Graph, Twitter cards, and JSON-LD (`TravelAgency`, `TouristTrip`, `Article`, `BreadcrumbList`, `FAQPage`) without fabricating `aggregateRating` or `offers`.
+  - `inc/redirects.php` resolves `781/803` (`97%`) legacy URLs from `docs/site-inventory/realisticasia-url-inventory.csv` to real destinations (never redirecting unrelated 404s to the homepage). The remaining `22` URLs await business decisions in `migration/URL-DECISIONS.md`.
 
-Then open http://localhost:8080 — admin at `/wp-admin`, `admin` / `admin`.
+## Local Environment Setup
 
-Full environment setup, including a fresh install from scratch, is in
-[docs/local-development.md](docs/local-development.md).
+Full instructions live in [docs/local-development.md](docs/local-development.md).
 
-## What is running
-
-| | |
-|---|---|
-| WordPress 7.1 on SQLite | No MySQL server needed |
-| PHP 8.3.33 | `C:\php83`, on the user PATH |
-| WP-CLI 2.12.0 | `C:\wp-local\wp-cli.phar` |
-| Theme | `theme/realistic-asia` in this repo, junctioned into WordPress |
-| Polylang | Vietnamese at root, English under `/en/` |
-
-Editing a theme file in this repo changes the running site immediately; the
-themes directory is a junction, not a copy.
-
-Docker was the original choice but needs administrator rights, which this
-session did not have. WSL2 was blocked for the same reason. SQLite is the
-substitute, and the trade-off is recorded in `docs/local-development.md`:
-anything touching SQL directly must be re-checked against MySQL before launch.
-
-## Content
-
-Imported from the legacy public API, which turned out to serve full content
-without authentication.
-
-| Type | Count | Matches inventory |
-|---|---:|---|
-| Tours | 234 | yes |
-| Blog posts | 208 | yes |
-| Cities | 175 | yes |
-| Destinations | 15 | yes |
-| Jobs | 8 | yes |
-| Media | 2,925 attachments | 99% of tours and cities, 98% of posts |
-
-Raw JSON snapshots live in `migration/snapshots/`. The project no longer
-depends on the source API staying available.
-
-The import is idempotent: every record stores its legacy id, so re-running
-`scripts/import-content.php` updates rather than duplicates.
-
-## Legacy URLs
-
-**781 of 803 (97%)** resolve to real content — a live page or a one-hop 301
-that lands on a genuine destination.
-
-A redirect fires only when its target exists. An unmigrated URL returns an
-honest 404 rather than being sent to the homepage, which the migration rules
-forbid.
-
-The remaining 22 need business decisions, not code. They are listed with
-recommendations in [migration/URL-DECISIONS.md](migration/URL-DECISIONS.md):
-commerce routes belonging to v2.0, the `/free-trip-for-two` campaign, six empty
-blog categories, and three one-offs.
-
-```bash
-node scripts/check-redirects.mjs   # re-run the sweep any time
-```
-
-## Theme
-
-14 templates, no page builder, all content-driven.
-
-- Tour detail carries the day-by-day itinerary, highlights, inclusions,
-  gallery, and FAQ. It is the highest-volume template at 234 URLs.
-- The CTA is a parameterised component, so v2.0 can add a reserve action
-  without editing a single template.
-- Review blocks are hidden entirely, and tour schema omits `aggregateRating`
-  and `offers`. The source has no reviews and no prices; emitting either would
-  be fabrication.
-- The field layer is custom, since the project ships without ACF Pro. One
-  repeatable-group meta box serves itineraries, highlights, inclusions,
-  gallery, and FAQ.
-- Navigation covers a mega menu, a mobile drawer, and a search overlay, each
-  with aria-expanded, Esc, focus management, and a no-JavaScript baseline.
-- Tour filters work on destination, duration, and travel style through a plain
-  GET form, so every filtered view has a shareable URL.
-
-Design tokens are generated from `DESIGN.md`:
-
-```bash
-npm run build    # tokens + CSS
-```
-
-The token build **fails** if any of 12 contract contrast pairs regresses. This
-is what stops the WCAG failures found during the v0.9 audit from returning
-silently.
-
-## Multilingual
-
-Vietnamese is the default language at the root; English lives under `/en/`.
-All 651 imported records are tagged English, since that is what the source was.
-
-Translation batch 1 is done: 15 destinations and 6 core pages, written to the
-terminology and voice rules in [migration/glossary.md](migration/glossary.md).
-
-### Untranslated content is still shown
-
-Only 22 of 617 records are translated. Rather than serving a Vietnamese visitor
-empty archives, the site shows the untranslated English record with a language
-badge on the card, and hides the English duplicate wherever a published
-Vietnamese translation exists.
-
-This lives in `theme/realistic-asia/inc/multilingual.php` and should be removed
-once the backlog is cleared.
-
-**Content translations are drafts.** They need a native speaker to approve them
-before publishing:
-
-```bash
-cd /c/wp-local/wordpress
-RA_PROJECT="H:/github/toolsd-vscode/web-sumi" RA_PUBLISH=1 \
-  php ../wp-cli.phar eval-file "H:/github/toolsd-vscode/web-sumi/scripts/apply-translations.php"
-```
-
-The six navigation pages are already published, because the site cannot route
-without them.
-
-Remaining to translate: 234 tours and 208 posts, roughly 600,000 words. Batch
-order comes from `migration/content-ranking.json`.
-
-## What needs you
-
-1. **Review the Vietnamese drafts.** 15 destinations and the company pages.
-   They are my translations and no native speaker has read them.
-2. **Decide the 22 URLs** in `migration/URL-DECISIONS.md`.
-3. **Approve the stack proposal** in `docs/stack-proposal.md` — SEO plugin,
-   form plugin, build pipeline are still open.
-4. **Request Search Console and GA4 access.** Translation order currently uses
-   proxy signals (internal links, sitemap presence, content depth) because the
-   real traffic data is not available.
-5. **Confirm the `/free-trip-for-two` campaign** is live or finished.
-
-## Known gaps
-
-- **Media is complete.** 2,925 attachments. The four records still without an
-  image have none in the source either, so this is full coverage of what exists.
-  A first pass silently lost 82 blog images because the CDN serves many assets
-  from extensionless URLs, which `media_sideload_image` rejects; the importer
-  now derives the extension from Content-Type.
-
-- **Two templates run their own query.** `home.php` and `search.php` do not use
-  the main query, because Polylang narrows it for a static posts page and for
-  search before any theme hook can reach it. Both are commented to explain why.
-  This is a workaround, not a preference; revisit it if the multilingual setup
-  changes.
-- **SQLite is not production.** Rehearse the import on MySQL before launch.
-- **No English translations of the Vietnamese-authored pages.** The six core
-  pages exist in both languages, but the English versions still hold the
-  original English copy rather than a translation of the new Vietnamese text.
-- **Experience and Responsible Travel Project types are empty.** They have no
-  corresponding URL family in the legacy inventory; they are forward-looking.
-- **The enquiry form emails and stores, but has no spam protection.** Add it
-  with the form plugin decision.
-
-- **Sorting is not implemented.** Filters are; sorting by duration or price was
-  not in the design system's three-criteria specification and price does not
-  exist yet.
-
-- **Polylang creates duplicate taxonomy terms per language.** `ra_find_term`
-  picks whichever duplicate has posts. Worth tidying once the translation
-  backlog is cleared.
+Recommended quick local stack (no Docker/admin privileges required):
+- WordPress + SQLite Database Integration plugin (or MySQL/MariaDB for staging/production parity)
+- PHP 8.3+ and WP-CLI
+- Node.js 20+ (for `npm install` + `npm run build` + Playwright visual QA)
+- Polylang Free configured with Vietnamese (`vi`) at root `/` and English (`en`) under `/en/`
+- Link or copy `theme/realistic-asia/` into `wp-content/themes/realistic-asia` and run `npm run build` first so `assets/dist/main.css` and `assets/dist/theme.min.js` exist.
 
 ## Commands
 
 ```bash
-# Start the site
-cd /c/wp-local/wordpress && php -S localhost:8080 -t . router.php
+# Install Node build/QA dependencies (sass, playwright-core)
+npm install
 
-# Rebuild CSS after a DESIGN.md change
+# Build design tokens (with WCAG contrast gate), compressed CSS, and minified JS
 npm run build
 
-# Lint every PHP file
+# Lint all PHP files in theme/realistic-asia
 npm run lint:php
 
-# Re-extract from the legacy API
+# Compile & verify English .mo translation binary
+npm run lang:ra
+npm run lang:check
+
+# Package installable WordPress theme zip into dist/
+npm run package
+
+# Visual QA & parity checks (requires local WP running)
+npm run qa
+npm run parity
+npm run redirects
+
+# Legacy API extraction & idempotent WP-CLI content import (run from WP root)
 node scripts/extract-content.mjs
+RA_PROJECT="<path-to-this-repo>" php wp-cli.phar eval-file "<path-to-this-repo>/scripts/import-content.php"
+RA_MEDIA=1 RA_PROJECT="<path-to-this-repo>" php wp-cli.phar eval-file "<path-to-this-repo>/scripts/import-content.php"
 
-# Re-import (idempotent)
-cd /c/wp-local/wordpress
-RA_PROJECT="H:/github/toolsd-vscode/web-sumi" \
-  php ../wp-cli.phar eval-file "H:/github/toolsd-vscode/web-sumi/scripts/import-content.php"
-
-# Continue the media import
-RA_MEDIA=1 RA_PROJECT="..." php ../wp-cli.phar eval-file ".../scripts/import-content.php"
-
-# Check redirect coverage
-node scripts/check-redirects.mjs
-
-# Re-rank content for translation order
-node scripts/rank-content.mjs
+# Apply Vietnamese translation batches (add RA_PUBLISH=1 after human review)
+RA_PROJECT="<path-to-this-repo>" php wp-cli.phar eval-file "<path-to-this-repo>/scripts/apply-translations.php"
 ```
+
+## Immediate Next Priorities (For Incoming AI)
+
+1. **Spin up local WordPress with `theme/realistic-asia` active** and run `npm run build` + `npm run lint:php` + `npm run lang:check`.
+2. **Visual & UX parity audit against `https://realisticasia.com/` and `docs/design-guideline.html`:**
+   - Review all 17 templates at `390px`, `768px`, and `1440px` (`npm run qa` / Playwright).
+   - Polish Homepage, Tour detail (234 URLs), City detail (175 URLs), Destination detail (15 URLs), Tour archive filters, Blog archive/detail, and Enquiry page for Vietnamese & English string lengths.
+   - Verify Vietnamese diacritic rendering (`Noto Serif` + `Be Vietnam Pro`) across headings, buttons, and cards.
+3. **Complete remaining functional & template scope (Track F5 / Track C / Track H):**
+   - Audit `single-ra_job.php` + Jobs archive (8 URLs) and confirm `/free-trip-for-two/*` status with the project owner.
+   - Verify tour commercial preparation meta (`price`, `sale_price`, `currency`, `price_type`, `deposit_amount`) registration in `inc/fields.php` (hidden in v1.0, ready for v2.0).
+   - Ensure `home.php` and `search.php` Polylang query behavior works cleanly on both SQLite and MySQL.
+   - Verify accessibility (keyboard focus, mega menu, mobile drawer, search overlay, form labels/errors, WCAG contrast) and Core Web Vitals.
+4. **Content import & Vietnamese translation rollout (Track G):**
+   - Rehearse full `scripts/import-content.php` import (234 tours, 208 posts, 175 cities, 15 destinations, 8 jobs, media) on MySQL staging.
+   - Continue Vietnamese translation batches ordered by `migration/content-ranking.json` using `migration/glossary.md` and `scripts/apply-translations.php`.
+   - Resolve the 22 pending URL decisions in `migration/URL-DECISIONS.md` and request Google Search Console / GA4 data before production cutover.
+
+## Known Technical Notes
+
+- **`home.php` and `search.php` custom queries:** Both templates run explicit queries because Polylang narrows the main query for static posts pages and search before theme hooks run. Keep comments in sync if Polylang behavior changes.
+- **SQLite vs MySQL:** Local development may use SQLite, but always rehearse content imports and redirect sweeps on MySQL/MariaDB before production launch.
+- **Empty review & price states:** Never fabricate reviews, ratings, or tour prices (`PRODUCT.md`). Review sections and `AggregateRating` / `Offer` JSON-LD stay hidden until real data exists.
+- **Polylang duplicate taxonomy terms:** `ra_find_term()` picks whichever language term holds posts; tidy duplicates once translation batches complete.

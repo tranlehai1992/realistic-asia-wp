@@ -1,82 +1,89 @@
 # Realistic Asia Website
 
+## AI Handoff — Read First
+
+Before starting any task in a new session or environment, read these files in order:
+
+1. `HANDOVER.md` — current build status, local setup, exact commands, and remaining priorities.
+2. `docs/ai-continuity.md` — source-of-truth authority order and update rules.
+3. `docs/roadmap.md` — track-by-track status snapshot and remaining work.
+4. `PRODUCT.md` — durable product truth (positioning, constraints, non-fabrication rules).
+5. `DESIGN.md` & `docs/design-guideline.html` — approved v1.0 design tokens and visual review surface.
+6. `docs/decisions.md` — approved architectural, multilingual, and migration decisions.
+
 ## Project Context
 
-This repository is for rebuilding the Realistic Asia website as a maintainable WordPress project.
+This repository is for rebuilding the Realistic Asia website (`https://realisticasia.com/`) as a maintainable WordPress project.
 
-The site should use WordPress as the CMS and a custom coded theme for the frontend. Do not use Elementor or other page builders for core layouts.
+The site uses WordPress as the CMS and a custom-coded theme (`theme/realistic-asia/`) for the frontend. Do not use Elementor or other page builders for core layouts.
 
 ## Core Decisions
 
 - WordPress is the content management system.
-- The frontend is a custom coded WordPress theme.
-- Structured fields use custom-coded meta boxes. ACF Pro is not used; see the 2026-09-02 decision in `docs/decisions.md`.
-- Multilingual content uses Polylang free. WPML is not used.
-- Vietnamese is the first build language and the primary language for the initial website implementation.
-- English remains a required multilingual target and should be planned from the start.
-- The initial Vietnamese site should live at the root URL.
-- English should live under `/en/` unless a later SEO decision changes this.
-- Content must be driven by custom post types, taxonomies, ACF fields, menus, widgets, or WordPress options.
+- The frontend is a custom-coded WordPress theme (`theme/realistic-asia/`).
+- Structured fields use custom-coded meta boxes registered centrally in `theme/realistic-asia/inc/fields.php`. ACF Pro is not used; see the 2026-09-02 decision in `docs/decisions.md`.
+- Multilingual content uses Polylang Free. WPML is not used.
+- Vietnamese is the primary language and lives at the root URL (`/`).
+- English lives under `/en/`.
+- Content must be driven by custom post types, taxonomies, custom meta box fields, menus, widgets, or WordPress options.
 - Do not hard-code tour, destination, experience, review, or blog content in templates.
+- Never fabricate reviews, ratings, prices, or company claims (`PRODUCT.md`).
 
 ## Expected Content Types
 
-- Destination
-- Tour
-- Experience
-- Travel Style
-- Review
-- Blog Post
-- Responsible Travel Project
-- FAQ
-- Enquiry
+- Destination (`ra_destination`)
+- City (`ra_city`)
+- Tour (`ra_tour`)
+- Experience (`ra_experience`)
+- Responsible Travel Project (`ra_project`)
+- Job (`ra_job`)
+- Review (`ra_review`)
+- Enquiry (`ra_enquiry`, private)
+- Blog Post (`post`)
+- Taxonomies: Travel Style, Destination/Region links, Duration, Blog Categories, FAQ support
 
 ## Design Direction
 
-Use a premium editorial travel style: warm, local, trustworthy, image-led, and conversion-focused. The initial copy, labels, CTA text, and component previews should be written in Vietnamese first.
+Use a premium editorial travel style: warm, local, trustworthy, image-led, and conversion-focused. The primary copy, labels, CTA text, and component previews are written in Vietnamese first, with English translated via `theme/realistic-asia/languages/en_US.po`.
 
-Reference the visual preview in `docs/design-guideline.html` before building UI.
+Reference `DESIGN.md` (locked v1.0 tokens) and `docs/design-guideline.html` before building or modifying UI.
 
-Use `PRODUCT.md` for durable product truth and `DESIGN.md` for machine-readable visual rules. The HTML guideline remains the human-reviewable visual surface; check `docs/decisions.md` for its current approval status.
+Approved design system:
 
-Preferred design system:
-
-- Primary color: deep forest green.
-- Accent color: warm clay / terracotta.
-- Background: ivory / warm white.
+- Primary color: deep forest green (`#1c4234`).
+- Accent color: warm clay / terracotta (`#b55d3d`).
+- Background: ivory / warm white (`#faf7f2`).
 - Text: charcoal.
-- Heading font direction: Vietnamese-safe editorial serif, currently Noto Serif.
-- Body font direction: Vietnamese-safe clean sans-serif, currently Be Vietnam Pro.
-- Radius: 6-8px.
+- Heading font: Vietnamese-safe editorial serif (`Noto Serif`).
+- Body font: Vietnamese-safe clean sans-serif (`Be Vietnam Pro`).
+- Radius: 6–8px.
 - Avoid nested cards, generic page-builder layouts, and decorative clutter.
 
 ## Coding Rules
 
 - Keep templates reusable and data-driven.
-- Prefer `get_template_part()` or the chosen theme component pattern for repeated UI.
+- Prefer `get_template_part()` for repeated UI.
 - Escape dynamic output with `esc_html()`, `esc_url()`, `esc_attr()`, or `wp_kses_post()` as appropriate.
 - Use `wp_get_attachment_image()` for WordPress-managed images.
-- Use translation functions for all theme strings: `__()`, `_e()`, `esc_html__()`, `esc_attr__()`.
-- Keep all custom post type and taxonomy registrations centralized.
-- Keep custom meta box and field definitions centralized and documented. Registration lives in `inc/fields.php`, not scattered across templates.
-- Keep CSS and JS organized through the theme build pipeline.
+- Use translation functions for all theme strings: `__()`, `_e()`, `esc_html__()`, `esc_attr__()`, with text domain `'realistic-asia'`.
+- Keep all custom post type and taxonomy registrations centralized (`inc/post-types/register.php`, `inc/taxonomies.php`).
+- Keep custom meta box and field definitions centralized and documented in `inc/fields.php`, not scattered across templates.
+- Keep CSS and JS organized through the build pipeline (`npm run build`).
 
 ## Impeccable Workflow
 
-- Impeccable is installed project-locally in `.agents/skills/impeccable` with Codex hooks in `.codex/hooks.json`.
-- The stored workflow is code-first in `.impeccable/config.json`.
-- Use Impeccable for design audit and refinement after understanding the task and the incumbent design system.
-- Prefer scoped commands such as audit, critique, harden, typeset, layout, adapt, and polish.
-- Treat colorize, bolder, and overdrive as deliberate creative changes that require alignment with the approved design direction.
+- Workflow configuration is stored code-first in `.impeccable/config.json`.
+- Use Impeccable (if available in the session) for design audit and refinement (`audit`, `critique`, `harden`, `typeset`, `layout`, `adapt`, `polish`) after understanding the incumbent design system.
+- Treat `colorize`, `bolder`, and `overdrive` as deliberate creative changes requiring alignment with the approved design direction.
 - Impeccable must not override these engineering rules, `PRODUCT.md`, WordPress content ownership, multilingual requirements, URL migration evidence, or approved design decisions.
 
 ## Quality Bar
 
 Before considering work complete:
 
-- Check responsive behavior.
+- Check responsive behavior (`390px`, `768px`, `1440px`).
 - Check that dynamic content can be edited from WordPress.
-- Check multilingual readiness.
-- Check accessibility basics: labels, focus states, contrast, alt text.
-- Check SEO basics: one H1, title/meta support, breadcrumb, schema where relevant.
-- Run available lint/build/test commands if the project has them.
+- Check multilingual readiness (`/` Vietnamese and `/en/` English; run `npm run lang:check`).
+- Check accessibility basics: labels, focus states, WCAG contrast (enforced by `npm run tokens`), alt text.
+- Check SEO basics: one H1, title/meta support, breadcrumb, JSON-LD schema where relevant.
+- Run `npm run build` and `npm run lint:php`.

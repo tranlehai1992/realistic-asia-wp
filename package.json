@@ -18,9 +18,7 @@
     "qa": "node scripts/qa-visual.mjs",
     "mirror": "node scripts/mirror-legacy.mjs",
     "parity": "node scripts/check-parity.mjs",
-    "redirects": "node scripts/check-redirects.mjs",
-    "demo:seed": "echo Run: RA_PROJECT=<repo> wp eval-file scripts/seed-demo.php",
-    "demo:purge": "echo Run: RA_PURGE_DEMO=1 wp eval-file scripts/seed-demo.php"
+    "redirects": "node scripts/check-redirects.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.62.1",

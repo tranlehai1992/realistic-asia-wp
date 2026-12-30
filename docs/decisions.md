@@ -367,242 +367,28 @@ Decision: Use the HospiCore sample as a completeness reference for anatomy, vari
 
 Reason: The sample is useful as a visual inventory but its inline-style, non-semantic markup is not a maintainable implementation model. Realistic Asia needs component detail that can move directly into custom WordPress template parts, ACF fields, WPML content, CSS tokens, and QA acceptance criteria.
 
-### 2026-09-10 - The Repository Carries More Than One Brand
+### 2026-12-30 - Standalone Realistic Asia Repository (ealistic-asia-wp)
 
-Decision: The repo hosts a second, unrelated website alongside Realistic Asia — TripADeal, stated by the project owner to be a client engagement. Each brand owns a directory under `theme/`, its own design contract, and its own content model. Nothing about Realistic Asia's content, palette, or copy is inherited by another brand.
+Decision: Extract 	heme/realistic-asia/ along with its design system, docs, URL inventory, migration mirror text, and build/lint scripts into the standalone repository https://github.com/tranlehai1992/realistic-asia-wp for dedicated Phase 2 execution.
 
-The two brands sell in opposite ways, and the content models diverge accordingly: Realistic Asia is enquiry-led with no published price, TripADeal is fixed-price packages booked online. Draft model in `docs/tripadeal/content-model.md`.
-
-What is shared is tooling, not brand: the token build, the SCSS pipeline, the repeatable-group meta box pattern, the escaping and translation rules in `AGENTS.md`, and the QA scripts.
-
-Consequence for the token build: `scripts/build-tokens.mjs` no longer hard-codes `DESIGN.md` or `theme/realistic-asia/`. Both come from `themes.json`, and the script takes `--theme=<slug>`.
-
-Consequence for the contrast contract: the 12 pairs previously hard-coded in the script named Realistic Asia tokens (`forest`, `clay`, `ivory`), which no other brand has. Each design file now declares its own `contrast:` block in front matter. A design file with no contrast block fails the build rather than skipping the check, and a pair with a non-numeric `min` or a non-hex color is rejected instead of silently passing — both would have compared against `NaN` and waved the pair through.
-
-Reason: adding a second brand by copying the first is how two codebases start drifting under one repo. Making the brand-specific parts declarative keeps one pipeline honest for both.
-
-### 2026-09-10 - We Rebuild The Whole Platform; The Salesforce Portal Is A Requirements Reference
-
-Scope was clarified in steps over the day. The settled understanding, confirmed by the project owner:
-
-**We build all of it** — the public website, the website admin, the commerce data layer (deals, departures, price, inventory, orders, customers), and a merchant/supplier reporting capability equivalent to the existing one. The existing Salesforce merchant portal (`tripadeal.my.site.com/TADMerchantPortal`) is a **reference for requirements**, not a system we keep and integrate with. It is a supplier-facing reporting surface; see `docs/tripadeal/portal-findings.md`.
-
-Ownership within our own build:
-
-- **Our commerce data layer is the source of truth** for price, inventory, departures, orders and customers. It is where row-locking, transactions and PCI handling live — not WordPress, which has none of that discipline.
-- **WordPress owns the website and its admin**: editorial content, presentation, SEO, URLs and merchandising, plus a read copy of the deal data it renders and filters.
-- **The merchant reporting portal is ours too**, reading from the commerce data layer.
-
-Bookings and payment write to the commerce layer, never to WordPress.
-
-(An intermediate draft of this entry had Salesforce staying as the source of truth with WordPress integrating into it. That was based on a since-retracted description of the portal as live order management; it does not reflect the decision.)
-
-Consequence: the first blocking dependency is the **data contract between our commerce layer and WordPress** — what WordPress reads, in what shape, how fresh, and how it degrades when the sync is down. Because both sides are ours, it is defined rather than discovered, and it lets the website and the commerce layer be built in parallel. `admin-recon` on the Salesforce portal informs the requirements — the entities, fields and merchant workflow to reproduce — not an integration API. Draft model in `docs/tripadeal/content-model.md`.
-
-### 2026-09-10 - The Commerce-to-WordPress Data Contract Is Agreed
-
-Decision: all six open questions in `docs/tripadeal/data-contract.md` are settled as recommended.
-
-1. **Price arrives resolved.** The commerce layer computes the component roll-up and sends one number; WordPress never does the arithmetic. Two systems doing the same sum eventually disagree, and the day they do, the page advertises a price the checkout refuses.
-2. **Departures carry a stable id.** The date is a label, not the key. Under a composite key, moving a departure two days reads as delete-and-recreate and loses the post, its URL and anything merchandised onto it.
-3. **Two staleness thresholds.** Price fails closed at two hours; availability fails open at thirty minutes. A wrong price is a broken promise; a wrong band is an annoyance the booking step corrects anyway.
-4. **Checkout is hosted by the commerce layer**, reached by redirect. This keeps card data, and therefore PCI scope, out of the CMS and its plugin update cycle.
-5. **Reviews sync, gated three ways** — tied to a real completed order, moderated, and consented — and the aggregate is computed by the commerce layer over the full verified set. WordPress averaging its publishable subset would produce a rating describing nothing real.
-6. **English at the root, Vietnamese under a prefix, prices in USD** (settled earlier the same day).
-
-Reason for approving 1, 3 and 5 together: they are one principle in three costumes — show only what a source stands behind, and when in doubt show nothing. Deciding them separately invites an inconsistent set.
-
-Consequence: this was the project's critical path, and it is no longer on it. Phase 1 (templates) and Phase 3 (sync) now run in parallel; see `docs/tripadeal/build-plan.md`. What remains from the commerce team is an implementation fact — endpoint, auth, field names — not a decision.
-
-### 2026-09-10 - Adopt The Source Brand's Token Architecture, Not Just Its Colours
-
-Decision: `theme/tripadeal/DESIGN.md` adopts the architecture the brand already publishes — a `neutral` ramp, a `brand` ramp, and a semantic role layer (`text-*`, `surface-*`, `border-*`, `icon-*`, `cta-*`, `action-*`) — rather than the ad-hoc names a first pass invented. Motion durations and easings are theirs too. Contrast pairs are declared on **role** names and resolved through their aliases by the build.
-
-Reason: the first pass took the colours and left the structure behind, which is the half that actually prevents drift. Without `text-secondary`, every template author picks a raw ramp step, and by the third template the system has two greys doing the same job. Verifying contrast on the role rather than the ramp value means the check covers what templates actually name.
-
-Deliberate deviations, all for legibility, recorded in the file's Provenance table: primary CTA and links use `brand-600` rather than the `brand-400` the source uses, because `brand-400` scores 2.23 on white; and link hover **darkens** to `brand-700` where the source lightens to `brand-500`, which would drop a link to 3.26 and out of AA.
-
-Consequence: 71 colour tokens and 20 contrast pairs, all verified on each build. The theme stylesheet was remapped to the role names in the same change.
-
-### 2026-09-10 - Iconography Is Lucide
-
-Decision: **Lucide**, MIT-licensed. The source site uses Font Awesome Pro, a paid licence in the same category as its FuturaBT display face; Lucide costs nothing, and Realistic Asia already uses it here, so both brands share one icon vocabulary.
-
-The named set — 47 icons in six functional groups — is in `theme/tripadeal/DESIGN.md`, and every name in it was verified against Lucide's published index rather than written from memory. That check earned its place immediately: Lucide has renamed its noun-second icons, so `check-circle`, `alert-triangle`, `alert-circle` and `x-circle` no longer exist, and `filter` never did. Four of those five would have shipped into the contract unverified.
-
-Adding an icon means adding it to that table first. An icon used in a template but absent from the table is undocumented vocabulary, which is how one set quietly becomes two.
-
-### 2026-09-10 - The TripADeal Guideline Is Generated, Not Written
-
-Decision: `docs/tripadeal/design-guideline.html` is produced by `scripts/build-guideline.mjs` from `theme/tripadeal/DESIGN.md`, and its component previews are rendered by the theme's own compiled stylesheet. Contrast ratios are computed at generation time rather than transcribed. It is not edited by hand.
-
-Reason: the Realistic Asia guideline was authored by hand, kept its own copy of the tokens in an inline `<style>`, and never loaded the theme's CSS. It drifted — the same 22 colours ended up described under two sets of names, and reconciling them became its own task on 2026-09-02. Generating the page removes the possibility rather than the symptom: there is no second copy of a value to disagree, and the previews cannot show something the theme does not produce.
-
-Consequence: reviewing the guideline is reviewing the contract. Approving what the page shows approves what the build emits, because they are the same source. The front-matter parser is now shared through `scripts/lib/design.mjs` so the token build and the guideline build cannot read the contract differently.
-
-Realistic Asia keeps its hand-written guideline for now; converting it is a separate task and is not urgent while the token build is already the enforcing layer.
-
-### 2026-09-10 - Read The Client's Admin For Schema, Not For Data
-
-Decision: `scripts/admin-recon.mjs` captures the existing back office's structure — table column headers, form field names, types, required flags, select options — and does not capture table rows. Output is gitignored. The login step opens a browser for a human to sign in and stores only session cookies, outside the repository; the tool never receives a password.
-
-Reason: what a rebuild needs from an admin system is which entities exist and what fields they carry. The rows are other people's names, bookings and payment details, and copying them into this repo would add risk without adding design information. Verified against a fixture on 2026-09-10: column headers and field definitions were captured, row values and hidden CSRF fields were not.
-
-Not handling the password is the same principle applied to credentials: two-factor prompts, SSO and bot challenges are a person's job, and a session cookie is a smaller thing to hold than a password.
-
-### 2026-09-10 - Do Not Circumvent The Client Site's Bot Protection
-
-Decision: `tripadeal.com.au` sits behind a Cloudflare managed challenge. Reading it was attempted twice with a real browser, headless and headed; both stopped at the interstitial. The route is abandoned. Traffic-obfuscation tooling was proposed and declined.
-
-Reason: the challenge is an access control the site owner put in place. On a client engagement the vendor path is authorisation — an IP allowlist, staging credentials, or a content export — not evasion of the client's own WAF. Needing to sneak past it is a sign the access request has not been made yet.
-
-Consequence: the TripADeal content model is derived from the public business model and is explicitly marked unverified. This costs less than it appears. The 2026-08-27 decision above already established that a crawled SPA's generated markup is not a valid reference for theme implementation, and TripADeal is also an SPA. What is actually needed from the client is the reservation-system integration contract and the brand assets, neither of which a crawl would have produced.
+Verified baseline at handoff:
+- 60 theme files (48 PHP files passing pm run lint:php, 17 root templates, 15 	emplate-parts/, 14 inc/ modules).
+- Theme string translations compiled and verified (languages/en_US.po + en_US.mo via scripts/build-mo.mjs).
+- Built-in enquiry form spam protection (nonce, honeypot a_website, IP-hashed transient rate limiting in inc/enquiry.php).
+- Build pipeline verified (scripts/build-tokens.mjs WCAG contrast check, Sass CSS, scripts/build-js.mjs, scripts/package-theme.mjs).
 
 ## Pending
 
-Stack items now have written recommendations in `docs/stack-proposal.md` awaiting approval:
+Stack items with written recommendations in docs/stack-proposal.md awaiting final confirmation before production launch:
 
-- Final starter stack: plain custom theme, Sage, or Timber. Recommended: plain custom theme.
-- SEO plugin: Rank Math or Yoast. Recommended: Rank Math.
-- Form plugin: Fluent Forms or Gravity Forms. Recommended: Fluent Forms.
-- CSS approach: SCSS with custom properties, or Tailwind. Recommended: SCSS.
-- Build pipeline. Recommended: Vite.
-- Local development environment. Team-dependent.
-- Hosting and deployment workflow. Deferred, needs a dated checkpoint.
+- SEO plugin: Rank Math or Yoast (theme ships native SEO/JSON-LD in inc/seo.php in the meantime).
+- Form plugin: Fluent Forms or Gravity Forms (theme ships native enquiry form + spam protection in inc/enquiry.php in the meantime).
+- Hosting, MySQL staging import rehearsal, and deployment workflow.
 
-Still open and not covered by the stack proposal:
+Still open for business/product confirmation:
 
-- Whether booking, account, and checkout remain in phase one. Blocks Track F5 sizing.
-- Whether the `/free-trip-for-two/*` campaign remains active.
-- Whether enquiries must reach a CRM. May override the form plugin choice.
-- Translation approach and ownership for Track G6.
-- Fate of the numeric ID prefix in `/cities/:id-:slug` and `/travel-blogs/:id-:slug`.
-- Formal approval of `DESIGN.md` and `docs/design-guideline.html` as design system v1.0.
-- Initialise git. The repository is not currently under version control.
-
-### 2026-09-11 - TripADeal international: sixteen decisions taken in one pass
-
-Decided by the client contact, who confirmed they hold the authority to decide.
-Recorded here because several of them are cheap now and expensive later.
-
-**Brand**
-
-1. **Use the Qantas Frequent Flyer co-branded lockup**, not the standalone
-   wordmark. Taken against the recommendation, deliberately: this is a
-   feasibility build for a new strategy, and the point of building it is to see
-   whether the proposition works before a contract exists. The constraint that
-   follows is written into `HANDOVER.md`: the lockup carries a third party's
-   trademark, so this build must not be put on a public host until the
-   partnership is confirmed to extend to the international edition.
-2. **`loyalty_earn` is 0.** The value of 3 was invented for the demo. A points
-   rate is a promise, and there is no programme behind it yet.
-
-**Commerce**
-
-3. **The order desk gets its own page on the commerce service**, not a screen in
-   wp-admin. Pulling customer data into WordPress would undo the separation that
-   keeps the CMS out of PCI scope.
-5. **The commerce service runs from local for now**, and later on a server under
-   a **different domain** from the website. Confirmed as settled.
-7. **Payment, when it arrives, is hosted by the provider.** Phase one ships with
-   no gateway at all: customers still submit an order, the desk still receives
-   it, and the mechanism is proven before money is involved.
-8. **`order_ref` is authoritative for reconciliation**, with the provider's
-   reference stored beside it, so changing provider does not orphan history.
-9. **Held orders expire after 30 minutes.** Confirmed orders hold their seats
-   until someone acts; after seven days unpaid they are flagged for the desk
-   rather than cancelled automatically.
-10. **`release-stale` runs from system cron on the commerce host**, every five
-    minutes. WP-Cron fires on traffic, so it stops overnight - exactly when
-    abandoned holds need collecting.
-
-**Migration and content**
-
-4. **Money is formatted with comma grouping in both languages.** The amounts are
-   USD; a Vietnamese thousands separator beside a dollar sign can read as a
-   decimal, and a misread price is a legal problem rather than a cosmetic one.
-6. **The legacy URL inventory comes from a crawl using the real browser**, after
-   trying the sitemap the same way. Search Console export was recommended and
-   not chosen.
-16. **Imagery comes from the existing website**, not from generated
-    placeholders. The generator stays in the repository for the case where a
-    deal has no photograph yet.
-14. No `.ico` favicon; the SVG pair covers current browsers.
-15. Demo content stays for review and is purged before any public host.
-
-**Not yet answered** - proceeding on the recommendation, reversible on request:
-11 (translate "Deal" as "Ưu đãi"), 12 (address the reader as "quý khách"),
-13 (translate the interface only, not demo deal content).
-
-### 2026-09-11 - Own domain, and cruise is in scope
-
-**The international edition gets its own domain**, chosen after the review. It
-does not take over `www.tripadeal.com.au`.
-
-Two consequences, one good and one that needs work:
-
-- **The redirect map is moot.** It only matters when a new site takes over a
-  domain. All 9,397 legacy deal URLs keep working where they are, so
-  `migration/tripadeal-redirects.csv` stops being a blocker and the client's
-  URL inventory stops being something we are waiting on. The machinery stays;
-  it costs nothing and a later domain move would need it.
-- **The new domain has no search history**, so the SEO question changes shape.
-  It is no longer "preserve what exists" but "two sites selling overlapping
-  trips in different currencies and languages". That is an hreflang and
-  canonical problem, and it is not yet designed.
-
-**The product range matches the existing site**: the same things are sold, with
-price and language changed. That brings cruise into scope, which is 97% of the
-legacy URL inventory and is not modelled at all. See `docs/tripadeal/cruise.md`.
-
-### 2026-09-11 - Cruise content comes from our own system and publishes itself
-
-Cruise itineraries are fed from the commerce layer we own, and they publish
-automatically rather than waiting for an editor.
-
-That inverts the rule the tour model is built on - the sync creates drafts
-because a deal must not appear merely because a feed mentioned it - so the rule
-gains a split rather than an exception:
-
-**Content the system authors publishes itself. Content a person authors waits
-for that person.**
-
-A tour still arrives as a draft, because its pitch, itinerary and fine print are
-written by hand and the page is not ready until they exist. A cruise arrives
-complete, so waiting for a human adds nothing except three thousand items in a
-queue nobody will work through.
-
-Two consequences that have to be designed rather than discovered:
-
-1. **Auto-publish is gated on completeness, not unconditional.** A cruise with
-   no fare, no sailing or no ports would otherwise publish as a broken page. The
-   gate is what replaces the editor's judgement, so it has to be explicit and it
-   has to say why when it holds something back.
-2. **The sync owns cruise editorial fields, and the admin must say so.** Today
-   `tad_syncable_fields()` keeps the sync out of editorial fields precisely so a
-   feed cannot overwrite someone's work. For cruise the feed *is* the author, so
-   those fields become read-only in wp-admin the way the commerce box already
-   is. Anything else invites an editor to spend an afternoon on text the next
-   sync discards.
-
-**Still open, and not blocking:** where our system gets the cruise data. This
-answers where WordPress gets it from, which is what the website side needed.
-
-### 2026-09-11 - The order desk has accounts, not a shared password
-
-Building the desk brought a choice the earlier decision did not cover: how
-staff prove who they are. A shared password would have been a tenth of the
-code.
-
-It would also have made `order_events.actor` a decoration. The audit trail
-exists to answer "who changed this and when", and "the office" is not an
-answer - so the desk has per-person accounts, scrypt-hashed passwords, and
-sessions stored as hashes of their tokens.
-
-Two roles: `agent` works the queue, `admin` can also release stale holds. That
-is as much role machinery as a desk this size justifies; anything finer should
-wait until somebody asks for it.
-
-**This is not an identity provider and should not grow into one.** If the desk
-outlives the pilot, accounts belong in whatever the company already uses to
-sign people in and out, because that is where leavers get removed.
+- Whether the /free-trip-for-two/* campaign remains active (migration/URL-DECISIONS.md).
+- Whether enquiries must integrate with an external CRM.
+- Translation workflow and native review ownership for Track G6 (remaining tours and blog posts).
+- Fate of the numeric ID prefix in /cities/:id-:slug and /travel-blogs/:id-:slug.
+- Google Search Console & GA4 access for Track B priority ranking before production cutover.

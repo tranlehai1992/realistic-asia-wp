@@ -7,8 +7,8 @@
  * page keeps showing English for a fix that was made weeks ago. A .po with no
  * compiler beside it is a translation that silently does not apply.
  *
- * Usage: node scripts/build-mo.mjs theme/tripadeal/languages/vi.po
- *        node scripts/build-mo.mjs --check theme/tripadeal/languages/vi.po
+ * Usage: node scripts/build-mo.mjs theme/realistic-asia/languages/en_US.po
+ *        node scripts/build-mo.mjs --check theme/realistic-asia/languages/en_US.po
  *
  * --check compiles and compares rather than writing, so a reviewer can ask
  * whether the .mo beside the .po is the one that .po makes.

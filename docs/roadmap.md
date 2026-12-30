@@ -1,6 +1,10 @@
 # Roadmap
 
-Last updated: 2026-09-02
+Last updated: 2026-12-30
+
+> **Status Snapshot (`2026-12-30` — Standalone Handoff `realistic-asia-wp`):**
+> - **Completed:** Design System v1.0 locked (`DESIGN.md` + `docs/design-guideline.html`); WordPress theme foundation (`theme/realistic-asia/`, 60 files, 48 PHP files linted OK); 17 root templates including dedicated `single-ra_city.php`, `single-ra_destination.php`, `single-ra_experience.php`, `single-ra_project.php`, `single-ra_job.php`, `single-ra_tour.php`; custom meta boxes & reusable repeatable-group editor (`inc/fields.php`); native enquiry form with honeypot + IP rate-limit spam protection (`inc/enquiry.php`); compiled theme i18n (`languages/en_US.po/.mo`); SCSS/JS/token build pipeline (`npm run build`); SEO/JSON-LD (`inc/seo.php`); legacy redirect layer (`781/803` URLs resolved in `inc/redirects.php`); legacy mirror text + batch-1 Vietnamese translations (`migration/`).
+> - **Next Up (Phase 2 Execution):** Live visual parity audit against `realisticasia.com`, responsive/diacritic/a11y QA (Track H), MySQL staging rehearsal of `scripts/import-content.php`, remaining Vietnamese translation batches (Track G6), and resolving the 22 open URLs in `migration/URL-DECISIONS.md` + Track B GSC/GA4 evidence before production cutover.
 
 This roadmap replaces the original linear seven-phase plan. Three changes drove the revision:
 
@@ -88,9 +92,9 @@ Blocks: Track C, Track E, Track F
 - [x] Field layer: custom meta boxes, no ACF Pro.
 - [x] Multilingual: Polylang free, no WPML.
 - [x] Booking: v2.0, deposit-to-reserve. v1.0 carries minimal preparation only.
-- [ ] **Approve `DESIGN.md` and `docs/design-guideline.html` as v1.0.** This now blocks all of Track F.
-- [ ] Approve the remaining items in `docs/stack-proposal.md`: theme starter, SEO plugin, form plugin, CSS approach, build pipeline.
-- [x] Initialise git.
+- [x] **Approve `DESIGN.md` and `docs/design-guideline.html` as v1.0.** Locked on 2026-09-02 (Track D complete).
+- [ ] Approve the remaining items in `docs/stack-proposal.md`: optional SEO plugin, optional form plugin (native `inc/seo.php` and spam-protected `inc/enquiry.php` already cover v1.0).
+- [x] Initialise git (standalone repo `https://github.com/tranlehai1992/realistic-asia-wp`).
 - [ ] Confirm whether the `/free-trip-for-two/*` campaign remains active.
 - [ ] Confirm whether enquiries must reach a CRM. May decide the form plugin.
 
@@ -163,7 +167,7 @@ Status: **Complete** as of 2026-09-02, except the plugin choices still open in T
 - [x] Scalar meta registered with schemas.
 - [x] Field groups documented in `inc/fields.php`.
 - [x] Polylang configured: Vietnamese default at root, English under `/en/`.
-- [ ] Set up theme string translation through `.po` files, since Polylang free has no admin string translation.
+- [x] Set up theme string translation through `.po` files (`languages/realistic-asia.pot`, `languages/en_US.po`, `languages/en_US.mo` via `scripts/build-mo.mjs`).
 - [x] Redirect layer in `inc/redirects.php`; 781/803 legacy URLs resolve.
 
 ## Track F - Templates
@@ -180,9 +184,9 @@ Sixteen template families from `docs/site-inventory/implementation-scope.md`, gr
 - [x] Breadcrumb, parameterised CTA, enquiry form.
 
 ### F2 - Highest URL volume
-- [x] Tour detail (234 URLs).
-- [x] Blog detail (208 URLs).
-- [x] City detail (175 URLs), via `singular.php`.
+- [x] Tour detail (234 URLs) via `single-ra_tour.php`.
+- [x] Blog detail (208 URLs) via `single.php`.
+- [x] City detail (175 URLs) via dedicated `single-ra_city.php`.
 
 ### F3 - Archives and listings
 - [x] Tour archive with pagination and filters on destination, duration, and travel style.
@@ -197,7 +201,7 @@ Sixteen template families from `docs/site-inventory/implementation-scope.md`, gr
 - [x] Contact page with enquiry form; enquiries stored and emailed.
 
 ### F5 - Conditional and utility
-- [ ] Jobs archive, job detail, application form (8 URLs), if recruitment stays in scope.
+- [x] Job detail (`single-ra_job.php`), Experience detail (`single-ra_experience.php`), and Responsible Travel Project detail (`single-ra_project.php`) scaffolded; jobs archive & application form pending confirmation that recruitment stays in scope.
 - [ ] Campaign flow for `/free-trip-for-two/*`, only if the campaign is still active.
 - [ ] Account and booking templates are **out of scope**. They belong to v2.0. Keep `/book-now/*`, `/account/*`, and `/checkout` noindex so v2.0 can reuse the URLs.
 - [x] Legal pages, search results, 404.
