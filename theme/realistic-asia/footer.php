@@ -2,27 +2,42 @@
 /**
  * Site footer.
  *
- * Three-tier Deep Forest footer matching realisticasia.com (Top 4 columns:
- * Brand + Destinations + Explore + Info; Middle tier: Direct Contact + 4 local
- * offices in Hanoi, Bangkok, Siem Reap, Luang Prabang; Bottom legal bar), plus
- * a compact mobile-only quick-contact dock.
+ * Three-tier Deep Forest footer matching realisticasia.com:
+ * - Top: Brand mark + 3 editorial columns (For Travel Partners, Travel With Us, About Us)
+ * - Middle: Talk to Us (+84, +1 toll-free, request@realisticasia.com) + 4 local offices
+ * - Bottom: Dual Vietnamese business & international tour operator licence bar + legal links
+ * Plus a compact mobile-only quick-contact dock.
  *
  * @package RealisticAsia
  */
 
 declare( strict_types = 1 );
 
-$ra_nav              = ra_get_nav_data();
-$ra_top_destinations = array_slice( $ra_nav['destinations'], 0, 6 );
-$ra_contact_url      = ra_get_page_url( 'lien-he', '/lien-he/' );
-$ra_privacy_url      = ra_get_page_url( 'chinh-sach-bao-mat', '/chinh-sach-bao-mat/' );
-$ra_terms_url        = ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-va-dieu-kien/' );
+$ra_nav             = ra_get_nav_data();
+$ra_home_url        = function_exists( 'pll_home_url' ) ? (string) pll_home_url() : home_url( '/' );
+$ra_contact_url     = (string) ( $ra_nav['contact_url'] ?: home_url( '/lien-he/' ) );
+$ra_about_url       = (string) ( $ra_nav['about_url'] ?: home_url( '/gioi-thieu/' ) );
+$ra_responsible_url = (string) ( $ra_nav['responsible_url'] ?: home_url( '/du-lich-co-trach-nhiem/' ) );
+$ra_privacy_url     = (string) ( $ra_nav['privacy_url'] ?? ra_get_page_url( 'chinh-sach-bao-mat', '/chinh-sach-bao-mat/' ) );
+$ra_terms_url       = (string) ( $ra_nav['terms_url'] ?? ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-va-dieu-kien/' ) );
+$ra_partner_url     = add_query_arg( 'nhu-cau', 'partner', $ra_contact_url );
+$ra_agent_hub_url   = (string) apply_filters( 'ra_agent_hub_url', $ra_partner_url );
+$ra_dest_archive    = $ra_nav['dest_archive'] ?: home_url( '/diem-den/' );
+$ra_tour_archive    = $ra_nav['tour_archive'] ?: home_url( '/hanh-trinh/' );
+$ra_exp_archive     = $ra_nav['experience_archive'] ?: home_url( '/trai-nghiem/' );
+$ra_stories_url     = $ra_nav['stories_url'] ?: home_url( '/cau-chuyen/' );
+$ra_news_url        = (string) ( $ra_nav['news_url'] ?? $ra_stories_url );
+$ra_team_url        = (string) ( $ra_nav['team_url'] ?? ( $ra_about_url . '#team' ) );
+$ra_how_url         = (string) ( $ra_nav['how_url'] ?? ( $ra_about_url . '#how-we-work' ) );
+$ra_hotels_url      = (string) ( $ra_nav['hotels_url'] ?? ( $ra_responsible_url . '#accommodations' ) );
+$ra_brochures_url   = (string) ( $ra_nav['brochures_url'] ?? ( $ra_home_url . '#brochures' ) );
+$ra_tailor_url      = (string) ( $ra_nav['tailor_url'] ?? home_url( '/hanh-trinh-thiet-ke-rieng/' ) );
 ?>
 <footer class="site-footer">
 	<div class="container">
 		<div class="site-footer__grid">
 			<div class="site-footer__brand-block">
-				<a class="site-footer__brand-link" href="<?php echo esc_url( function_exists( 'pll_home_url' ) ? (string) pll_home_url() : home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+				<a class="site-footer__brand-link" href="<?php echo esc_url( $ra_home_url ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 					<span class="site-footer__emblem" aria-hidden="true">
 						<img src="<?php echo esc_url( RA_URI . '/assets/img/ra-mark-white.webp' ); ?>" alt="" width="34" height="37" loading="lazy" decoding="async">
 					</span>
@@ -32,23 +47,19 @@ $ra_terms_url        = ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-
 			</div>
 
 			<div class="site-footer__cols">
-				<?php if ( $ra_top_destinations ) : ?>
-					<nav aria-label="<?php esc_attr_e( 'Điểm đến nổi bật', 'realistic-asia' ); ?>">
-						<p class="site-footer__heading"><?php esc_html_e( 'Điểm đến', 'realistic-asia' ); ?></p>
-						<ul class="site-footer__list">
-							<?php foreach ( $ra_top_destinations as $ra_dest ) : ?>
-								<li>
-									<a href="<?php echo esc_url( $ra_dest['url'] ); ?>">
-										<?php echo esc_html( $ra_dest['title'] ); ?>
-									</a>
-								</li>
-							<?php endforeach; ?>
-						</ul>
-					</nav>
-				<?php endif; ?>
+				<nav aria-label="<?php esc_attr_e( 'Dành cho đối tác lữ hành', 'realistic-asia' ); ?>">
+					<p class="site-footer__heading"><?php esc_html_e( 'Dành cho đối tác lữ hành', 'realistic-asia' ); ?></p>
+					<ul class="site-footer__list">
+						<li><a href="<?php echo esc_url( $ra_agent_hub_url ); ?>"><?php esc_html_e( 'Cổng đối tác · Đăng nhập', 'realistic-asia' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $ra_partner_url ); ?>"><?php esc_html_e( 'Trở thành đối tác', 'realistic-asia' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $ra_brochures_url ); ?>"><?php esc_html_e( 'Bộ sưu tập ấn phẩm', 'realistic-asia' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $ra_hotels_url ); ?>"><?php esc_html_e( 'Khách sạn chọn lọc', 'realistic-asia' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $ra_news_url ); ?>"><?php esc_html_e( 'Tin tức & Cập nhật', 'realistic-asia' ); ?></a></li>
+					</ul>
+				</nav>
 
-				<nav aria-label="<?php esc_attr_e( 'Liên kết chân trang', 'realistic-asia' ); ?>">
-					<p class="site-footer__heading"><?php esc_html_e( 'Khám phá', 'realistic-asia' ); ?></p>
+				<nav aria-label="<?php esc_attr_e( 'Đồng hành cùng chúng tôi', 'realistic-asia' ); ?>">
+					<p class="site-footer__heading"><?php esc_html_e( 'Đồng hành cùng chúng tôi', 'realistic-asia' ); ?></p>
 					<?php if ( has_nav_menu( 'footer' ) ) : ?>
 						<?php
 						wp_nav_menu(
@@ -62,27 +73,17 @@ $ra_terms_url        = ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-
 						?>
 					<?php else : ?>
 						<ul class="site-footer__list">
-							<?php if ( ! empty( $ra_nav['tour_archive'] ) ) : ?>
-								<li><a href="<?php echo esc_url( $ra_nav['tour_archive'] ); ?>"><?php esc_html_e( 'Hành trình', 'realistic-asia' ); ?></a></li>
-							<?php endif; ?>
-							<?php if ( ! empty( $ra_nav['experience_archive'] ) ) : ?>
-								<li><a href="<?php echo esc_url( $ra_nav['experience_archive'] ); ?>"><?php esc_html_e( 'Trải nghiệm', 'realistic-asia' ); ?></a></li>
-							<?php endif; ?>
-							<?php if ( ! empty( $ra_nav['responsible_url'] ) ) : ?>
-								<li><a href="<?php echo esc_url( $ra_nav['responsible_url'] ); ?>"><?php esc_html_e( 'Du lịch có trách nhiệm', 'realistic-asia' ); ?></a></li>
-							<?php endif; ?>
-							<?php if ( ! empty( $ra_nav['stories_url'] ) ) : ?>
-								<li><a href="<?php echo esc_url( $ra_nav['stories_url'] ); ?>"><?php echo esc_html( $ra_nav['stories_title'] ?: __( 'Câu chuyện hành trình', 'realistic-asia' ) ); ?></a></li>
-							<?php endif; ?>
-							<?php if ( ! empty( $ra_nav['about_url'] ) ) : ?>
-								<li><a href="<?php echo esc_url( $ra_nav['about_url'] ); ?>"><?php echo esc_html( $ra_nav['about_title'] ?: __( 'Giới thiệu', 'realistic-asia' ) ); ?></a></li>
-							<?php endif; ?>
+							<li><a href="<?php echo esc_url( $ra_dest_archive ); ?>"><?php esc_html_e( 'Điểm đến', 'realistic-asia' ); ?></a></li>
+							<li><a href="<?php echo esc_url( $ra_tour_archive ); ?>"><?php esc_html_e( 'Phong cách du lịch', 'realistic-asia' ); ?></a></li>
+							<li><a href="<?php echo esc_url( $ra_exp_archive ); ?>"><?php esc_html_e( 'Trải nghiệm bản địa độc quyền', 'realistic-asia' ); ?></a></li>
+							<li><a href="<?php echo esc_url( $ra_tailor_url ); ?>"><?php esc_html_e( 'Hành trình thiết kế riêng', 'realistic-asia' ); ?></a></li>
+							<li><a href="<?php echo esc_url( $ra_stories_url ); ?>"><?php esc_html_e( 'Góc nhìn & Cảm hứng', 'realistic-asia' ); ?></a></li>
 						</ul>
 					<?php endif; ?>
 				</nav>
 
-				<nav aria-label="<?php esc_attr_e( 'Pháp lý', 'realistic-asia' ); ?>">
-					<p class="site-footer__heading"><?php esc_html_e( 'Thông tin', 'realistic-asia' ); ?></p>
+				<nav aria-label="<?php esc_attr_e( 'Về chúng tôi', 'realistic-asia' ); ?>">
+					<p class="site-footer__heading"><?php esc_html_e( 'Về chúng tôi', 'realistic-asia' ); ?></p>
 					<?php if ( has_nav_menu( 'legal' ) ) : ?>
 						<?php
 						wp_nav_menu(
@@ -96,12 +97,11 @@ $ra_terms_url        = ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-
 						?>
 					<?php else : ?>
 						<ul class="site-footer__list">
+							<li><a href="<?php echo esc_url( $ra_about_url ); ?>"><?php esc_html_e( 'Câu chuyện', 'realistic-asia' ); ?></a></li>
+							<li><a href="<?php echo esc_url( $ra_team_url ); ?>"><?php esc_html_e( 'Gặp gỡ đội ngũ', 'realistic-asia' ); ?></a></li>
+							<li><a href="<?php echo esc_url( $ra_how_url ); ?>"><?php esc_html_e( 'Cách chúng tôi làm việc', 'realistic-asia' ); ?></a></li>
+							<li><a href="<?php echo esc_url( $ra_responsible_url ); ?>"><?php esc_html_e( 'Du lịch có trách nhiệm', 'realistic-asia' ); ?></a></li>
 							<li><a href="<?php echo esc_url( $ra_contact_url ); ?>"><?php esc_html_e( 'Liên hệ tư vấn', 'realistic-asia' ); ?></a></li>
-							<?php if ( ! empty( $ra_nav['project_archive'] ) ) : ?>
-								<li><a href="<?php echo esc_url( $ra_nav['project_archive'] ); ?>"><?php esc_html_e( 'Dự án cộng đồng', 'realistic-asia' ); ?></a></li>
-							<?php endif; ?>
-							<li><a href="<?php echo esc_url( $ra_privacy_url ); ?>"><?php esc_html_e( 'Chính sách bảo mật', 'realistic-asia' ); ?></a></li>
-							<li><a href="<?php echo esc_url( $ra_terms_url ); ?>"><?php esc_html_e( 'Điều khoản và điều kiện', 'realistic-asia' ); ?></a></li>
 						</ul>
 					<?php endif; ?>
 				</nav>
@@ -112,9 +112,9 @@ $ra_terms_url        = ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-
 			<div class="site-footer__talk">
 				<p class="site-footer__heading"><?php esc_html_e( 'Liên hệ trực tiếp', 'realistic-asia' ); ?></p>
 				<ul class="site-footer__list">
-					<li><a href="tel:+84977860338">+84-977-860-338 (Hotline / WhatsApp)</a></li>
-					<li><a href="tel:+18009566340">+1 (800) 956-6340 (USA/Canada)</a></li>
-					<li><a href="mailto:enquiry@realisticasia.com">enquiry@realisticasia.com</a></li>
+					<li><a href="tel:+84977860338">+84 977 860 338</a></li>
+					<li><a href="tel:+18009566340">+1 (800) 956 6340 <span class="site-footer__note"><?php esc_html_e( '(Mỹ & Canada, miễn cước)', 'realistic-asia' ); ?></span></a></li>
+					<li><a href="mailto:request@realisticasia.com">request@realisticasia.com</a></li>
 				</ul>
 			</div>
 
@@ -127,7 +127,7 @@ $ra_terms_url        = ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-
 					</div>
 					<div>
 						<strong><?php esc_html_e( 'Thái Lan', 'realistic-asia' ); ?></strong>
-						<p>No. 71 G.P. House, Sap Road, Si Phraya, Bangrak, Bangkok 10500</p>
+						<p>No. 71 G.P. House, Ground Floor, Sap Road, Si Phraya, Bang Rak, Bangkok 10500</p>
 					</div>
 					<div>
 						<strong><?php esc_html_e( 'Campuchia', 'realistic-asia' ); ?></strong>
@@ -143,14 +143,7 @@ $ra_terms_url        = ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-
 
 		<div class="site-footer__bottom">
 			<p class="site-footer__copyright">
-				<?php
-				printf(
-					/* translators: 1: year, 2: site name. */
-					esc_html__( '© %1$s %2$s · GPĐKKD: 0105415322 (Cấp ngày 20/07/2011 tại Hà Nội)', 'realistic-asia' ),
-					esc_html( (string) gmdate( 'Y' ) ),
-					esc_html( get_bloginfo( 'name' ) )
-				);
-				?>
+				<?php esc_html_e( '© Công ty TNHH Realistic Asia. Bảo lưu mọi quyền. Giấy chứng nhận ĐKDN số 0105415322, cấp ngày 20/07/2011 bởi Sở Kế hoạch & Đầu tư TP. Hà Nội. Giấy phép Kinh doanh Dịch vụ Lữ hành Quốc tế số 01-1665/2022/CDLQGVN-GP LHQT.', 'realistic-asia' ); ?>
 			</p>
 			<p class="site-footer__legal-links">
 				<a href="<?php echo esc_url( $ra_privacy_url ); ?>"><?php esc_html_e( 'Chính sách bảo mật', 'realistic-asia' ); ?></a>
@@ -170,7 +163,7 @@ $ra_terms_url        = ra_get_page_url( 'dieu-khoan-va-dieu-kien', '/dieu-khoan-
 		<span><?php esc_html_e( 'Gọi điện', 'realistic-asia' ); ?></span>
 	</a>
 	<a class="mobile-dock__cta" href="<?php echo esc_url( $ra_contact_url ); ?>">
-		<?php esc_html_e( 'Thiết kế hành trình', 'realistic-asia' ); ?>
+		<?php esc_html_e( 'Yêu cầu tư vấn', 'realistic-asia' ); ?>
 	</a>
 </div>
 

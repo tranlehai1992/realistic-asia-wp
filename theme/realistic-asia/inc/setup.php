@@ -46,22 +46,31 @@ function ra_setup(): void {
 	);
 
 	/*
-	 * Image sizes follow the card and hero specifications in the design system.
-	 * Crops are hard-cropped so cards keep a consistent grid rhythm; heroes are
-	 * soft so editorial photography is not decapitated.
+	 * Image sizes follow the card, portrait tile, and hero specifications in
+	 * the design system. Cards and portraits are hard-cropped at Retina-ready
+	 * dimensions so cover-fit grids never upscale low-res thumbnails; heroes
+	 * stay soft-cropped so editorial photography is not decapitated.
 	 */
-	add_image_size( 'ra-card', 720, 480, true );
-	add_image_size( 'ra-card-wide', 1080, 608, true );
+	add_image_size( 'ra-card', 900, 600, true );
+	add_image_size( 'ra-portrait', 600, 800, true );
 	add_image_size( 'ra-hero', 2000, 1100, false );
 	add_image_size( 'ra-thumb', 320, 220, true );
 }
 add_action( 'after_setup_theme', 'ra_setup' );
 
 /**
+ * Keep editorial travel photography sharp when WordPress generates JPEG crops.
+ */
+function ra_jpeg_quality(): int {
+	return 86;
+}
+add_filter( 'jpeg_quality', 'ra_jpeg_quality' );
+
+/**
  * Content width used by embeds and wide media.
  */
 function ra_content_width(): void {
-	$GLOBALS['content_width'] = 1180;
+	$GLOBALS['content_width'] = 1280;
 }
 add_action( 'after_setup_theme', 'ra_content_width', 0 );
 
@@ -75,8 +84,9 @@ function ra_selectable_image_sizes( array $sizes ): array {
 	return array_merge(
 		$sizes,
 		array(
-			'ra-card' => __( 'Ảnh thẻ (720×480)', 'realistic-asia' ),
-			'ra-hero' => __( 'Ảnh hero (2000×1100)', 'realistic-asia' ),
+			'ra-card'     => __( 'Ảnh thẻ (900×600)', 'realistic-asia' ),
+			'ra-portrait' => __( 'Ảnh dọc (600×800)', 'realistic-asia' ),
+			'ra-hero'     => __( 'Ảnh hero (2000×1100)', 'realistic-asia' ),
 		)
 	);
 }
@@ -112,3 +122,110 @@ function ra_disable_embeds_script(): void {
 	}
 }
 add_action( 'wp_footer', 'ra_disable_embeds_script' );
+
+/**
+ * Security hardening: disable XML-RPC and pingback header exposure.
+ */
+add_filter( 'xmlrpc_enabled', '__return_false' );
+add_filter(
+	'wp_headers',
+	static function ( array $headers ): array {
+		unset( $headers['X-Pingback'] );
+		return $headers;
+	}
+);
+
+/**
+ * Automatically output modern WebP derivatives for newly uploaded JPEGs when
+ * PHP GD / Imagick supports WebP, cutting payload 40–65% on VPS production.
+ *
+ * @param array<string,string> $formats Output MIME format map.
+ * @return array<string,string>
+ */
+function ra_prefer_webp_uploads( array $formats ): array {
+	if ( function_exists( 'imagewebp' ) || class_exists( 'Imagick' ) ) {
+		$formats['image/jpeg'] = 'image/webp';
+	}
+
+	return $formats;
+}
+add_filter( 'image_editor_output_format', 'ra_prefer_webp_uploads' );
+
+/**
+ * Register lightweight Sales Email & GA4 Measurement ID settings in
+ * Settings -> General so editors manage live sales routing & analytics from
+ * wp-admin without extra plugins.
+ */
+function ra_register_site_settings(): void {
+	register_setting(
+		'general',
+		'ra_sales_email',
+		array(
+			'type'              => 'string',
+			'sanitize_callback' => static fn( $val ): string => sanitize_email( (string) $val ),
+			'default'           => 'request@realisticasia.com',
+		)
+	);
+	register_setting(
+		'general',
+		'ra_ga4_id',
+		array(
+			'type'              => 'string',
+			'sanitize_callback' => static function ( $val ): string {
+				$clean = strtoupper( trim( sanitize_text_field( (string) $val ) ) );
+				return preg_match( '/^G-[A-Z0-9]{6,16}$/', $clean ) ? $clean : '';
+			},
+			'default'           => '',
+		)
+	);
+
+	add_settings_field(
+		'ra_sales_email',
+		__( 'Email nhận yêu cầu tư vấn (Sales)', 'realistic-asia' ),
+		static function (): void {
+			$val = (string) get_option( 'ra_sales_email', 'request@realisticasia.com' );
+			printf(
+				'<input type="email" id="ra_sales_email" name="ra_sales_email" value="%s" class="regular-text" placeholder="request@realisticasia.com"><p class="description">%s</p>',
+				esc_attr( $val ),
+				esc_html__( 'Mọi biểu mẫu liên hệ và yêu cầu báo giá từ website sẽ gửi về địa chỉ này.', 'realistic-asia' )
+			);
+		},
+		'general'
+	);
+
+	add_settings_field(
+		'ra_ga4_id',
+		__( 'Google Analytics 4 ID (GA4)', 'realistic-asia' ),
+		static function (): void {
+			$val = (string) get_option( 'ra_ga4_id', '' );
+			printf(
+				'<input type="text" id="ra_ga4_id" name="ra_ga4_id" value="%s" class="regular-text" placeholder="G-XXXXXXXXXX"><p class="description">%s</p>',
+				esc_attr( $val ),
+				esc_html__( 'Nhập mã đo lường GA4 để tự động theo dõi chuyển đổi gửi form, WhatsApp và Hotline.', 'realistic-asia' )
+			);
+		},
+		'general'
+	);
+}
+add_action( 'admin_init', 'ra_register_site_settings' );
+
+/**
+ * Emit async Google Analytics 4 tag on live production only when configured.
+ */
+function ra_output_ga4_tag(): void {
+	if ( is_admin() || ( function_exists( 'ra_is_staging' ) && ra_is_staging() ) ) {
+		return;
+	}
+
+	$ga4_id = trim( (string) get_option( 'ra_ga4_id', '' ) );
+	if ( '' === $ga4_id || ! preg_match( '/^G-[A-Z0-9]{6,16}$/', $ga4_id ) ) {
+		return;
+	}
+
+	printf(
+		'<script async src="https://www.googletagmanager.com/gtag/js?id=%1$s"></script>' . "\n"
+		. '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","%1$s");</script>' . "\n",
+		esc_attr( $ga4_id )
+	);
+}
+add_action( 'wp_head', 'ra_output_ga4_tag', 3 );

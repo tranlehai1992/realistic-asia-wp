@@ -20,6 +20,103 @@ declare( strict_types = 1 );
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Register Realistic Asia custom post types as translatable in Polylang Free.
+ *
+ * Ensures VI (/) and EN (/en/) queries never bleed mixed-language records into
+ * each other on fresh installations without manual Polylang checkbox toggling.
+ *
+ * @param array<string,string> $post_types Translatable post types.
+ * @param bool                 $is_settings Whether called on Polylang settings screen.
+ * @return array<string,string>
+ */
+function ra_pll_register_post_types( array $post_types, bool $is_settings ): array {
+	unset( $is_settings );
+
+	foreach ( array( 'ra_tour', 'ra_destination', 'ra_city', 'ra_experience', 'ra_project', 'ra_job' ) as $pt ) {
+		$post_types[ $pt ] = $pt;
+	}
+
+	return $post_types;
+}
+add_filter( 'pll_get_post_types', 'ra_pll_register_post_types', 10, 2 );
+
+/**
+ * Register Realistic Asia taxonomies as translatable when needed.
+ *
+ * @param array<string,string> $taxonomies Translatable taxonomies.
+ * @param bool                 $is_settings Whether called on Polylang settings screen.
+ * @return array<string,string>
+ */
+function ra_pll_register_taxonomies( array $taxonomies, bool $is_settings ): array {
+	unset( $is_settings );
+
+	foreach ( array( 'ra_region', 'ra_experience_theme' ) as $tax ) {
+		$taxonomies[ $tax ] = $tax;
+	}
+
+	return $taxonomies;
+}
+add_filter( 'pll_get_taxonomies', 'ra_pll_register_taxonomies', 10, 2 );
+
+/**
+ * Route the English translated blog posts page to home.php even when Polylang
+ * resolves it as a regular static page before its language cache refreshes.
+ *
+ * @param string $template Resolved template path.
+ */
+function ra_route_translated_blog_home( string $template ): string {
+	if ( is_page() ) {
+		$posts_page = (int) get_option( 'page_for_posts' );
+		$current_id = (int) get_queried_object_id();
+		if ( $posts_page && $current_id && $current_id !== $posts_page && function_exists( 'pll_get_post_translations' ) ) {
+			$translations = array_map( 'intval', (array) pll_get_post_translations( $posts_page ) );
+			if ( in_array( $current_id, $translations, true ) ) {
+				$home_tpl = locate_template( 'home.php' );
+				if ( '' !== $home_tpl ) {
+					return $home_tpl;
+				}
+			}
+		}
+	}
+	return $template;
+}
+add_filter( 'template_include', 'ra_route_translated_blog_home', 20 );
+
+/**
+ * Expose shared travel-style taxonomy archives under /en/phong-cach/{slug}/ so
+ * English visitors stay in English without duplicating taxonomy terms.
+ */
+function ra_register_en_taxonomy_rewrites(): void {
+	add_rewrite_rule(
+		'^en/phong-cach/([^/]+)/page/([0-9]+)/?$',
+		'index.php?lang=en&ra_travel_style=$matches[1]&paged=$matches[2]',
+		'top'
+	);
+	add_rewrite_rule(
+		'^en/phong-cach/([^/]+)/?$',
+		'index.php?lang=en&ra_travel_style=$matches[1]',
+		'top'
+	);
+}
+add_action( 'init', 'ra_register_en_taxonomy_rewrites', 20 );
+
+/**
+ * Prevent Polylang's canonical redirect from stripping /en/ off shared travel
+ * style archives.
+ *
+ * @param string|false $redirect_url Proposed redirect URL.
+ * @return string|false
+ */
+function ra_preserve_en_style_archive_url( $redirect_url ) {
+	if ( is_tax( 'ra_travel_style' ) && 'en' === ra_current_lang() ) {
+		return false;
+	}
+
+	return $redirect_url;
+}
+add_filter( 'pll_check_canonical_url', 'ra_preserve_en_style_archive_url', 20 );
+
+/**
  * Whether the translation fallback is still needed.
  *
  * Cheap check: if every published tour has a Vietnamese translation, the

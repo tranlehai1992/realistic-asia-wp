@@ -93,27 +93,27 @@ contrast:
 typography:
   display:
     fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
-    fontSize: "68px"
-    fontWeight: 700
+    fontSize: "80px"
+    fontWeight: 500
     lineHeight: 1.38
     letterSpacing: "0"
   headline:
     fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
-    fontSize: "56px"
-    fontWeight: 700
+    fontSize: "54px"
+    fontWeight: 500
     lineHeight: 1.38
     letterSpacing: "0"
   title:
     fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
-    fontSize: "24px"
-    fontWeight: 700
-    lineHeight: 1.4
+    fontSize: "27px"
+    fontWeight: 500
+    lineHeight: 1.38
     letterSpacing: "0"
   body:
     fontFamily: "Be Vietnam Pro, system-ui, Segoe UI, sans-serif"
-    fontSize: "16px"
+    fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.62
+    lineHeight: 1.65
     letterSpacing: "0"
   label:
     fontFamily: "Be Vietnam Pro, system-ui, Segoe UI, sans-serif"
@@ -123,8 +123,8 @@ typography:
     letterSpacing: "0"
   h2:
     fontFamily: "Cormorant Garamond, Georgia, Times New Roman, serif"
-    fontSize: "36px"
-    fontWeight: 700
+    fontSize: "44px"
+    fontWeight: 500
     lineHeight: 1.38
     letterSpacing: "0"
   h4:
@@ -358,7 +358,7 @@ Re-run the contrast check whenever a color token changes.
 
 ## Layout
 
-Use a maximum content width of 1180px with clear full-width media bands and constrained reading columns. The spacing rhythm uses the fixed 4, 8, 12, 16, 24, 32, 48, and 64px scale. Stable grids should collapse deliberately: multi-column content reduces at the 1050px workspace breakpoint and becomes a single content column at 680px unless the element has a compact fixed-format need, such as the two-column mobile icon grid.
+Use a maximum usable content width of 1280px (1440px outer shell with 80px desktop gutters) with full-bleed media bands (such as the 4x2 destinations mosaic), a 1380px wide band for dense 6-column portrait rows, and constrained 68ch reading columns for long-form copy. The spacing rhythm uses the fixed 4, 8, 12, 16, 24, 32, 48, and 64px scale. Stable grids should collapse deliberately: multi-column content reduces at the 1050px workspace breakpoint and becomes a single content column at 680px unless the element has a compact fixed-format need, such as the two-column mobile icon grid.
 
 Sections are unframed page regions. Cards are reserved for repeated content records, modals, or genuine tools; never place cards inside cards. Headings need visible separation from the bordered content that follows, with spacing belonging to the parent section rather than ad hoc line breaks.
 

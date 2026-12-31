@@ -2,8 +2,9 @@
 /**
  * Asset loading.
  *
- * Reads the Vite manifest when a build exists, and falls back to the raw
- * sources so the theme still renders before the pipeline is set up.
+ * Enqueues the compiled stylesheet (`assets/dist/main.css`), minified deferred
+ * script (`assets/dist/theme.min.js`), and Google Fonts with preconnect + LCP
+ * hero preload.
  *
  * @package RealisticAsia
  */
@@ -13,12 +14,24 @@ declare( strict_types = 1 );
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Preconnect to the font hosts so the request starts early, and preload the
- * LCP hero image on singular pages that carry a featured photograph.
+ * Preload the primary self-hosted woff2 font subsets and the LCP hero image so
+ * first paint renders immediately with zero third-party font requests.
  */
 function ra_font_preconnect(): void {
-	echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
-	echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+	$preload_fonts = array(
+		'be-vietnam-pro-400-normal-latin.woff2',
+		'cormorant-garamond-500-normal-latin.woff2',
+	);
+	if ( 'vi' === ra_current_lang() ) {
+		$preload_fonts[] = 'be-vietnam-pro-400-normal-vietnamese.woff2';
+		$preload_fonts[] = 'cormorant-garamond-500-normal-vietnamese.woff2';
+	}
+	foreach ( $preload_fonts as $font_file ) {
+		printf(
+			'<link rel="preload" as="font" type="font/woff2" href="%s" crossorigin>' . "\n",
+			esc_url( RA_URI . '/assets/fonts/' . $font_file )
+		);
+	}
 
 	$thumb_id = 0;
 	if ( is_front_page() ) {
@@ -59,33 +72,11 @@ function ra_enqueue_assets(): void {
 	wp_dequeue_style( 'global-styles' );
 
 	/*
-	 * Brand typefaces: Be Vietnam Pro (300, 400, 500, 600, 700) and
-	 * Cormorant Garamond (400, 500, 600 + italic 400, 500), matching the live
-	 * realisticasia.com editorial typography with full Vietnamese diacritics.
-	 *
-	 * Combined into a single CSS2 request to avoid a second render-blocking
-	 * stylesheet round-trip on first paint.
-	 *
-	 * Enqueued rather than printed as raw link tags, because esc_url turns the
-	 * ampersand into &#038; and Google Fonts then drops everything after it.
+	 * Brand typefaces (Be Vietnam Pro 300–800 & Cormorant Garamond 400–700 +
+	 * italic) are self-hosted in assets/fonts/*.woff2 and bundled via
+	 * assets/src/scss/_fonts.scss inside main.css — eliminating external
+	 * fonts.googleapis.com render-blocking requests for faster LCP.
 	 */
-	wp_enqueue_style(
-		'ra-fonts',
-		'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap',
-		array(),
-		null
-	);
-
-	$manifest_path = RA_DIR . '/assets/dist/.vite/manifest.json';
-
-	if ( file_exists( $manifest_path ) ) {
-		$manifest = json_decode( (string) file_get_contents( $manifest_path ), true );
-
-		if ( is_array( $manifest ) ) {
-			ra_enqueue_from_manifest( $manifest );
-			return;
-		}
-	}
 
 	// Compiled stylesheet from `npm run build`.
 	$css = RA_DIR . '/assets/dist/main.css';
@@ -127,38 +118,6 @@ function ra_enqueue_assets(): void {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'ra_enqueue_assets', 20 );
-
-/**
- * Enqueue hashed assets from a Vite manifest.
- *
- * @param array<string,mixed> $manifest Decoded manifest.
- */
-function ra_enqueue_from_manifest( array $manifest ): void {
-	$entry = $manifest['assets/src/js/main.js'] ?? null;
-
-	if ( ! is_array( $entry ) ) {
-		return;
-	}
-
-	foreach ( (array) ( $entry['css'] ?? array() ) as $index => $css ) {
-		wp_enqueue_style(
-			'ra-style-' . $index,
-			RA_URI . '/assets/dist/' . $css,
-			array(),
-			RA_VERSION
-		);
-	}
-
-	if ( ! empty( $entry['file'] ) ) {
-		wp_enqueue_script(
-			'ra-main',
-			RA_URI . '/assets/dist/' . $entry['file'],
-			array(),
-			RA_VERSION,
-			true
-		);
-	}
-}
 
 /**
  * Whether a post type has at least one registered repeatable group meta box.

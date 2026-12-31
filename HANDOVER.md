@@ -1,105 +1,39 @@
 # Handover: Realistic Asia WordPress Theme
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 Repository: `https://github.com/tranlehai1992/realistic-asia-wp`
-Status: Standalone repository extracted for dedicated Phase 2 execution. Core WordPress theme foundation (`theme/realistic-asia/`), custom field layer, multilingual `.po/.mo` pipeline, enquiry spam protection, SEO/JSON-LD, and legacy redirect layer are built and verified.
+Status: **1-to-1 UI parity rebuild + complete bilingual (VI + EN) content & media sync in active progress.** Local dev theme (`theme/realistic-asia/` — `66` PHP files passing `lint:php`, `1,099/1,099` EN strings in `en_US.mo`) and portable sanitized WordPress data bundle (`migration/wp-content-sync/` — `1,345` published posts, `64` terms, `672` Polylang pairs, `337` original images) are synced and verified.
 
-## What Is Already Built & Verified (`2026-12-30`)
+## Completed 1-to-1 UI & Data Milestones (`2026-12-31`)
 
-- **Theme location:** `theme/realistic-asia/` (`60` files, `48` PHP files — all passing `npm run lint:php`).
-- **Root templates (`17`):**
-  - `front-page.php`, `home.php`, `index.php`, `archive.php`, `singular.php`, `single.php`, `search.php`, `404.php`, `header.php`, `footer.php`
-  - `archive-ra_tour.php`, `single-ra_tour.php`, `single-ra_destination.php`, `single-ra_city.php`, `single-ra_experience.php`, `single-ra_project.php`, `single-ra_job.php`
-  - Page template: `page-templates/enquiry.php`
-- **Reusable components (`15` template-parts):**
-  - `cards/`: `tour.php`, `post.php`, `generic.php`
-  - `forms/`: `enquiry.php`, `enquiry-status.php`
-  - `global/`: `branding.php`, `breadcrumb.php`, `cta.php`, `faq.php`
-  - `navigation/`: `primary.php`, `drawer.php`, `search-overlay.php`, `language-switcher.php`
-  - `sections/`: `tour-filters.php`, `reviews.php`
-- **Centralized modules (`14` files in `inc/`):**
-  - `setup.php`, `enqueue.php`, `post-types/register.php`, `taxonomies.php`, `fields.php`, `meta-boxes/repeatable-group.php`, `helpers.php`, `multilingual.php`, `enquiry.php`, `seo.php`, `redirects.php`, `staging.php`, `translation-review.php`, `demo-content.php`.
-- **Custom field layer (no ACF Pro):**
-  - One reusable repeatable-group meta box (`inc/meta-boxes/repeatable-group.php` + `assets/src/js/repeatable-group.js`) powers day-by-day itineraries, highlights, inclusions, galleries, and FAQs.
-  - Scalar post meta registered centrally in `inc/fields.php`.
-- **Enquiry handling + built-in spam protection (`inc/enquiry.php`):**
-  - Stores submissions privately as `ra_enquiry` CPT and sends admin email notification.
-  - Protected with nonce verification, hidden honeypot field (`ra_website`), and IP-hashed transient rate limiting (max 5 submissions per 10 minutes).
-- **Multilingual (`Polylang Free`, no WPML):**
-  - Vietnamese primary at `/`, English under `/en/`.
-  - Theme string translations compiled and verified: `languages/realistic-asia.pot`, `languages/en_US.po`, `languages/en_US.mo` (built/checked via `scripts/build-mo.mjs`).
-  - Untranslated English records remain visible in Vietnamese archives with a language badge via `inc/multilingual.php` until the translation backlog is cleared.
-- **Design system & asset build:**
-  - Locked v1.0 tokens in `DESIGN.md` → `scripts/build-tokens.mjs` generates `theme/realistic-asia/assets/src/scss/_tokens.scss` and **fails the build** if any of the 12 WCAG contrast pairs regress.
-  - Sass compiles compressed `assets/dist/main.css`; `scripts/build-js.mjs` builds minified `assets/dist/theme.min.js`.
-- **SEO & Legacy Redirects:**
-  - `inc/seo.php` emits titles/descriptions, Open Graph, Twitter cards, and JSON-LD (`TravelAgency`, `TouristTrip`, `Article`, `BreadcrumbList`, `FAQPage`) without fabricating `aggregateRating` or `offers`.
-  - `inc/redirects.php` resolves `781/803` (`97%`) legacy URLs from `docs/site-inventory/realisticasia-url-inventory.csv` to real destinations (never redirecting unrelated 404s to the homepage). The remaining `22` URLs await business decisions in `migration/URL-DECISIONS.md`.
+- **Homepage (`front-page.php`, `header.php`, `footer.php`):** Full-scale typography/spacing matching `realisticasia.com`, hover mega-menus with `VI / EN` switcher beside `Agent Hub`, video modal for *Our philosophy*, *What we arrange for our partners*, sharp local imagery, and 3-tier footer.
+- **Destinations Archive (`archive-ra_destination.php`):** 4 core destinations + 11 "More of Asia" destinations (2-row carousel pagination), flush layout.
+- **Destination Detail (`single-ra_destination.php`):** Enriched bilingual content across all 15 destinations, interactive 5-column relational tour filter (`Search · Length · Style · Includes` powered by `ra_city_ids`), Travel Book tabs, centered "See More Places" CTA, and clean `+`/`−` FAQ accordion.
+- **Multi-Country & Tour Archives (`page-templates/multi-country.php`, `archive-ra_tour.php`):** Full 6-column `.filter-strip--5` (`Search · Country · Length · Style · Includes · Count`) backed by cached relational index (`ra_tour_catalogue_index`), exact 50 multi-country tours on VI & EN, and AJAX **SHOW MORE ITINERARIES** (`Showing 9 of N`).
+- **Travel Styles (`taxonomy-ra_travel_style.php`):** 12/12 official `w1600.webp` style photos (`ra_style_image`), 2-column asymmetric about split (`01/02/03`), relational filter bar + Show More, Deep Forest CTA with phone, and 5-column 3:4 "Other travel styles" carousel.
+- **Tour Detail (`single-ra_tour.php`):** Full 1-to-1 rebuild — Hero, 5-col Quick Glance, Sticky Anchor Bar, Highlights + Facts Ledger + "Why partners love it", 5-tile Bento Photo Mosaic + Lightbox, Collapsible Timeline Itinerary + *Show all N days*, SVG GPS Route Map, full 7-row *What's included* (3★/4★/5★ hotel tabs, flight legs + luggage badges, guide, `[B][L][D]` legend, transport, also included, shaded `NOT INCLUDED`), 2×2 *Tailor it* cards linking to pre-filled Contact/Enquiry (`?tour=...&diem-den=...&ghi-chu=...`), 8-item FAQ, sticky 3-tier Sidebar, *How it works*, borderless 4-col *You may also like*, and Deep Forest *Ready to start planning?* with vertical arches (`footerGap: 0`, zero inline form).
+- **Partner Services — FIT, Private Groups, Educational, Concierge (`page-templates/tailor-made.php`):** 4/4 official high-res hero photos, service-specific 4-col Glance Strip, 2-col asymmetric *WHAT WE HANDLE* (+ *WELL SUITED TO* chips & numbered `01`–`06` ledger), *HOW IT WORKS* with arches motif & circular `1`–`4` badges, 2-col *Good to know* FAQ, Deep Forest CTA (`Send a brief` + email + phone + rule), and 5-col *Other services* photo strip flush to Footer.
+- **Portable Bilingual Data Bundle (`migration/wp-content-sync/`):** Sanitized export (zero users, secrets, or `ra_enquiry` leads) containing `content-export.json.gz` (`1,345` published posts, `64` terms, `672` Polylang VI↔EN pairs), `media-manifest.json`, `337` original media files (`36.66 MB`), and idempotent `export-wp-data.php` / `restore-wp-data.php`.
 
-## Local Environment Setup
-
-Full instructions live in [docs/local-development.md](docs/local-development.md).
-
-Recommended quick local stack (no Docker/admin privileges required):
-- WordPress + SQLite Database Integration plugin (or MySQL/MariaDB for staging/production parity)
-- PHP 8.3+ and WP-CLI
-- Node.js 20+ (for `npm install` + `npm run build` + Playwright visual QA)
-- Polylang Free configured with Vietnamese (`vi`) at root `/` and English (`en`) under `/en/`
-- Link or copy `theme/realistic-asia/` into `wp-content/themes/realistic-asia` and run `npm run build` first so `assets/dist/main.css` and `assets/dist/theme.min.js` exist.
-
-## Commands
+## Quick Resume on Any Machine
 
 ```bash
-# Install Node build/QA dependencies (sass, playwright-core)
+# 1. Install build tools and compile CSS/JS/MO
 npm install
+npx sass --style=compressed --no-source-map theme/realistic-asia/assets/src/scss/main.scss theme/realistic-asia/assets/dist/main.css
+node scripts/build-js.mjs
+node scripts/build-mo.mjs theme/realistic-asia/languages/en_US.po
+node scripts/lint-php.mjs --theme=realistic-asia
 
-# Build design tokens (with WCAG contrast gate), compressed CSS, and minified JS
-npm run build
-
-# Lint all PHP files in theme/realistic-asia
-npm run lint:php
-
-# Compile & verify English .mo translation binary
-npm run lang:ra
-npm run lang:check
-
-# Package installable WordPress theme zip into dist/
-npm run package
-
-# Visual QA & parity checks (requires local WP running)
-npm run qa
-npm run parity
-npm run redirects
-
-# Legacy API extraction & idempotent WP-CLI content import (run from WP root)
-node scripts/extract-content.mjs
-RA_PROJECT="<path-to-this-repo>" php wp-cli.phar eval-file "<path-to-this-repo>/scripts/import-content.php"
-RA_MEDIA=1 RA_PROJECT="<path-to-this-repo>" php wp-cli.phar eval-file "<path-to-this-repo>/scripts/import-content.php"
-
-# Apply Vietnamese translation batches (add RA_PUBLISH=1 after human review)
-RA_PROJECT="<path-to-this-repo>" php wp-cli.phar eval-file "<path-to-this-repo>/scripts/apply-translations.php"
+# 2. Restore full bilingual content, Polylang pairings, custom fields & 337 media files into WordPress
+php migration/wp-content-sync/restore-wp-data.php /path/to/wordpress/wp-load.php
 ```
 
-## Immediate Next Priorities (For Incoming AI)
+## Remaining UI Parity Groups (Next Up)
 
-1. **Spin up local WordPress with `theme/realistic-asia` active** and run `npm run build` + `npm run lint:php` + `npm run lang:check`.
-2. **Visual & UX parity audit against `https://realisticasia.com/` and `docs/design-guideline.html`:**
-   - Review all 17 templates at `390px`, `768px`, and `1440px` (`npm run qa` / Playwright).
-   - Polish Homepage, Tour detail (234 URLs), City detail (175 URLs), Destination detail (15 URLs), Tour archive filters, Blog archive/detail, and Enquiry page for Vietnamese & English string lengths.
-   - Verify Vietnamese diacritic rendering (`Noto Serif` + `Be Vietnam Pro`) across headings, buttons, and cards.
-3. **Complete remaining functional & template scope (Track F5 / Track C / Track H):**
-   - Audit `single-ra_job.php` + Jobs archive (8 URLs) and confirm `/free-trip-for-two/*` status with the project owner.
-   - Verify tour commercial preparation meta (`price`, `sale_price`, `currency`, `price_type`, `deposit_amount`) registration in `inc/fields.php` (hidden in v1.0, ready for v2.0).
-   - Ensure `home.php` and `search.php` Polylang query behavior works cleanly on both SQLite and MySQL.
-   - Verify accessibility (keyboard focus, mega menu, mobile drawer, search overlay, form labels/errors, WCAG contrast) and Core Web Vitals.
-4. **Content import & Vietnamese translation rollout (Track G):**
-   - Rehearse full `scripts/import-content.php` import (234 tours, 208 posts, 175 cities, 15 destinations, 8 jobs, media) on MySQL staging.
-   - Continue Vietnamese translation batches ordered by `migration/content-ranking.json` using `migration/glossary.md` and `scripts/apply-translations.php`.
-   - Resolve the 22 pending URL decisions in `migration/URL-DECISIONS.md` and request Google Search Console / GA4 data before production cutover.
-
-## Known Technical Notes
-
-- **`home.php` and `search.php` custom queries:** Both templates run explicit queries because Polylang narrows the main query for static posts pages and search before theme hooks run. Keep comments in sync if Polylang behavior changes.
-- **SQLite vs MySQL:** Local development may use SQLite, but always rehearse content imports and redirect sweeps on MySQL/MariaDB before production launch.
-- **Empty review & price states:** Never fabricate reviews, ratings, or tour prices (`PRODUCT.md`). Review sections and `AggregateRating` / `Offer` JSON-LD stay hidden until real data exists.
-- **Polylang duplicate taxonomy terms:** `ra_find_term()` picks whichever language term holds posts; tidy duplicates once translation batches complete.
+Check `docs/design-guideline.html#compare` for the paired live vs local checklist:
+1. **Trải nghiệm độc bản** (`archive-ra_experience.php`, `single-ra_experience.php`)
+2. **Du lịch có trách nhiệm** (`page-templates/responsible.php`, `archive-ra_project.php`, `single-ra_project.php`)
+3. **Về chúng tôi & Đội ngũ** (`page-templates/about.php`, `page-templates/team.php`, `page-templates/how-we-work.php`)
+4. **Blog / Travel News / Resources** (`home.php`, `single.php`, `page-templates/travel-news.php`, `page-templates/brochures.php`, `page-templates/hotels.php`)
+5. **Trang Liên hệ & Form tư vấn** (`page-templates/enquiry.php`) + final responsive/CWV/VPS deployment sweep.

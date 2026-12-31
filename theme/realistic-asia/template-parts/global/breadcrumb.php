@@ -11,10 +11,12 @@ if ( is_front_page() ) {
 	return;
 }
 
+$ra_home_url = function_exists( 'pll_home_url' ) ? (string) pll_home_url() : home_url( '/' );
+
 $ra_trail = array(
 	array(
 		'label' => __( 'Trang chủ', 'realistic-asia' ),
-		'url'   => home_url( '/' ),
+		'url'   => $ra_home_url,
 	),
 );
 
@@ -54,10 +56,25 @@ if ( is_singular() ) {
 } elseif ( is_post_type_archive() ) {
 	$ra_trail[] = array( 'label' => post_type_archive_title( '', false ), 'url' => '' );
 } elseif ( is_tax() || is_category() ) {
-	$ra_term = get_queried_object();
-	$ra_trail[] = array( 'label' => $ra_term->name ?? '', 'url' => '' );
+	$ra_term       = get_queried_object();
+	$ra_term_label = $ra_term->name ?? '';
+	$ra_base_slug  = isset( $ra_term->slug ) ? (string) preg_replace( '/-(en|vi)$/', '', (string) $ra_term->slug ) : '';
+	if ( is_tax( 'ra_travel_style' ) && '' !== $ra_base_slug ) {
+		$ra_term_label = ra_translate_style_name( $ra_base_slug, (string) $ra_term_label );
+	} elseif ( is_tax( 'ra_duration' ) && '' !== $ra_base_slug ) {
+		$ra_term_label = ra_translate_duration_name( $ra_base_slug, (string) $ra_term_label );
+	} elseif ( is_tax( 'ra_traveller_type' ) && '' !== $ra_base_slug ) {
+		$ra_term_label = ra_translate_traveller_name( $ra_base_slug, (string) $ra_term_label );
+	}
+	$ra_trail[] = array( 'label' => $ra_term_label, 'url' => '' );
 } elseif ( is_home() ) {
 	$ra_blog_id = (int) get_option( 'page_for_posts' );
+	if ( $ra_blog_id && function_exists( 'pll_get_post' ) ) {
+		$ra_translated_blog = pll_get_post( $ra_blog_id, ra_current_lang() );
+		if ( $ra_translated_blog && 'publish' === get_post_status( (int) $ra_translated_blog ) ) {
+			$ra_blog_id = (int) $ra_translated_blog;
+		}
+	}
 	$ra_trail[] = array(
 		'label' => $ra_blog_id ? (string) get_post_field( 'post_title', $ra_blog_id ) : __( 'Câu chuyện hành trình', 'realistic-asia' ),
 		'url'   => '',

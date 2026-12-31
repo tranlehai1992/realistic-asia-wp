@@ -38,6 +38,12 @@ function ra_resolve_legacy_path( string $path ): string {
 		return ra_permalink_by_source( 'post', (int) $matches[1] );
 	}
 
+	// /destinations/multi-country -> dedicated multi-country page.
+	if ( '/destinations/multi-country' === strtolower( $path ) ) {
+		$page = ra_find_page( 'hanh-trinh-lien-tuyen' );
+		return $page ? ra_preferred_permalink( $page ) : '';
+	}
+
 	// /destinations/{slug}
 	if ( preg_match( '#^/destinations/(.+)$#', $path, $matches ) ) {
 		return ra_permalink_by_slug( 'ra_destination', $matches[1] );
@@ -53,8 +59,8 @@ function ra_resolve_legacy_path( string $path ): string {
 		return ra_term_permalink( 'category', $matches[1] );
 	}
 
-	// /travel-style/{slug} -> the travel style taxonomy archive.
-	if ( preg_match( '#^/travel-style/(.+)$#', $path, $matches ) ) {
+	// /travel-style/{slug} or /travel-styles/{slug} -> travel style taxonomy archive.
+	if ( preg_match( '#^/travel-styles?/(.+)$#', $path, $matches ) ) {
 		return ra_term_permalink( 'ra_travel_style', $matches[1] );
 	}
 
@@ -64,73 +70,86 @@ function ra_resolve_legacy_path( string $path ): string {
 		return ra_permalink_by_slug( 'ra_destination', $matches[1] );
 	}
 
+	$lower_path = strtolower( $path );
+
 	// Archive-level equivalents.
 	$archives = array(
-		'/tour-search'      => 'ra_tour',
-		'/destination-list' => 'ra_destination',
-		'/destinations'     => 'ra_destination',
-		'/travel-blogs'     => 'post',
-		'/travel-news'      => 'post',
-		'/jobs'             => 'ra_job',
+		'/tour-search'             => 'ra_tour',
+		'/destination-list'        => 'ra_destination',
+		'/destinations'            => 'ra_destination',
+		'/travel-blogs'            => 'post',
+		'/jobs'                    => 'ra_job',
+		'/our-project'             => 'ra_project',
+		'/travel-experiences'      => 'ra_experience',
+		'/sustainable-experiences' => 'ra_experience',
 	);
 
-	if ( isset( $archives[ $path ] ) ) {
-		if ( 'post' === $archives[ $path ] ) {
+	if ( isset( $archives[ $lower_path ] ) ) {
+		if ( 'post' === $archives[ $lower_path ] ) {
 			$blog = get_option( 'page_for_posts' );
 			return $blog ? (string) get_permalink( (int) $blog ) : '';
 		}
 
-		return (string) ( get_post_type_archive_link( $archives[ $path ] ) ?: '' );
+		return (string) ( get_post_type_archive_link( $archives[ $lower_path ] ) ?: '' );
 	}
 
-	// Static pages whose Vietnamese equivalents exist.
+	// Static & service pages mapped 1-to-1 to their exact new pages.
 	$pages = array(
-		'/about-us'      => 'gioi-thieu',
-		'/meet-the-team' => 'gioi-thieu',
-		'/contact-us'    => 'lien-he',
-		'/enquiry'       => 'lien-he',
-		'/responsible'   => 'du-lich-co-trach-nhiem',
-		'/our-project'   => 'du-lich-co-trach-nhiem',
+		'/about-us'                 => 'gioi-thieu',
+		'/meet-the-team'            => 'doi-ngu',
+		'/how-we-work'              => 'cach-lam-viec',
+		'/contact-us'               => 'lien-he',
+		'/enquiry'                  => 'lien-he',
+		'/responsible'              => 'du-lich-co-trach-nhiem',
+		'/travel-news'              => 'tin-tuc-cap-nhat',
+		'/hotels'                   => 'khach-san',
+		'/sustainable-accommodation'=> 'khach-san',
+		'/brochures'                => 'an-pham',
+		'/multi-country'            => 'hanh-trinh-lien-tuyen',
+		'/tailor-made-tours'        => 'hanh-trinh-thiet-ke-rieng',
+		'/private-group-travel'              => 'du-lich-nhom-rieng',
+		'/services/private-group-travel'     => 'du-lich-nhom-rieng',
+		'/educational-school-trips'          => 'hanh-trinh-giao-duc',
+		'/services/educational-school-trips' => 'hanh-trinh-giao-duc',
+		'/concierge-support'                 => 'cham-soc-dieu-hanh',
+		'/services/concierge-support'        => 'cham-soc-dieu-hanh',
 	);
 
-	if ( isset( $pages[ $path ] ) ) {
-		$page = ra_find_page( $pages[ $path ] );
+	if ( isset( $pages[ $lower_path ] ) ) {
+		$page = ra_find_page( $pages[ $lower_path ] );
 		return $page ? ra_preferred_permalink( $page ) : '';
 	}
 
-	/*
-	 * Curated tour collections. The legacy site had no distinct content for
-	 * these beyond a filtered tour list, so they resolve to the tour archive.
-	 * If a curated landing page is created later, point them at it instead.
-	 */
+	// Sustainable tours route -> dedicated travel style term archive.
+	if ( '/sustainable-tour' === $lower_path || '/sustainable-tours' === $lower_path ) {
+		$link = ra_term_permalink( 'ra_travel_style', 'sustainable-tours' );
+		if ( '' !== $link ) {
+			return $link;
+		}
+	}
+
+	// Curated legacy tour collections without distinct standalone pages.
 	$collections = array(
-		'/tailor-made-tours',
 		'/our-favourite-tours',
 		'/ready-to-book-tours',
 		'/special-offers',
-		'/multi-country',
 		'/birthday-tours',
-		'/travel-experiences',
 	);
 
-	if ( in_array( $path, $collections, true ) ) {
+	if ( in_array( $lower_path, $collections, true ) ) {
 		return (string) ( get_post_type_archive_link( 'ra_tour' ) ?: '' );
 	}
 
-	/*
-	 * Sustainability sub-pages fold into the responsible travel page until
-	 * dedicated content exists.
-	 */
-	$sustainability = array( '/sustainable-tour', '/sustainable-experiences', '/sustainable-accommodation' );
-
-	if ( in_array( $path, $sustainability, true ) ) {
-		$page = ra_find_page( 'du-lich-co-trach-nhiem' );
-		return $page ? ra_preferred_permalink( $page ) : '';
-	}
-
 	// Legal pages under /pages/{slug}.
-	if ( preg_match( '#^/pages/(.+)$#', $path, $matches ) ) {
-		$page = ra_find_page( sanitize_title( $matches[1] ) );
+	if ( preg_match( '#^/pages/(.+)$#i', $path, $matches ) ) {
+		$slug      = sanitize_title( $matches[1] );
+		$legal_map = array(
+			'privacy-policy'                         => 'chinh-sach-bao-mat',
+			'realistic-asia-terms-and-conditions'    => 'dieu-khoan-va-dieu-kien',
+			'terms-and-conditions'                   => 'dieu-khoan-va-dieu-kien',
+		);
+		$target_slug = $legal_map[ $slug ] ?? $slug;
+		$page        = ra_find_page( $target_slug );
 		return $page ? ra_preferred_permalink( $page ) : '';
 	}
 

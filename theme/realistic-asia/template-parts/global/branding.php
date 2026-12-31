@@ -22,6 +22,7 @@ $ra_home_url = function_exists( 'pll_home_url' ) ? (string) pll_home_url() : hom
 		</a>
 		<a class="branding__name" href="<?php echo esc_url( $ra_home_url ); ?>" rel="home">
 			<img class="branding__wordmark" src="<?php echo esc_url( RA_URI . '/assets/img/ra-wordmark-ink.webp' ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="180" height="19" decoding="async">
+			<small class="branding__tagline"><?php esc_html_e( 'Điều hành du lịch thiết kế riêng', 'realistic-asia' ); ?></small>
 		</a>
 	<?php endif; ?>
 </div>
