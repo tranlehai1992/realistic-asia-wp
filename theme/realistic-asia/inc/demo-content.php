@@ -95,6 +95,7 @@ function ra_demo_count(): int {
  */
 function ra_flush_demo_count_cache(): void {
 	delete_transient( 'ra_demo_count' );
+	delete_transient( 'ra_demo_post_ids' );
 }
 add_action( 'save_post', 'ra_flush_demo_count_cache' );
 add_action( 'deleted_post', 'ra_flush_demo_count_cache' );
@@ -131,17 +132,21 @@ function ra_demo_admin_notice(): void {
 add_action( 'admin_notices', 'ra_demo_admin_notice' );
 
 /**
- * Keep demo content out of search engines.
+ * Keep demo content out of search engines via core `wp_robots` filter.
  *
- * Even on a staging site this matters: a crawler that reaches placeholder
- * reviews should not index them.
+ * @param array<string,bool|string> $robots Robots directives.
+ * @return array<string,bool|string>
  */
-function ra_demo_noindex(): void {
+function ra_demo_noindex( array $robots ): array {
 	if ( is_singular() && ra_is_demo() ) {
-		echo '<meta name="robots" content="noindex,nofollow">' . "\n";
+		$robots['noindex']  = true;
+		$robots['nofollow'] = true;
+		unset( $robots['index'], $robots['follow'] );
 	}
+
+	return $robots;
 }
-add_action( 'wp_head', 'ra_demo_noindex', 1 );
+add_filter( 'wp_robots', 'ra_demo_noindex', 50 );
 
 /**
  * Never emit AggregateRating from demo reviews.

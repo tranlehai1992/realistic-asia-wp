@@ -162,9 +162,14 @@
 		frame.open();
 	}
 
-	function bind(group) {
-		reindex(group);
+	function hydrateRowImages(row) {
+		row.querySelectorAll('img[data-lazy-src]').forEach(function (img) {
+			img.src = img.getAttribute('data-lazy-src');
+			img.removeAttribute('data-lazy-src');
+		});
+	}
 
+	function bind(group) {
 		group.addEventListener('click', function (event) {
 			var target = event.target;
 
@@ -194,6 +199,9 @@
 				var expanded = toggle.getAttribute('aria-expanded') === 'true';
 				toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
 				row.classList.toggle('is-collapsed', expanded);
+				if (!expanded) {
+					hydrateRowImages(row);
+				}
 			} else if (target.closest('.ra-group__media-select')) {
 				event.preventDefault();
 				selectMedia(target.closest('[data-ra-media]'));

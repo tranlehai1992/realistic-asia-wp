@@ -626,6 +626,28 @@ function ra_get_tour_filter_options(): array {
  *
  * @param int|mixed $post_id Optional post ID when called from save_post / deleted_post.
  */
+function ra_flush_all_theme_transients(): void {
+	global $wpdb;
+
+	foreach ( array( 'vi', 'en' ) as $lang ) {
+		delete_transient( 'ra_nav_data_' . $lang );
+		delete_transient( 'ra_tour_filters_' . $lang );
+		delete_transient( 'ra_dest_tour_counts_' . $lang );
+		delete_transient( 'ra_tour_index_v3_' . $lang );
+		delete_transient( 'ra_news_topics_' . $lang );
+	}
+	delete_transient( 'ra_home_hero_id' );
+	delete_transient( 'ra_home_editorial_imgs' );
+	delete_transient( 'ra_specialist_avatar_id' );
+	delete_transient( 'ra_demo_post_ids' );
+
+	// Clear per-destination cached tour/city ID lists cleanly in one indexed query.
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+	$wpdb->query(
+		"DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_ra_dest_%' OR option_name LIKE '_transient_timeout_ra_dest_%'"
+	);
+}
+
 function ra_flush_theme_caches( $post_id = 0 ): void {
 	if ( is_int( $post_id ) && $post_id > 0 ) {
 		if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
@@ -636,13 +658,7 @@ function ra_flush_theme_caches( $post_id = 0 ): void {
 		}
 	}
 
-	foreach ( array( 'vi', 'en' ) as $lang ) {
-		delete_transient( 'ra_nav_data_' . $lang );
-		delete_transient( 'ra_tour_filters_' . $lang );
-		delete_transient( 'ra_dest_tour_counts_' . $lang );
-	}
-	delete_transient( 'ra_home_hero_id' );
-	delete_transient( 'ra_home_editorial_imgs' );
+	ra_flush_all_theme_transients();
 }
 add_action( 'save_post', 'ra_flush_theme_caches' );
 add_action( 'deleted_post', 'ra_flush_theme_caches' );
@@ -689,6 +705,8 @@ function ra_icon( string $name, string $class = 'ra-icon' ): string {
 		'calendar'       => '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
 		'route'          => '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
 		'phone'          => '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+		'mail'           => '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+		'star'           => '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" stroke="none"/>',
 		'message-circle' => '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
 		'play'           => '<polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"/>',
 	);
@@ -1084,57 +1102,63 @@ function ra_destination_summary( string $slug, int $post_id ): string {
  * @param int    $limit   Maximum number of tours.
  */
 function ra_query_tours_for_destination( int $dest_id, string $lang, int $limit = 6 ): WP_Query {
-	global $wpdb;
-	$term_en    = ra_destination_search_term( $dest_id );
-	$term_local = trim( (string) preg_replace( '/\s*\([^)]*\)/', '', get_the_title( $dest_id ) ) );
-	$terms      = array_values( array_unique( array_filter( array( $term_en, $term_local ) ) ) );
+	$cache_key   = 'ra_dest_tours_' . $dest_id . '_' . $lang;
+	$ordered_ids = get_transient( $cache_key );
 
-	$pinned_raw = trim( (string) get_post_meta( $dest_id, 'ra_featured_tours', true ) );
-	$pinned_ids = '' !== $pinned_raw
-		? array_values( array_filter( array_map( 'absint', explode( ',', $pinned_raw ) ) ) )
-		: array();
+	if ( ! is_array( $ordered_ids ) ) {
+		global $wpdb;
+		$term_en    = ra_destination_search_term( $dest_id );
+		$term_local = trim( (string) preg_replace( '/\s*\([^)]*\)/', '', get_the_title( $dest_id ) ) );
+		$terms      = array_values( array_unique( array_filter( array( $term_en, $term_local ) ) ) );
 
-	$title_rows = array();
-	if ( ! empty( $terms ) ) {
-		$likes  = array();
-		$params = array();
-		foreach ( $terms as $t ) {
-			$likes[]  = 'post_title LIKE %s';
-			$params[] = '%' . $wpdb->esc_like( $t ) . '%';
-		}
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-		$sql        = "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'ra_tour' AND post_status = 'publish' AND (" . implode( ' OR ', $likes ) . ') ORDER BY menu_order ASC, post_date DESC LIMIT 120';
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-		$title_rows = (array) $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
-	}
+		$pinned_raw = trim( (string) get_post_meta( $dest_id, 'ra_featured_tours', true ) );
+		$pinned_ids = '' !== $pinned_raw
+			? array_values( array_filter( array_map( 'absint', explode( ',', $pinned_raw ) ) ) )
+			: array();
 
-	// Separate pure single-country tours from multi-country combos so pure country tours rank first.
-	$other_countries = array( 'thailand', 'thái lan', 'cambodia', 'campuchia', 'laos', 'lào', 'bali', 'indonesia', 'japan', 'nhật bản', 'korea', 'hàn quốc', 'china', 'trung quốc', 'myanmar', 'india', 'ấn độ', 'sri lanka', 'nepal', 'malaysia', 'singapore', 'philippines', 'vietnam', 'việt nam', 'indochina', 'đông dương', 'southeast asia', 'đông nam á' );
-	$own_lower       = array_map( static fn( string $s ): string => mb_strtolower( $s, 'UTF-8' ), $terms );
-	$pure_ids        = array();
-	$combo_ids       = array();
-
-	foreach ( $title_rows as $row ) {
-		$rid   = (int) $row->ID;
-		$lower = mb_strtolower( (string) $row->post_title, 'UTF-8' );
-		$multi = false;
-		foreach ( $other_countries as $oc ) {
-			if ( in_array( $oc, $own_lower, true ) ) {
-				continue;
+		$title_rows = array();
+		if ( ! empty( $terms ) ) {
+			$likes  = array();
+			$params = array();
+			foreach ( $terms as $t ) {
+				$likes[]  = 'post_title LIKE %s';
+				$params[] = '%' . $wpdb->esc_like( $t ) . '%';
 			}
-			if ( false !== mb_strpos( $lower, $oc ) ) {
-				$multi = true;
-				break;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+			$sql        = "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'ra_tour' AND post_status = 'publish' AND (" . implode( ' OR ', $likes ) . ') ORDER BY menu_order ASC, post_date DESC LIMIT 120';
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+			$title_rows = (array) $wpdb->get_results( $wpdb->prepare( $sql, $params ) );
+		}
+
+		// Separate pure single-country tours from multi-country combos so pure country tours rank first.
+		$other_countries = array( 'thailand', 'thái lan', 'cambodia', 'campuchia', 'laos', 'lào', 'bali', 'indonesia', 'japan', 'nhật bản', 'korea', 'hàn quốc', 'china', 'trung quốc', 'myanmar', 'india', 'ấn độ', 'sri lanka', 'nepal', 'malaysia', 'singapore', 'philippines', 'vietnam', 'việt nam', 'indochina', 'đông dương', 'southeast asia', 'đông nam á' );
+		$own_lower       = array_map( static fn( string $s ): string => mb_strtolower( $s, 'UTF-8' ), $terms );
+		$pure_ids        = array();
+		$combo_ids       = array();
+
+		foreach ( $title_rows as $row ) {
+			$rid   = (int) $row->ID;
+			$lower = mb_strtolower( (string) $row->post_title, 'UTF-8' );
+			$multi = false;
+			foreach ( $other_countries as $oc ) {
+				if ( in_array( $oc, $own_lower, true ) ) {
+					continue;
+				}
+				if ( false !== mb_strpos( $lower, $oc ) ) {
+					$multi = true;
+					break;
+				}
+			}
+			if ( $multi ) {
+				$combo_ids[] = $rid;
+			} else {
+				$pure_ids[] = $rid;
 			}
 		}
-		if ( $multi ) {
-			$combo_ids[] = $rid;
-		} else {
-			$pure_ids[] = $rid;
-		}
-	}
 
-	$ordered_ids = array_values( array_unique( array_merge( $pinned_ids, $pure_ids, $combo_ids ) ) );
+		$ordered_ids = array_values( array_unique( array_merge( $pinned_ids, $pure_ids, $combo_ids ) ) );
+		set_transient( $cache_key, $ordered_ids, HOUR_IN_SECONDS );
+	}
 
 	if ( ! empty( $ordered_ids ) ) {
 		$q = new WP_Query(
@@ -1153,6 +1177,7 @@ function ra_query_tours_for_destination( int $dest_id, string $lang, int $limit 
 		}
 	}
 
+	$term_en = ra_destination_search_term( $dest_id );
 	return new WP_Query(
 		array(
 			'post_type'      => 'ra_tour',
@@ -1328,6 +1353,27 @@ function ra_destination_best_time_short( string $slug ): string {
  * @return WP_Post[]
  */
 function ra_query_cities_for_destination( int $dest_id, string $lang ): array {
+	$cache_key  = 'ra_dest_cities_' . $dest_id . '_' . $lang;
+	$cached_ids = get_transient( $cache_key );
+
+	if ( is_array( $cached_ids ) ) {
+		if ( empty( $cached_ids ) ) {
+			return array();
+		}
+		return get_posts(
+			array(
+				'post_type'              => 'ra_city',
+				'post_status'            => 'publish',
+				'post__in'               => array_map( 'intval', $cached_ids ),
+				'orderby'                => 'post__in',
+				'posts_per_page'         => count( $cached_ids ),
+				'lang'                   => $lang,
+				'no_found_rows'          => true,
+				'update_post_term_cache' => false,
+			)
+		);
+	}
+
 	$slug = (string) preg_replace( '/-2$/', '', (string) get_post_field( 'post_name', $dest_id ) );
 	$map  = array(
 		'vietnam'        => array( 'Viet Nam', 'Vietnam' ),
@@ -1358,6 +1404,7 @@ function ra_query_cities_for_destination( int $dest_id, string $lang ): array {
 
 	$countries = $map[ $slug ] ?? array();
 	if ( empty( $countries ) ) {
+		set_transient( $cache_key, array(), HOUR_IN_SECONDS );
 		return array();
 	}
 
@@ -1382,25 +1429,30 @@ function ra_query_cities_for_destination( int $dest_id, string $lang ): array {
 	);
 
 	if ( empty( $cities ) ) {
+		set_transient( $cache_key, array(), HOUR_IN_SECONDS );
 		return array();
 	}
 
 	$featured_raw = trim( (string) get_post_meta( $dest_id, 'ra_featured_cities', true ) );
-	if ( '' === $featured_raw ) {
-		return $cities;
+	if ( '' !== $featured_raw ) {
+		$priority = array_flip( array_values( array_filter( array_map( 'trim', explode( ',', $featured_raw ) ) ) ) );
+		usort(
+			$cities,
+			static function ( WP_Post $a, WP_Post $b ) use ( $priority ): int {
+				$pa = $priority[ $a->post_name ] ?? 999;
+				$pb = $priority[ $b->post_name ] ?? 999;
+				if ( $pa !== $pb ) {
+					return $pa <=> $pb;
+				}
+				return strcmp( $a->post_title, $b->post_title );
+			}
+		);
 	}
 
-	$priority = array_flip( array_values( array_filter( array_map( 'trim', explode( ',', $featured_raw ) ) ) ) );
-	usort(
-		$cities,
-		static function ( WP_Post $a, WP_Post $b ) use ( $priority ): int {
-			$pa = $priority[ $a->post_name ] ?? 999;
-			$pb = $priority[ $b->post_name ] ?? 999;
-			if ( $pa !== $pb ) {
-				return $pa <=> $pb;
-			}
-			return strcmp( $a->post_title, $b->post_title );
-		}
+	set_transient(
+		$cache_key,
+		array_map( static fn( WP_Post $c ): int => (int) $c->ID, $cities ),
+		HOUR_IN_SECONDS
 	);
 
 	return $cities;
@@ -1834,18 +1886,38 @@ function ra_filter_tour_catalogue( array $args ): array {
 		}
 		if ( '' !== $length ) {
 			$d = (int) $row['days'];
-			$ok_len = match ( $length ) {
-				'up-to-9'      => ( $d > 0 && $d <= 9 ),
-				'10-14'        => ( $d >= 10 && $d <= 14 ),
-				'15-plus'      => ( $d >= 15 ),
-				'short'        => ( $d > 0 && $d <= 7 ),
-				'medium'       => ( $d >= 8 && $d <= 14 ),
-				'long'         => ( $d >= 15 ),
-				'1-5-ngay'     => ( $d > 0 && $d <= 5 ) || in_array( '1-5-ngay', $row['dur_slugs'], true ),
-				'6-10-ngay'    => ( $d >= 6 && $d <= 10 ) || in_array( '6-10-ngay', $row['dur_slugs'], true ),
-				'tren-10-ngay' => ( $d > 10 ) || in_array( 'tren-10-ngay', $row['dur_slugs'], true ),
-				default        => in_array( $length, $row['dur_slugs'], true ),
-			};
+			switch ( $length ) {
+				case 'up-to-9':
+					$ok_len = ( $d > 0 && $d <= 9 );
+					break;
+				case '10-14':
+					$ok_len = ( $d >= 10 && $d <= 14 );
+					break;
+				case '15-plus':
+					$ok_len = ( $d >= 15 );
+					break;
+				case 'short':
+					$ok_len = ( $d > 0 && $d <= 7 );
+					break;
+				case 'medium':
+					$ok_len = ( $d >= 8 && $d <= 14 );
+					break;
+				case 'long':
+					$ok_len = ( $d >= 15 );
+					break;
+				case '1-5-ngay':
+					$ok_len = ( $d > 0 && $d <= 5 ) || in_array( '1-5-ngay', $row['dur_slugs'], true );
+					break;
+				case '6-10-ngay':
+					$ok_len = ( $d >= 6 && $d <= 10 ) || in_array( '6-10-ngay', $row['dur_slugs'], true );
+					break;
+				case 'tren-10-ngay':
+					$ok_len = ( $d > 10 ) || in_array( 'tren-10-ngay', $row['dur_slugs'], true );
+					break;
+				default:
+					$ok_len = in_array( $length, $row['dur_slugs'], true );
+					break;
+			}
 			if ( ! $ok_len ) {
 				continue;
 			}
@@ -2102,7 +2174,7 @@ function ra_tour_route_cities( int $tour_id, string $lang ): array {
 				$cid = $loc;
 			}
 		}
-		if ( ! $cid || isset( $seen[ $cid ] ) || 'publish' !== get_post_status( $cid ) ) {
+		if ( ! $cid || isset( $seen[ $cid ] ) || 'ra_city' !== get_post_type( $cid ) || 'publish' !== get_post_status( $cid ) ) {
 			continue;
 		}
 		$seen[ $cid ] = true;
@@ -2328,9 +2400,10 @@ function ra_parse_tour_accommodation( int $tour_id, string $lang ): array {
 			}
 			// Format structured leg "From X to Y" + luggage pill if matched.
 			if ( preg_match( '/Domestic flight\s+(?:from\s+)?([A-Za-zÀ-ỹ\s]+?)\s+to\s+([A-Za-zÀ-ỹ\s]+?)\s+with\s+(\d+\s*kg\s*luggage[^.]*)/i', $leg, $lm ) ) {
-				$from = trim( $lm[1] );
-				$to   = trim( $lm[2] );
-				$lug  = trim( $lm[3] );
+				$fix_city = static fn( string $name ): string => str_ireplace( 'Chian Mai', 'Chiang Mai', trim( $name ) );
+				$from     = $fix_city( (string) $lm[1] );
+				$to       = $fix_city( (string) $lm[2] );
+				$lug      = trim( $lm[3] );
 				if ( $is_vi ) {
 					$lug = str_ireplace( array( 'luggage/person by', 'luggage /person by', 'luggage allowance', 'luggage' ), array( 'hành lý/khách cùng', 'hành lý/khách cùng', 'hành lý ký gửi', 'hành lý' ), $lug );
 				}
@@ -2466,7 +2539,75 @@ function ra_specialist_avatar_id(): int {
 			}
 		}
 	}
-	return 0;
+
+	// Graceful fallback cached in transient so postmeta LIKE never runs repeatedly.
+	static $fallback_id = null;
+	if ( null === $fallback_id ) {
+		$cached_avatar = get_transient( 'ra_specialist_avatar_id' );
+		if ( false !== $cached_avatar ) {
+			$fallback_id = (int) $cached_avatar;
+		} else {
+			global $wpdb;
+			$fallback_id = 0;
+			foreach ( array( 'co-tessa-ta', 'co-ellie-nguyen', 'co-rosie-nguyen', 'co-hien-do' ) as $needle ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$found = (int) $wpdb->get_var(
+					$wpdb->prepare(
+						"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s LIMIT 1",
+						'%' . $wpdb->esc_like( $needle ) . '%'
+					)
+				);
+				if ( $found > 0 ) {
+					$fallback_id = $found;
+					break;
+				}
+			}
+			set_transient( 'ra_specialist_avatar_id', $fallback_id, 6 * HOUR_IN_SECONDS );
+		}
+	}
+	return $fallback_id;
+}
+
+/**
+ * Country-aware default "Best time to visit" copy for tour detail pages when
+ * `ra_best_time` post meta is not explicitly set.
+ *
+ * @param string $dest_label Human-readable destination label (e.g. 'Thái Lan', 'Thailand').
+ * @param string $lang       Active language (`vi` or `en`).
+ */
+function ra_tour_default_best_time( string $dest_label, string $lang ): string {
+	$is_vi = ( 'vi' === $lang );
+	$key   = ra_normalize_country_key( $dest_label );
+	$map   = array(
+		'vietnam'     => $is_vi
+			? 'Tháng 2 đến tháng 4 thuận lợi trên toàn tuyến; miền Bắc và miền Nam cũng rất đẹp từ tháng 10 đến tháng 12'
+			: 'February to April for the whole route; the north and south are also lovely from October to December',
+		'thailand'    => $is_vi
+			? 'Tháng 11 đến tháng 4 (bờ biển Andaman); vịnh Thái Lan và Koh Samui cũng đẹp từ tháng 1 đến tháng 8'
+			: 'November to April (Andaman coast); Koh Samui is also good from January to August',
+		'cambodia'    => $is_vi
+			? 'Tháng 11 đến tháng 3 trời khô ráo, nắng đẹp lý tưởng tham quan quần thể Angkor'
+			: 'November to March for dry, bright weather across Angkor and the countryside',
+		'laos'        => $is_vi
+			? 'Tháng 10 đến tháng 4 khí hậu mát mẻ, ít mưa, thuận lợi du ngoạn sông Mê Kông'
+			: 'October to April for cool, dry conditions ideal for Mekong journeys and northern hills',
+		'bali'        => $is_vi
+			? 'Tháng 4 đến tháng 10 là mùa khô nắng ấm, biển lặng lý tưởng nghỉ dưỡng và khám phá văn hóa'
+			: 'April to October during the dry season for calm seas and clear highland days',
+		'japan'       => $is_vi
+			? 'Tháng 3 đến tháng 5 (mùa hoa anh đào) và tháng 10 đến tháng 11 (mùa thu lá đỏ)'
+			: 'March to May for cherry blossom and October to November for autumn foliage',
+		'south-korea' => $is_vi
+			? 'Tháng 4 đến tháng 6 (mùa xuân) và tháng 9 đến tháng 11 (mùa thu ôn hòa)'
+			: 'April to June in spring and September to November for crisp autumn colours',
+		'china'       => $is_vi
+			? 'Tháng 4–5 và tháng 9–10 thời tiết ôn hòa, thuận tiện tham quan di sản và thắng cảnh'
+			: 'April to May and September to October for mild temperatures across classic routes',
+	);
+
+	return $map[ $key ] ?? ( $is_vi
+		? 'Tháng 11 đến tháng 4 thời tiết khô ráo dễ chịu; chuyên gia sẽ tư vấn điều chỉnh lịch trình theo mùa khởi hành'
+		: 'November to April for pleasant dry weather; our specialists adapt routing seasonally year-round' );
 }
 
 /**
@@ -2993,4 +3134,441 @@ function ra_service_editorial_profile( string $service_key, string $lang ): arra
 	$profile['steps'] = $steps;
 
 	return $profile;
+}
+
+/**
+ * Resolve the primary editorial topic category for a blog/news post.
+ *
+ * Skips structural buckets (`news`, `blogs`, `uncategorized`) and prioritizes
+ * destination country categories first (core Mekong countries first to match
+ * realisticasia.com), then theme categories. Returns null when a post has only
+ * structural categories (e.g. "2025 Sustainability Report").
+ *
+ * @param int $post_id Post ID.
+ * @return WP_Term|null
+ */
+function ra_post_primary_topic( int $post_id ): ?WP_Term {
+	$cats = get_the_category( $post_id );
+	if ( empty( $cats ) || is_wp_error( $cats ) ) {
+		return null;
+	}
+
+	$ignored = array( 'uncategorized', 'uncategorized-en', 'news', 'news-en', 'blogs', 'blogs-en' );
+	$dest_priority = array(
+		'vietnam',
+		'thailand',
+		'cambodia',
+		'laos',
+		'india',
+		'indonesia',
+		'japan',
+		'south-korea',
+		'china',
+		'malaysia',
+		'nepal',
+		'singapore',
+		'srilanka',
+	);
+	$theme_priority = array(
+		'adventure',
+		'beach',
+		'culinary',
+		'culture-and-history',
+		'local-immersion',
+		'luxury',
+		'slow-travel',
+		'sustainable-tours',
+	);
+
+	$candidates = array();
+	foreach ( $cats as $term ) {
+		if ( ! ( $term instanceof WP_Term ) ) {
+			continue;
+		}
+		$slug = strtolower( (string) $term->slug );
+		if ( in_array( $slug, $ignored, true ) ) {
+			continue;
+		}
+		$base = (string) preg_replace( '/-(en|vi)$/', '', $slug );
+		$rank = 500;
+		$di   = array_search( $base, $dest_priority, true );
+		if ( false !== $di ) {
+			$rank = (int) $di;
+		} else {
+			$ti = array_search( $base, $theme_priority, true );
+			if ( false !== $ti ) {
+				$rank = 100 + (int) $ti;
+			}
+		}
+		$candidates[] = array(
+			'rank' => $rank,
+			'term' => $term,
+		);
+	}
+
+	if ( empty( $candidates ) ) {
+		return null;
+	}
+
+	usort(
+		$candidates,
+		static fn( array $a, array $b ): int => $a['rank'] <=> $b['rank']
+	);
+
+	return $candidates[0]['term'];
+}
+
+/**
+ * Format a post's publish date cleanly for the active UI language without
+ * leaking English month names onto Vietnamese or Vietnamese months onto English.
+ *
+ * @param int    $post_id Post ID.
+ * @param string $lang    Optional language code (`vi` or `en`).
+ * @return string
+ */
+function ra_format_editorial_date( int $post_id, string $lang = '' ): string {
+	$lang = '' !== $lang ? $lang : ra_current_lang();
+	$ts   = (int) get_post_timestamp( $post_id );
+	if ( $ts <= 0 ) {
+		return (string) get_the_date( '', $post_id );
+	}
+
+	$day   = (int) gmdate( 'j', $ts );
+	$month = (int) gmdate( 'n', $ts );
+	$year  = (int) gmdate( 'Y', $ts );
+
+	if ( 'en' === $lang ) {
+		$en_months = array(
+			1  => 'January',
+			2  => 'February',
+			3  => 'March',
+			4  => 'April',
+			5  => 'May',
+			6  => 'June',
+			7  => 'July',
+			8  => 'August',
+			9  => 'September',
+			10 => 'October',
+			11 => 'November',
+			12 => 'December',
+		);
+		return sprintf( '%s %02d, %04d', $en_months[ $month ] ?? '', $day, $year );
+	}
+
+	return sprintf( '%02d Tháng %d, %04d', $day, $month, $year );
+}
+
+/**
+ * Return curated Destinations & Themes category optgroups for Travel Updates
+ * and Insights topic dropdowns in the active Polylang language.
+ *
+ * @param string $lang Optional language code (`vi` or `en`).
+ * @return array{destinations:WP_Term[],themes:WP_Term[]}
+ */
+function ra_news_topic_groups( string $lang = '' ): array {
+	$lang      = '' !== $lang ? $lang : ra_current_lang();
+	$cache_key = 'ra_news_topics_' . $lang;
+	$cached    = get_transient( $cache_key );
+
+	if ( is_array( $cached ) && isset( $cached['destinations'], $cached['themes'] ) ) {
+		$hydrate = static function ( array $ids ): array {
+			if ( empty( $ids ) ) {
+				return array();
+			}
+			$terms = get_terms(
+				array(
+					'taxonomy'   => 'category',
+					'include'    => array_map( 'intval', $ids ),
+					'orderby'    => 'include',
+					'hide_empty' => false,
+					'lang'       => '',
+				)
+			);
+			return ( ! is_wp_error( $terms ) && is_array( $terms ) ) ? $terms : array();
+		};
+		return array(
+			'destinations' => $hydrate( (array) $cached['destinations'] ),
+			'themes'       => $hydrate( (array) $cached['themes'] ),
+		);
+	}
+
+	$suffix      = 'en' === $lang ? '-en' : '';
+	$dest_bases  = array(
+		'cambodia',
+		'china',
+		'india',
+		'indonesia',
+		'japan',
+		'laos',
+		'malaysia',
+		'nepal',
+		'singapore',
+		'south-korea',
+		'srilanka',
+		'thailand',
+		'vietnam',
+	);
+	$theme_bases = array(
+		'adventure',
+		'beach',
+		'culinary',
+		'culture-and-history',
+		'local-immersion',
+		'luxury',
+		'slow-travel',
+		'sustainable-tours',
+	);
+
+	$dest_slugs  = array_map( static fn( string $b ): string => $b . $suffix, $dest_bases );
+	$theme_slugs = array_map( static fn( string $b ): string => $b . $suffix, $theme_bases );
+	$all_terms   = get_terms(
+		array(
+			'taxonomy'   => 'category',
+			'slug'       => array_merge( $dest_slugs, $theme_slugs ),
+			'hide_empty' => false,
+			'lang'       => $lang,
+		)
+	);
+
+	$by_slug = array();
+	if ( ! is_wp_error( $all_terms ) && is_array( $all_terms ) ) {
+		foreach ( $all_terms as $t ) {
+			if ( $t instanceof WP_Term ) {
+				$by_slug[ (string) $t->slug ] = $t;
+			}
+		}
+	}
+
+	$collect = static function ( array $slugs ) use ( $by_slug ): array {
+		$out = array();
+		foreach ( $slugs as $s ) {
+			if ( isset( $by_slug[ $s ] ) ) {
+				$out[] = $by_slug[ $s ];
+			}
+		}
+		usort(
+			$out,
+			static fn( WP_Term $a, WP_Term $b ): int => strcasecmp( $a->name, $b->name )
+		);
+		return $out;
+	};
+
+	$destinations = $collect( $dest_slugs );
+	$themes       = $collect( $theme_slugs );
+
+	set_transient(
+		$cache_key,
+		array(
+			'destinations' => array_map( static fn( WP_Term $t ): int => (int) $t->term_id, $destinations ),
+			'themes'       => array_map( static fn( WP_Term $t ): int => (int) $t->term_id, $themes ),
+		),
+		HOUR_IN_SECONDS
+	);
+
+	return array(
+		'destinations' => $destinations,
+		'themes'       => $themes,
+	);
+}
+
+/**
+ * Compute Unicode-safe reading time in minutes (works accurately for Vietnamese
+ * diacritics where PHP's `str_word_count()` splits incorrectly).
+ *
+ * @param string $content Raw or rendered HTML content.
+ * @param int    $wpm     Words per minute (default 210).
+ * @return int
+ */
+function ra_reading_time_minutes( string $content, int $wpm = 210 ): int {
+	$text  = trim( html_entity_decode( wp_strip_all_tags( $content ), ENT_QUOTES, 'UTF-8' ) );
+	$words = '' === $text ? array() : (array) preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY );
+
+	return max( 1, (int) ceil( count( $words ) / max( 100, $wpm ) ) );
+}
+
+/**
+ * Process rendered single-article HTML to:
+ * 1. Ensure every `<h2>` has a unique `id` anchor and extract an ordered Table
+ *    of Contents list (`In this article`).
+ * 2. Wrap bare `<table>` elements in `<div class="article-table-wrap">` so wide
+ *    comparison tables scroll cleanly on mobile without page overflow.
+ *
+ * @param string $html Rendered HTML from `apply_filters( 'the_content', ... )`.
+ * @return array{html:string,toc:array<int,array{id:string,label:string}>}
+ */
+function ra_prepare_article_toc( string $html ): array {
+	$toc  = array();
+	$used = array();
+
+	$processed = (string) preg_replace_callback(
+		'/<h2(\b[^>]*)>(.*?)<\/h2>/is',
+		static function ( array $m ) use ( &$toc, &$used ): string {
+			$attrs = (string) $m[1];
+			$inner = (string) $m[2];
+			$label = trim( html_entity_decode( wp_strip_all_tags( $inner ), ENT_QUOTES, 'UTF-8' ) );
+
+			if ( '' === $label ) {
+				return $m[0];
+			}
+
+			if ( preg_match( '/\bid\s*=\s*["\']([^"\']+)["\']/i', $attrs, $id_m ) ) {
+				$id = sanitize_title( $id_m[1] );
+			} else {
+				$base = sanitize_title( remove_accents( $label ) );
+				if ( '' === $base ) {
+					$base = 'section-' . ( count( $toc ) + 1 );
+				}
+				$id = $base;
+				$n  = 2;
+				while ( isset( $used[ $id ] ) ) {
+					$id = $base . '-' . $n;
+					$n++;
+				}
+				$attrs .= ' id="' . esc_attr( $id ) . '"';
+			}
+
+			$used[ $id ] = true;
+			$toc[]       = array(
+				'id'    => $id,
+				'label' => $label,
+			);
+
+			return '<h2' . $attrs . '>' . $inner . '</h2>';
+		},
+		$html
+	);
+
+	// Wrap bare tables in responsive horizontal scroll containers.
+	$processed = (string) preg_replace(
+		'/(?<!<div class="article-table-wrap">)\s*(<table\b[\s\S]*?<\/table>)/i',
+		'<div class="article-table-wrap">$1</div>',
+		$processed
+	);
+
+	return array(
+		'html' => $processed,
+		'toc'  => $toc,
+	);
+}
+
+/**
+ * Determine whether a page is one of the Legal documents (Privacy Policy or Terms & Conditions).
+ */
+function ra_is_legal_page( int $post_id = 0 ): bool {
+	$id = $post_id > 0 ? $post_id : (int) get_the_ID();
+	if ( $id <= 0 ) {
+		return false;
+	}
+	$slug = (string) get_post_field( 'post_name', $id );
+	return in_array(
+		$slug,
+		array( 'chinh-sach-bao-mat', 'privacy-policy', 'dieu-khoan-va-dieu-kien', 'terms-and-conditions' ),
+		true
+	);
+}
+
+/**
+ * Prepare legal page HTML with guaranteed heading anchors (`h2`, `h3`, `h4`) and a
+ * clean numbered Table of Contents matching realisticasia.com/pages/*.
+ *
+ * Strips leading numeric prefixes (`1. `, `02. `) from TOC labels so CSS `01`, `02`
+ * counters never double-number items.
+ *
+ * @param string $html Rendered HTML from `apply_filters( 'the_content', ... )`.
+ * @return array{html:string,toc:array<int,array{id:string,label:string}>}
+ */
+function ra_prepare_legal_toc( string $html ): array {
+	$toc  = array();
+	$used = array();
+
+	$processed = (string) preg_replace_callback(
+		'/<(h[234])(\b[^>]*)>(.*?)<\/\1>/is',
+		static function ( array $m ) use ( &$toc, &$used ): string {
+			$tag   = strtolower( (string) $m[1] );
+			$attrs = (string) $m[2];
+			$inner = (string) $m[3];
+			$raw   = trim( html_entity_decode( wp_strip_all_tags( $inner ), ENT_QUOTES, 'UTF-8' ) );
+
+			if ( '' === $raw ) {
+				return $m[0];
+			}
+
+			if ( preg_match( '/\bid\s*=\s*["\']([^"\']+)["\']/i', $attrs, $id_m ) ) {
+				$id = sanitize_title( $id_m[1] );
+			} else {
+				$base = sanitize_title( remove_accents( $raw ) );
+				if ( '' === $base ) {
+					$base = 'clause-' . ( count( $toc ) + 1 );
+				}
+				$id = $base;
+				$n  = 2;
+				while ( isset( $used[ $id ] ) ) {
+					$id = $base . '-' . $n;
+					$n++;
+				}
+				$attrs .= ' id="' . esc_attr( $id ) . '"';
+			}
+
+			$used[ $id ] = true;
+			$clean_label = trim( (string) preg_replace( '/^\d+\.\s*/', '', $raw ) );
+			$toc[]       = array(
+				'id'    => $id,
+				'label' => '' !== $clean_label ? $clean_label : $raw,
+			);
+
+			return '<' . $tag . $attrs . '>' . $inner . '</' . $tag . '>';
+		},
+		$html
+	);
+
+	return array(
+		'html' => $processed,
+		'toc'  => $toc,
+	);
+}
+
+/**
+ * Localized display label for a hotel catalogue region key.
+ */
+function ra_hotel_region_label( string $region ): string {
+	$map = array(
+		'The north'              => __( 'Miền Bắc', 'realistic-asia' ),
+		'North'                  => __( 'Miền Bắc', 'realistic-asia' ),
+		'The centre'             => __( 'Miền Trung', 'realistic-asia' ),
+		'Centre'                 => __( 'Miền Trung', 'realistic-asia' ),
+		'South-central coast'    => __( 'Duyên hải Nam Trung Bộ', 'realistic-asia' ),
+		'The south & islands'    => __( 'Miền Nam & biển đảo', 'realistic-asia' ),
+		'South & islands'        => __( 'Miền Nam & biển đảo', 'realistic-asia' ),
+		'Bangkok & surroundings' => __( 'Bangkok & phụ cận', 'realistic-asia' ),
+		'The islands'            => __( 'Các đảo miền Nam', 'realistic-asia' ),
+		'Islands'                => __( 'Các đảo miền Nam', 'realistic-asia' ),
+		'Siem Reap'              => 'Siem Reap',
+		'Phnom Penh'             => 'Phnom Penh',
+		'Luang Prabang'          => 'Luang Prabang',
+		'Vientiane & Vang Vieng' => __( 'Viêng Chăn & Vang Viêng', 'realistic-asia' ),
+		'The south'              => __( 'Nam Lào', 'realistic-asia' ),
+		'South'                  => __( 'Nam Lào', 'realistic-asia' ),
+	);
+
+	return $map[ $region ] ?? $region;
+}
+
+/**
+ * Localized display label for a hotel "Ideal for" audience tag.
+ */
+function ra_hotel_tag_label( string $tag ): string {
+	$map = array(
+		'Family'          => __( 'Gia đình', 'realistic-asia' ),
+		'Friends'         => __( 'Nhóm bạn', 'realistic-asia' ),
+		'High-end'        => __( 'Cao cấp', 'realistic-asia' ),
+		'Local immersion' => __( 'Trải nghiệm bản địa', 'realistic-asia' ),
+		'MICE'            => 'MICE',
+		'Romantic'        => __( 'Lãng mạn', 'realistic-asia' ),
+		'Solo'            => __( 'Độc hành', 'realistic-asia' ),
+		'Sustainable'     => __( 'Bền vững', 'realistic-asia' ),
+		'Weddings'        => __( 'Tiệc cưới', 'realistic-asia' ),
+		'Wellness'        => __( 'Chăm sóc sức khỏe', 'realistic-asia' ),
+	);
+
+	return $map[ $tag ] ?? $tag;
 }

@@ -35,14 +35,15 @@ function ra_is_staging(): bool {
 
 	// Local development is not staging; it is not reachable from outside.
 	foreach ( array( 'localhost', '127.0.0.1', '.local', '.test' ) as $local ) {
-		if ( str_contains( $host, $local ) ) {
+		if ( false !== strpos( $host, $local ) ) {
 			return false;
 		}
 	}
 
 	// The production domain, once it is live.
 	foreach ( array( 'realisticasia.com' ) as $production ) {
-		if ( str_ends_with( $host, $production ) ) {
+		$plen = strlen( $production );
+		if ( strlen( $host ) >= $plen && substr( $host, -$plen ) === $production ) {
 			return false;
 		}
 	}
@@ -81,7 +82,7 @@ function ra_staging_auth(): void {
 	if ( '' === $user && ! empty( $_SERVER['HTTP_AUTHORIZATION'] ) ) {
 		$decoded = base64_decode( substr( (string) $_SERVER['HTTP_AUTHORIZATION'], 6 ), true );
 
-		if ( is_string( $decoded ) && str_contains( $decoded, ':' ) ) {
+		if ( is_string( $decoded ) && false !== strpos( $decoded, ':' ) ) {
 			[ $user, $pass ] = explode( ':', $decoded, 2 );
 		}
 	}
@@ -97,17 +98,25 @@ function ra_staging_auth(): void {
 add_action( 'init', 'ra_staging_auth', 1 );
 
 /**
- * Keep every preview page out of search engines.
+ * Keep every preview page out of search engines via WordPress core's `wp_robots`
+ * filter so only a single robots meta tag is emitted.
  *
- * Duplicating the live site's content on another host would compete with it in
- * search, which is the opposite of what this migration is for.
+ * @param array<string,bool|string> $robots Robots directives.
+ * @return array<string,bool|string>
  */
-function ra_staging_noindex(): void {
+function ra_staging_noindex( array $robots ): array {
 	if ( ra_is_staging() ) {
-		echo '<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">' . "\n";
+		return array(
+			'noindex'   => true,
+			'nofollow'  => true,
+			'noarchive' => true,
+			'nosnippet' => true,
+		);
 	}
+
+	return $robots;
 }
-add_action( 'wp_head', 'ra_staging_noindex', 0 );
+add_filter( 'wp_robots', 'ra_staging_noindex', 99 );
 
 /**
  * Serve a blanket-deny robots.txt on preview hosts.

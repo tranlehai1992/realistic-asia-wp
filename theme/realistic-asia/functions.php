@@ -49,24 +49,26 @@ ra_require( 'helpers.php' );
 ra_require( 'post-types/register.php' );
 ra_require( 'taxonomies.php' );
 
-// SEO output. The legacy source carries no metadata, so this is authored.
-ra_require( 'seo.php' );
+// Demo content labelling & staging protections (needed by both frontend and admin).
+ra_require( 'demo-content.php' );
+ra_require( 'staging.php' );
 
-// Legacy URL handling. Only fires on a 404, and only when the destination
-// actually exists; see the batched-cutover rule in docs/roadmap.md.
-ra_require( 'redirects.php' );
+// Frontend-only modules: skipped in wp-admin / admin-ajax to keep VPS RAM & TTFB lean.
+if ( ! is_admin() ) {
+	// SEO output (meta, Open Graph, hreflang, JSON-LD, XML sitemaps, robots.txt).
+	ra_require( 'seo.php' );
+
+	// Legacy URL handling (fires only on 404).
+	ra_require( 'redirects.php' );
+
+	// Translation review helper (staging hosts only; never loaded on production).
+	if ( function_exists( 'ra_is_staging' ) && ra_is_staging() ) {
+		ra_require( 'translation-review.php' );
+	}
+}
 
 // Multilingual fallback while the translation backlog is worked through.
 ra_require( 'multilingual.php' );
-
-// Demo content labelling. Remove once real content replaces the placeholders.
-ra_require( 'demo-content.php' );
-
-// Staging protections. Active on any host that is not localhost or production.
-ra_require( 'staging.php' );
-
-// Translation review page. Remove once the Vietnamese copy is approved.
-ra_require( 'translation-review.php' );
 
 // Field layer. The project has no ACF; see the 2026-09-02 decision in docs/decisions.md.
 ra_require( 'meta-boxes/repeatable-group.php' );
@@ -74,3 +76,8 @@ ra_require( 'fields.php' );
 
 // Enquiry handling. The primary conversion path.
 ra_require( 'enquiry.php' );
+
+// WP Admin speed & low-RAM VPS protection (loaded only in wp-admin).
+if ( is_admin() ) {
+	ra_require( 'admin-perf.php' );
+}

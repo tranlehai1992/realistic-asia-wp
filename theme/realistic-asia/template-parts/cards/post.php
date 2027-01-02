@@ -9,11 +9,12 @@
 
 declare( strict_types = 1 );
 
-$ra_heading    = in_array( $args['heading'] ?? '', array( 'h2', 'h3', 'h4' ), true ) ? $args['heading'] : 'h3';
-$ra_post_id    = (int) get_the_ID();
-$ra_categories = get_the_category( $ra_post_id );
-$ra_cat_name   = ( $ra_categories && ! is_wp_error( $ra_categories ) ) ? $ra_categories[0]->name : '';
-$ra_thumb_id   = ra_tour_thumbnail_id( $ra_post_id );
+$ra_heading  = in_array( $args['heading'] ?? '', array( 'h2', 'h3', 'h4' ), true ) ? $args['heading'] : 'h3';
+$ra_post_id  = (int) get_the_ID();
+$ra_topic    = ra_post_primary_topic( $ra_post_id );
+$ra_cat_name = $ra_topic instanceof WP_Term ? $ra_topic->name : '';
+$ra_thumb_id = ra_tour_thumbnail_id( $ra_post_id );
+$ra_lang     = ra_current_lang();
 ?>
 <article class="card card--editorial card--post">
 	<?php if ( $ra_thumb_id ) : ?>
@@ -29,7 +30,7 @@ $ra_thumb_id   = ra_tour_thumbnail_id( $ra_post_id );
 				<span aria-hidden="true"> · </span>
 			<?php endif; ?>
 			<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
-				<?php echo esc_html( get_the_date() ); ?>
+				<?php echo esc_html( ra_format_editorial_date( $ra_post_id, $ra_lang ) ); ?>
 			</time>
 		</p>
 

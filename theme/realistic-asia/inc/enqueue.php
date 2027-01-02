@@ -22,9 +22,15 @@ function ra_font_preconnect(): void {
 		'be-vietnam-pro-400-normal-latin.woff2',
 		'cormorant-garamond-500-normal-latin.woff2',
 	);
+	if ( is_front_page() ) {
+		$preload_fonts[] = 'cormorant-garamond-500-italic-latin.woff2';
+	}
 	if ( 'vi' === ra_current_lang() ) {
 		$preload_fonts[] = 'be-vietnam-pro-400-normal-vietnamese.woff2';
 		$preload_fonts[] = 'cormorant-garamond-500-normal-vietnamese.woff2';
+		if ( is_front_page() ) {
+			$preload_fonts[] = 'cormorant-garamond-500-italic-vietnamese.woff2';
+		}
 	}
 	foreach ( $preload_fonts as $font_file ) {
 		printf(
@@ -33,16 +39,37 @@ function ra_font_preconnect(): void {
 		);
 	}
 
-	$thumb_id = 0;
+	$thumb_id   = 0;
+	$image_size = 'ra-hero';
 	if ( is_front_page() ) {
 		$thumb_id = ra_get_home_hero_image_id();
-	} elseif ( is_singular() && has_post_thumbnail() ) {
-		$thumb_id = (int) get_post_thumbnail_id();
+	} elseif ( is_singular() ) {
+		$post_id = (int) get_the_ID();
+		if ( has_post_thumbnail( $post_id ) ) {
+			$thumb_id = (int) get_post_thumbnail_id( $post_id );
+		}
+		if ( ! $thumb_id ) {
+			$thumb_id = (int) get_post_meta( $post_id, 'ra_cover_image', true );
+		}
+		if ( ! $thumb_id && is_page_template( 'page-templates/brochures.php' ) ) {
+			$b_covers = get_option( 'ra_brochure_covers', array() );
+			if ( is_array( $b_covers ) && ! empty( $b_covers['collection'] ) ) {
+				$thumb_id   = (int) $b_covers['collection'];
+				$image_size = 'large';
+			}
+		}
+		if ( ! $thumb_id && is_page_template( 'page-templates/hotels.php' ) ) {
+			$h_col = get_option( 'ra_hotel_collages', array() );
+			if ( is_array( $h_col ) && ! empty( $h_col['vn'][0] ) ) {
+				$thumb_id   = (int) $h_col['vn'][0];
+				$image_size = 'large';
+			}
+		}
 	}
 
 	if ( $thumb_id ) {
-		$src    = wp_get_attachment_image_url( $thumb_id, 'ra-hero' );
-		$srcset = wp_get_attachment_image_srcset( $thumb_id, 'ra-hero' );
+		$src    = wp_get_attachment_image_url( $thumb_id, $image_size );
+		$srcset = wp_get_attachment_image_srcset( $thumb_id, $image_size );
 
 		if ( is_string( $src ) && '' !== $src ) {
 			printf(
@@ -70,6 +97,10 @@ function ra_enqueue_assets(): void {
 	wp_dequeue_style( 'wp-block-library-theme' );
 	wp_dequeue_style( 'classic-theme-styles' );
 	wp_dequeue_style( 'global-styles' );
+	wp_dequeue_style( 'core-block-supports' );
+	if ( ! is_user_logged_in() ) {
+		wp_deregister_style( 'dashicons' );
+	}
 
 	/*
 	 * Brand typefaces (Be Vietnam Pro 300–800 & Cormorant Garamond 400–700 +
@@ -145,9 +176,10 @@ function ra_post_type_has_repeatable_groups( string $post_type ): bool {
  * Avoids loading the full wp.media Backbone bundle on standard posts, pages,
  * and enquiry records.
  *
- * @param string $hook_suffix Current admin page.
+ * @param string|null $hook_suffix Current admin page.
  */
-function ra_enqueue_admin_assets( string $hook_suffix ): void {
+function ra_enqueue_admin_assets( $hook_suffix = '' ): void {
+	$hook_suffix = (string) $hook_suffix;
 	if ( ! in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) ) {
 		return;
 	}

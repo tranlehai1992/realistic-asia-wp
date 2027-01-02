@@ -897,6 +897,447 @@
 		}
 	}
 
+	/** Meet the Team: Bio & YouTube Intro Modal + Culture Gallery Carousel. */
+	function initTeamPage() {
+		var modal = document.getElementById('ra-team-modal');
+		if (modal) {
+			var photoEl = modal.querySelector('[data-tm-photo]');
+			var videoWrap = modal.querySelector('[data-tm-video-wrap]');
+			var videoBtn = modal.querySelector('[data-tm-video-btn]');
+			var roleEl = modal.querySelector('[data-tm-role]');
+			var nameEl = modal.querySelector('[data-tm-name]');
+			var bioEl = modal.querySelector('[data-tm-bio]');
+			var ctaEl = modal.querySelector('[data-tm-cta]');
+			var closeBtn = modal.querySelector('.team-modal__close');
+			var activeTrigger = null;
+			var activeVideoUrl = '';
+
+			function extractYoutubeId(url) {
+				if (!url) return '';
+				var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
+				return m ? m[1] : '';
+			}
+
+			function resetVideo() {
+				if (videoWrap) {
+					videoWrap.innerHTML = '';
+					videoWrap.hidden = true;
+				}
+				if (photoEl) photoEl.hidden = false;
+			}
+
+			function openMember(btn) {
+				activeTrigger = btn;
+				resetVideo();
+				var name = btn.getAttribute('data-member-name') || '';
+				var role = btn.getAttribute('data-member-role') || '';
+				var bio = btn.getAttribute('data-member-bio') || '';
+				var photo = btn.getAttribute('data-member-photo') || '';
+				var ctaLabel = btn.getAttribute('data-member-cta-label') || '';
+				var ctaUrl = btn.getAttribute('data-member-cta-url') || '';
+				activeVideoUrl = btn.getAttribute('data-member-video') || '';
+
+				if (nameEl) nameEl.textContent = name;
+				if (roleEl) roleEl.textContent = role;
+				if (bioEl) {
+					bioEl.textContent = bio;
+					bioEl.hidden = !bio;
+				}
+				if (photoEl) {
+					if (photo) {
+						photoEl.src = photo;
+						photoEl.alt = name;
+						photoEl.hidden = false;
+					} else {
+						photoEl.removeAttribute('src');
+						photoEl.hidden = true;
+					}
+				}
+				if (ctaEl) {
+					ctaEl.textContent = ctaLabel;
+					ctaEl.href = ctaUrl;
+				}
+				if (videoBtn) {
+					videoBtn.hidden = !extractYoutubeId(activeVideoUrl);
+				}
+
+				modal.hidden = false;
+				document.body.classList.add('is-locked');
+				if (closeBtn) closeBtn.focus();
+			}
+
+			function closeModal() {
+				if (modal.hidden) return;
+				resetVideo();
+				modal.hidden = true;
+				document.body.classList.remove('is-locked');
+				if (activeTrigger) activeTrigger.focus();
+			}
+
+			if (videoBtn) {
+				videoBtn.addEventListener('click', function () {
+					var vid = extractYoutubeId(activeVideoUrl);
+					if (!vid || !videoWrap) return;
+					if (photoEl) photoEl.hidden = true;
+					videoBtn.hidden = true;
+					videoWrap.hidden = false;
+					videoWrap.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0" title="' + (nameEl ? nameEl.textContent.replace(/"/g, '&quot;') : 'Video') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+				});
+			}
+
+			document.querySelectorAll('[data-team-member]').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					openMember(btn);
+				});
+			});
+
+			modal.querySelectorAll('[data-team-close]').forEach(function (el) {
+				el.addEventListener('click', closeModal);
+			});
+
+			document.addEventListener('keydown', function (ev) {
+				if (modal.hidden) return;
+				if (ev.key === 'Escape') {
+					closeModal();
+				} else if (ev.key === 'Tab') {
+					trapFocus(modal, ev);
+				}
+			});
+		}
+
+		// Culture gallery horizontal carousel arrows
+		document.querySelectorAll('[data-team-carousel]').forEach(function (carousel) {
+			var track = carousel.querySelector('[data-team-track]');
+			var prev = carousel.querySelector('[data-team-prev]');
+			var next = carousel.querySelector('[data-team-next]');
+			if (!track) return;
+
+			function scrollByStep(dir) {
+				var step = Math.max(300, Math.round(track.clientWidth * 0.72));
+				track.scrollBy({ left: dir * step, behavior: 'smooth' });
+			}
+			if (prev) prev.addEventListener('click', function () { scrollByStep(-1); });
+			if (next) next.addEventListener('click', function () { scrollByStep(1); });
+		});
+	}
+
+	/** Contact Us: Conditional B2B/video/booking fields, dial-code sync & message counter. */
+	function initContactForm() {
+		document.querySelectorAll('[data-contact-form]').forEach(function (form) {
+			var b2bRow = form.querySelector('[data-b2b-row]');
+			var companyInput = form.querySelector('#ra-company');
+			var natLabel = form.querySelector('[data-nat-label]');
+			var topicSelect = form.querySelector('[data-topic-select]');
+			var videoBox = form.querySelector('[data-video-box]');
+			var bookingBox = form.querySelector('[data-booking-box]');
+			var phoneCode = form.querySelector('[data-phone-code]');
+			var waCode = form.querySelector('[data-wa-code]');
+			var waInput = form.querySelector('#ra-whatsapp');
+			var msgInput = form.querySelector('[data-msg-input]');
+			var msgCounter = form.querySelector('[data-msg-counter]');
+			var topicTouched = false;
+
+			function syncRole(roleVal, fromClick) {
+				var isPartner = roleVal === 'partner';
+				if (b2bRow) {
+					b2bRow.hidden = !isPartner;
+				}
+				if (companyInput) {
+					companyInput.required = isPartner;
+				}
+				if (natLabel) {
+					natLabel.textContent = natLabel.getAttribute(isPartner ? 'data-label-partner' : 'data-label-default') || natLabel.textContent;
+				}
+				if (fromClick && isPartner && topicSelect && !topicTouched && topicSelect.value === 'reiseplanung') {
+					topicSelect.value = 'partnerschaft';
+					syncTopic();
+				}
+			}
+
+			function syncTopic() {
+				var val = topicSelect ? topicSelect.value : '';
+				if (videoBox) {
+					videoBox.hidden = val !== 'beratung';
+				}
+				if (bookingBox) {
+					bookingBox.hidden = val !== 'buchung';
+				}
+			}
+
+			form.querySelectorAll('[data-role-radio]').forEach(function (radio) {
+				if (radio.checked) {
+					syncRole(radio.value, false);
+				}
+				radio.addEventListener('change', function () {
+					if (radio.checked) {
+						syncRole(radio.value, true);
+					}
+				});
+			});
+
+			if (topicSelect) {
+				topicSelect.addEventListener('change', function () {
+					topicTouched = true;
+					syncTopic();
+				});
+				syncTopic();
+			}
+
+			if (phoneCode && waCode) {
+				phoneCode.addEventListener('change', function () {
+					if (!waInput || !waInput.value.trim()) {
+						waCode.value = phoneCode.value;
+					}
+				});
+			}
+
+			if (msgInput && msgCounter) {
+				function updateCount() {
+					msgCounter.textContent = String(msgInput.value.length) + ' / 3000';
+				}
+				msgInput.addEventListener('input', updateCount);
+				updateCount();
+			}
+		});
+	}
+
+	/** Hotels Catalogue: Region tabs, Ideal-for filter, and accessible Slide-Over Hotel Detail Drawer. */
+	function initHotelsCatalogue() {
+		var cat = document.querySelector('[data-hotels-catalogue]');
+		if (!cat) {
+			return;
+		}
+
+		var tabs = Array.prototype.slice.call(cat.querySelectorAll('[data-ht-region-tab]'));
+		var tagSelect = cat.querySelector('[data-ht-tag-select]');
+		var sections = Array.prototype.slice.call(cat.querySelectorAll('[data-ht-region-section]'));
+		var cards = Array.prototype.slice.call(cat.querySelectorAll('[data-ht-card]'));
+		var emptyNote = cat.querySelector('[data-ht-empty]');
+		var activeRegion = 'all';
+
+		function applyFilters() {
+			var tag = tagSelect ? tagSelect.value : '';
+			var visibleCards = 0;
+
+			sections.forEach(function (sec) {
+				var secKey = sec.getAttribute('data-ht-region-section') || '';
+				var secMatch = activeRegion === 'all' || activeRegion === secKey;
+				var secVisible = 0;
+				sec.querySelectorAll('[data-ht-card]').forEach(function (card) {
+					var tags = (card.getAttribute('data-ht-tags') || '').split('|');
+					var show = secMatch && (!tag || tags.indexOf(tag) !== -1);
+					card.hidden = !show;
+					if (show) {
+						secVisible++;
+						visibleCards++;
+					}
+				});
+				sec.hidden = !secMatch || secVisible === 0;
+			});
+
+			if (emptyNote) {
+				emptyNote.hidden = visibleCards > 0;
+			}
+		}
+
+		tabs.forEach(function (tab) {
+			tab.addEventListener('click', function () {
+				activeRegion = tab.getAttribute('data-ht-region-tab') || 'all';
+				tabs.forEach(function (t) {
+					var on = t === tab;
+					t.classList.toggle('is-active', on);
+					t.setAttribute('aria-pressed', on ? 'true' : 'false');
+				});
+				applyFilters();
+			});
+		});
+
+		if (tagSelect) {
+			tagSelect.addEventListener('change', applyFilters);
+		}
+
+		// Slide-over Hotel Detail Drawer
+		var drawer = document.getElementById('ra-hotel-drawer');
+		var dataNode = document.getElementById('ra-hotels-json');
+		if (!drawer || !dataNode) {
+			return;
+		}
+		var hotels = [];
+		try {
+			hotels = JSON.parse(dataNode.textContent || '[]');
+		} catch (e) {
+			hotels = [];
+		}
+		if (!Array.isArray(hotels) || !hotels.length) {
+			return;
+		}
+
+		var imgEl = drawer.querySelector('[data-hd-img]');
+		var starsEl = drawer.querySelector('[data-hd-stars]');
+		var placeEl = drawer.querySelector('[data-hd-place]');
+		var nameEl = drawer.querySelector('[data-hd-name]');
+		var locEl = drawer.querySelector('[data-hd-loc]');
+		var introEl = drawer.querySelector('[data-hd-intro]');
+		var roomsEl = drawer.querySelector('[data-hd-rooms]');
+		var diningEl = drawer.querySelector('[data-hd-dining]');
+		var specWrap = drawer.querySelector('[data-hd-special-wrap]');
+		var specList = drawer.querySelector('[data-hd-special]');
+		var sustWrap = drawer.querySelector('[data-hd-sust-wrap]');
+		var sustList = drawer.querySelector('[data-hd-sust]');
+		var tagsWrap = drawer.querySelector('[data-hd-tags-wrap]');
+		var tagsList = drawer.querySelector('[data-hd-tags]');
+		var propBtn = drawer.querySelector('[data-hd-proposal]');
+		var mailBtn = drawer.querySelector('[data-hd-mail]');
+		var prevBtn = drawer.querySelector('[data-hd-prev]');
+		var nextBtn = drawer.querySelector('[data-hd-next]');
+		var closeBtn = drawer.querySelector('.ht-drawer__close');
+		var activeIdx = 0;
+		var lastTrigger = null;
+
+		function fillBullets(wrap, list, arr) {
+			if (!wrap || !list) return;
+			list.innerHTML = '';
+			if (!Array.isArray(arr) || !arr.length) {
+				wrap.hidden = true;
+				return;
+			}
+			arr.forEach(function (txt) {
+				var li = document.createElement('li');
+				li.textContent = txt;
+				list.appendChild(li);
+			});
+			wrap.hidden = false;
+		}
+
+		function renderHotel(idx) {
+			activeIdx = (idx + hotels.length) % hotels.length;
+			var h = hotels[activeIdx];
+			if (!h) return;
+
+			if (imgEl) {
+				if (h.img) {
+					imgEl.src = h.img;
+					imgEl.alt = h.name || '';
+					imgEl.hidden = false;
+				} else {
+					imgEl.removeAttribute('src');
+					imgEl.hidden = true;
+				}
+			}
+			if (starsEl) {
+				var n = Math.max(0, Math.min(5, parseInt(h.stars || 0, 10) || 0));
+				starsEl.textContent = n ? new Array(n + 1).join('★') : '';
+				starsEl.hidden = !n;
+			}
+			if (placeEl) placeEl.textContent = h.placeLabel || '';
+			if (nameEl) nameEl.textContent = h.name || '';
+			if (locEl) {
+				locEl.textContent = h.location || '';
+				locEl.hidden = !h.location;
+			}
+			if (introEl) {
+				introEl.textContent = h.intro || '';
+				introEl.hidden = !h.intro;
+			}
+			if (roomsEl) roomsEl.textContent = h.rooms || '—';
+			if (diningEl) diningEl.textContent = h.dining || '—';
+
+			fillBullets(specWrap, specList, h.special);
+			fillBullets(sustWrap, sustList, h.sustainability);
+
+			if (tagsWrap && tagsList) {
+				tagsList.innerHTML = '';
+				var tArr = Array.isArray(h.tagLabels) ? h.tagLabels : [];
+				tArr.forEach(function (lbl) {
+					var span = document.createElement('span');
+					span.className = 'ht-drawer__tag';
+					span.textContent = lbl;
+					tagsList.appendChild(span);
+				});
+				tagsWrap.hidden = !tArr.length;
+			}
+			if (propBtn) propBtn.href = h.proposalUrl || '#';
+			if (mailBtn) mailBtn.href = h.mailUrl || 'mailto:request@realisticasia.com';
+		}
+
+		function openDrawer(idx, trigger) {
+			lastTrigger = trigger || null;
+			renderHotel(idx);
+			drawer.hidden = false;
+			document.body.classList.add('is-locked');
+			if (closeBtn) closeBtn.focus();
+		}
+
+		function closeDrawer() {
+			if (drawer.hidden) return;
+			drawer.hidden = true;
+			document.body.classList.remove('is-locked');
+			if (lastTrigger) lastTrigger.focus();
+		}
+
+		cards.forEach(function (card) {
+			card.addEventListener('click', function () {
+				var idx = parseInt(card.getAttribute('data-ht-index') || '0', 10) || 0;
+				openDrawer(idx, card);
+			});
+		});
+
+		drawer.querySelectorAll('[data-hd-close]').forEach(function (el) {
+			el.addEventListener('click', closeDrawer);
+		});
+		if (prevBtn) prevBtn.addEventListener('click', function () { renderHotel(activeIdx - 1); });
+		if (nextBtn) nextBtn.addEventListener('click', function () { renderHotel(activeIdx + 1); });
+
+		document.addEventListener('keydown', function (ev) {
+			if (drawer.hidden) return;
+			if (ev.key === 'Escape') {
+				closeDrawer();
+			} else if (ev.key === 'ArrowLeft') {
+				renderHotel(activeIdx - 1);
+			} else if (ev.key === 'ArrowRight') {
+				renderHotel(activeIdx + 1);
+			} else if (ev.key === 'Tab') {
+				trapFocus(drawer, ev);
+			}
+		});
+	}
+
+	/** Legal pages: active scroll-spy highlight in sticky TOC. */
+	function initLegalToc() {
+		var toc = document.querySelector('[data-legal-toc]');
+		if (!toc || typeof window.IntersectionObserver !== 'function') {
+			return;
+		}
+		var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+		var pairs = links.map(function (a) {
+			var id = (a.getAttribute('href') || '').slice(1);
+			var el = id ? document.getElementById(id) : null;
+			return el ? { a: a, el: el } : null;
+		}).filter(Boolean);
+
+		if (!pairs.length) {
+			return;
+		}
+
+		function setActive(activeLink) {
+			links.forEach(function (l) {
+				l.classList.toggle('is-active', l === activeLink);
+			});
+		}
+		setActive(pairs[0].a);
+
+		var io = new window.IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) {
+					var match = pairs.find(function (p) { return p.el === entry.target; });
+					if (match) setActive(match.a);
+				}
+			});
+		}, { rootMargin: '-120px 0px -65% 0px', threshold: 0 });
+
+		pairs.forEach(function (p) { io.observe(p.el); });
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		initMegaMenus();
 		initDrawer();
@@ -906,6 +1347,10 @@
 		initDestinationGuide();
 		initLoadMoreLists();
 		initTourDetail();
+		initTeamPage();
+		initContactForm();
+		initHotelsCatalogue();
+		initLegalToc();
 		initVideoModals();
 		initMobileDock();
 		initConversionTracking();

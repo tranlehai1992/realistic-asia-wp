@@ -139,34 +139,55 @@ function ra_handle_enquiry(): void {
 		exit;
 	}
 
-	$name  = sanitize_text_field( wp_unslash( $_POST['ra_name'] ?? '' ) );
-	$email = sanitize_email( wp_unslash( $_POST['ra_email'] ?? '' ) );
+	$name    = sanitize_text_field( wp_unslash( $_POST['ra_name'] ?? '' ) );
+	$email   = sanitize_email( wp_unslash( $_POST['ra_email'] ?? '' ) );
+	$variant = sanitize_key( (string) wp_unslash( $_POST['ra_form_variant'] ?? '' ) );
+	$consent = ! empty( $_POST['ra_consent'] );
 
-	if ( '' === $name || ! is_email( $email ) ) {
+	if ( '' === $name || ! is_email( $email ) || ( 'contact' === $variant && ! $consent ) ) {
 		wp_safe_redirect( ra_enquiry_redirect_url( 'invalid' ) );
 		exit;
 	}
 
-	$raw_role = sanitize_key( (string) wp_unslash( $_POST['ra_role'] ?? 'partner' ) );
-	$role     = in_array( $raw_role, array( 'partner', 'traveller' ), true ) ? $raw_role : 'partner';
-	$raw_lang = sanitize_key( (string) wp_unslash( $_POST['ra_lang'] ?? ra_current_lang() ) );
-	$lang     = in_array( $raw_lang, array( 'vi', 'en' ), true ) ? $raw_lang : 'vi';
-	$source   = esc_url_raw( (string) wp_unslash( $_POST['ra_source_url'] ?? wp_get_referer() ) );
+	$raw_role   = sanitize_key( (string) wp_unslash( $_POST['ra_role'] ?? 'partner' ) );
+	$role       = in_array( $raw_role, array( 'partner', 'traveller' ), true ) ? $raw_role : 'partner';
+	$raw_lang   = sanitize_key( (string) wp_unslash( $_POST['ra_lang'] ?? ra_current_lang() ) );
+	$lang       = in_array( $raw_lang, array( 'vi', 'en' ), true ) ? $raw_lang : 'vi';
+	$source     = esc_url_raw( (string) wp_unslash( $_POST['ra_source_url'] ?? wp_get_referer() ) );
+	$phone_code = sanitize_text_field( wp_unslash( $_POST['ra_phone_code'] ?? '' ) );
+	$phone_num  = sanitize_text_field( wp_unslash( $_POST['ra_phone'] ?? '' ) );
+	$full_phone = '' !== $phone_num ? trim( ( '' !== $phone_code && 0 !== strpos( $phone_num, '+' ) ? $phone_code . ' ' : '' ) . $phone_num ) : '';
+	$wa_code    = sanitize_text_field( wp_unslash( $_POST['ra_wa_code'] ?? '' ) );
+	$wa_num     = sanitize_text_field( wp_unslash( $_POST['ra_whatsapp'] ?? '' ) );
+	$full_wa    = '' !== $wa_num ? trim( ( '' !== $wa_code && 0 !== strpos( $wa_num, '+' ) ? $wa_code . ' ' : '' ) . $wa_num ) : '';
 
 	$fields = array(
-		'ra_role'       => $role,
-		'ra_status'     => 'new',
-		'ra_lang'       => $lang,
-		'ra_intent'     => sanitize_title( (string) wp_unslash( $_POST['ra_intent'] ?? '' ) ),
-		'ra_source_url' => $source,
-		'ra_name'       => $name,
-		'ra_email'      => $email,
-		'ra_phone'      => sanitize_text_field( wp_unslash( $_POST['ra_phone'] ?? '' ) ),
-		'ra_travellers' => absint( wp_unslash( $_POST['ra_travellers'] ?? 0 ) ),
-		'ra_start'      => sanitize_text_field( wp_unslash( $_POST['ra_start'] ?? '' ) ),
-		'ra_duration'   => absint( wp_unslash( $_POST['ra_duration'] ?? 0 ) ),
-		'ra_message'    => sanitize_textarea_field( wp_unslash( $_POST['ra_message'] ?? '' ) ),
-		'ra_tour'       => sanitize_text_field( wp_unslash( $_POST['ra_tour'] ?? '' ) ),
+		'ra_role'            => $role,
+		'ra_status'          => 'new',
+		'ra_lang'            => $lang,
+		'ra_intent'          => sanitize_title( (string) wp_unslash( $_POST['ra_intent'] ?? '' ) ),
+		'ra_source_url'      => $source,
+		'ra_title'           => sanitize_text_field( wp_unslash( $_POST['ra_title'] ?? '' ) ),
+		'ra_name'            => $name,
+		'ra_email'           => $email,
+		'ra_company'         => sanitize_text_field( wp_unslash( $_POST['ra_company'] ?? '' ) ),
+		'ra_company_website' => sanitize_text_field( wp_unslash( $_POST['ra_company_website'] ?? '' ) ),
+		'ra_nationality'     => sanitize_text_field( wp_unslash( $_POST['ra_nationality'] ?? '' ) ),
+		'ra_phone'           => $full_phone,
+		'ra_whatsapp'        => $full_wa,
+		'ra_topic'           => sanitize_key( (string) wp_unslash( $_POST['ra_topic'] ?? '' ) ),
+		'ra_reply_via'       => sanitize_key( (string) wp_unslash( $_POST['ra_reply_via'] ?? 'email' ) ),
+		'ra_consult_lang'    => sanitize_key( (string) wp_unslash( $_POST['ra_consult_lang'] ?? '' ) ),
+		'ra_booking_ref'     => sanitize_text_field( wp_unslash( $_POST['ra_booking_ref'] ?? '' ) ),
+		'ra_video_tz'        => sanitize_text_field( wp_unslash( $_POST['ra_video_tz'] ?? '' ) ),
+		'ra_video_date'      => sanitize_text_field( wp_unslash( $_POST['ra_video_date'] ?? '' ) ),
+		'ra_video_time'      => sanitize_text_field( wp_unslash( $_POST['ra_video_time'] ?? '' ) ),
+		'ra_newsletter'      => ! empty( $_POST['ra_newsletter'] ) ? 'yes' : 'no',
+		'ra_travellers'      => absint( wp_unslash( $_POST['ra_travellers'] ?? 0 ) ),
+		'ra_start'           => sanitize_text_field( wp_unslash( $_POST['ra_start'] ?? '' ) ),
+		'ra_duration'        => absint( wp_unslash( $_POST['ra_duration'] ?? 0 ) ),
+		'ra_message'         => sanitize_textarea_field( wp_unslash( $_POST['ra_message'] ?? '' ) ),
+		'ra_tour'            => sanitize_text_field( wp_unslash( $_POST['ra_tour'] ?? '' ) ),
 	);
 
 	$enquiry_id = wp_insert_post(
@@ -265,7 +286,8 @@ function ra_send_enquiry_confirmation( string $email, string $name, string $lang
 			'A dedicated travel consultant will respond within 24–48 hours (often much sooner).',
 			'',
 			'Need urgent assistance?',
-			'Hotline / WhatsApp: +84 977 860 338',
+			'Hotline: +84 977 860 338',
+			'WhatsApp: +84 971 900 132',
 			'USA & Canada (toll-free): +1 (800) 956-6340',
 			'Email: request@realisticasia.com',
 			'',
@@ -283,7 +305,8 @@ function ra_send_enquiry_confirmation( string $email, string $name, string $lang
 			'Một chuyên viên phụ trách riêng sẽ liên hệ lại trong vòng 24–48 giờ làm việc.',
 			'',
 			'Cần trao đổi gấp?',
-			'Hotline / WhatsApp: +84 977 860 338',
+			'Hotline: +84 977 860 338',
+			'WhatsApp: +84 971 900 132',
 			'Mỹ & Canada (miễn cước): +1 (800) 956-6340',
 			'Email: request@realisticasia.com',
 			'',
@@ -542,14 +565,25 @@ function ra_enquiry_meta_box(): void {
 			$lang   = strtoupper( (string) get_post_meta( $post->ID, 'ra_lang', true ) ?: 'vi' );
 
 			$labels = array(
-				'ra_name'       => __( 'Họ tên', 'realistic-asia' ),
-				'ra_email'      => __( 'Email', 'realistic-asia' ),
-				'ra_phone'      => __( 'Điện thoại', 'realistic-asia' ),
-				'ra_travellers' => __( 'Số người', 'realistic-asia' ),
-				'ra_start'      => __( 'Khởi hành', 'realistic-asia' ),
-				'ra_duration'   => __( 'Số ngày', 'realistic-asia' ),
-				'ra_tour'       => __( 'Hành trình quan tâm', 'realistic-asia' ),
-				'ra_message'    => __( 'Nội dung', 'realistic-asia' ),
+				'ra_name'            => __( 'Họ tên', 'realistic-asia' ),
+				'ra_company'         => __( 'Công ty / Đại lý', 'realistic-asia' ),
+				'ra_company_website' => __( 'Website', 'realistic-asia' ),
+				'ra_nationality'     => __( 'Quốc tịch / Thị trường', 'realistic-asia' ),
+				'ra_email'           => __( 'Email', 'realistic-asia' ),
+				'ra_phone'           => __( 'Điện thoại', 'realistic-asia' ),
+				'ra_whatsapp'        => __( 'WhatsApp', 'realistic-asia' ),
+				'ra_topic'           => __( 'Chủ đề trao đổi', 'realistic-asia' ),
+				'ra_reply_via'       => __( 'Kênh phản hồi mong muốn', 'realistic-asia' ),
+				'ra_consult_lang'    => __( 'Ngôn ngữ tư vấn', 'realistic-asia' ),
+				'ra_booking_ref'     => __( 'Mã đặt dịch vụ', 'realistic-asia' ),
+				'ra_video_date'      => __( 'Ngày gọi video', 'realistic-asia' ),
+				'ra_video_time'      => __( 'Giờ gọi video', 'realistic-asia' ),
+				'ra_video_tz'        => __( 'Múi giờ', 'realistic-asia' ),
+				'ra_travellers'      => __( 'Số người', 'realistic-asia' ),
+				'ra_start'           => __( 'Khởi hành', 'realistic-asia' ),
+				'ra_duration'        => __( 'Số ngày', 'realistic-asia' ),
+				'ra_tour'            => __( 'Hành trình quan tâm', 'realistic-asia' ),
+				'ra_message'         => __( 'Nội dung', 'realistic-asia' ),
 			);
 
 			echo '<table class="widefat striped" style="margin-bottom:16px;">';

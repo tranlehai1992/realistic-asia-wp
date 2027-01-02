@@ -1,19 +1,20 @@
 # Handover: Realistic Asia WordPress Theme
 
-Last updated: 2026-12-31
+Last updated: 2027-01-02
 Repository: `https://github.com/tranlehai1992/realistic-asia-wp`
-Status: **1-to-1 UI parity rebuild + complete bilingual (VI + EN) content & media sync in active progress.** Local dev theme (`theme/realistic-asia/` — `66` PHP files passing `lint:php`, `1,099/1,099` EN strings in `en_US.mo`) and portable sanitized WordPress data bundle (`migration/wp-content-sync/` — `1,345` published posts, `64` terms, `672` Polylang pairs, `337` original images) are synced and verified.
+Status: **1-to-1 Live Parity Rebuild + Pre-VPS Technical SEO, CWV Caching, WP Admin Speed & PHP 7.4.29 Hardening synced.** Theme (`theme/realistic-asia/` — `67` PHP files + `2` migration PHP scripts passing `lint:php` with `0` PHP 7.4.29 violations, `1,378/1,378` EN strings in `en_US.mo`) and **Schema v2 portable sanitized WP bundle** (`migration/wp-content-sync/` — `1,346` posts, `673` Polylang pairs, `66` terms / `24` Polylang term pairs, `664` media files, `content-export.json.gz` `3.30 MB`) are synced and verified.
 
-## Completed 1-to-1 UI & Data Milestones (`2026-12-31`)
+## Completed 1-to-1 UI & Data Milestones (`2027-01-02`)
 
-- **Homepage (`front-page.php`, `header.php`, `footer.php`):** Full-scale typography/spacing matching `realisticasia.com`, hover mega-menus with `VI / EN` switcher beside `Agent Hub`, video modal for *Our philosophy*, *What we arrange for our partners*, sharp local imagery, and 3-tier footer.
-- **Destinations Archive (`archive-ra_destination.php`):** 4 core destinations + 11 "More of Asia" destinations (2-row carousel pagination), flush layout.
-- **Destination Detail (`single-ra_destination.php`):** Enriched bilingual content across all 15 destinations, interactive 5-column relational tour filter (`Search · Length · Style · Includes` powered by `ra_city_ids`), Travel Book tabs, centered "See More Places" CTA, and clean `+`/`−` FAQ accordion.
-- **Multi-Country & Tour Archives (`page-templates/multi-country.php`, `archive-ra_tour.php`):** Full 6-column `.filter-strip--5` (`Search · Country · Length · Style · Includes · Count`) backed by cached relational index (`ra_tour_catalogue_index`), exact 50 multi-country tours on VI & EN, and AJAX **SHOW MORE ITINERARIES** (`Showing 9 of N`).
-- **Travel Styles (`taxonomy-ra_travel_style.php`):** 12/12 official `w1600.webp` style photos (`ra_style_image`), 2-column asymmetric about split (`01/02/03`), relational filter bar + Show More, Deep Forest CTA with phone, and 5-column 3:4 "Other travel styles" carousel.
-- **Tour Detail (`single-ra_tour.php`):** Full 1-to-1 rebuild — Hero, 5-col Quick Glance, Sticky Anchor Bar, Highlights + Facts Ledger + "Why partners love it", 5-tile Bento Photo Mosaic + Lightbox, Collapsible Timeline Itinerary + *Show all N days*, SVG GPS Route Map, full 7-row *What's included* (3★/4★/5★ hotel tabs, flight legs + luggage badges, guide, `[B][L][D]` legend, transport, also included, shaded `NOT INCLUDED`), 2×2 *Tailor it* cards linking to pre-filled Contact/Enquiry (`?tour=...&diem-den=...&ghi-chu=...`), 8-item FAQ, sticky 3-tier Sidebar, *How it works*, borderless 4-col *You may also like*, and Deep Forest *Ready to start planning?* with vertical arches (`footerGap: 0`, zero inline form).
-- **Partner Services — FIT, Private Groups, Educational, Concierge (`page-templates/tailor-made.php`):** 4/4 official high-res hero photos, service-specific 4-col Glance Strip, 2-col asymmetric *WHAT WE HANDLE* (+ *WELL SUITED TO* chips & numbered `01`–`06` ledger), *HOW IT WORKS* with arches motif & circular `1`–`4` badges, 2-col *Good to know* FAQ, Deep Forest CTA (`Send a brief` + email + phone + rule), and 5-col *Other services* photo strip flush to Footer.
-- **Portable Bilingual Data Bundle (`migration/wp-content-sync/`):** Sanitized export (zero users, secrets, or `ra_enquiry` leads) containing `content-export.json.gz` (`1,345` published posts, `64` terms, `672` Polylang VI↔EN pairs), `media-manifest.json`, `337` original media files (`36.66 MB`), and idempotent `export-wp-data.php` / `restore-wp-data.php`.
+- **Core Architecture & Pre-VPS Hardening (`inc/seo.php`, `inc/admin-perf.php`, `inc/helpers.php`, `inc/enquiry.php`):**
+  - 100% PHP 7.4.29 compatible (`69/69` PHP files, zero PHP 8+ syntax/functions).
+  - Technical SEO: unified `wp_robots`, subdirectory-safe `robots.txt` + `Sitemap:`, XML sitemap `lastmod`, rich JSON-LD `@graph`, localized EN homepage `<title>`, Hotels sub-view title/canonical, `og:image` fallbacks, prefill `noindex`.
+  - Frontend CWV & WP Admin speed: cached SQL/transient queries (`ra_query_tours_for_destination`, `ra_query_cities_for_destination`, `ra_news_topic_groups`, `ra_specialist_avatar_id`, `ra_flush_all_theme_transients`), hero/font preloads (CLS `0.0008–0.0162`), `inc/admin-perf.php` (conditional loading, Classic Editor on structured CPTs, Heartbeat control, 5-revision cap, 1-click Admin Bar Flush Cache).
+- **1-to-1 Live Parity Templates Completed (EN + VI):**
+  - Homepage (`front-page.php`, `header.php`, `footer.php`), Destinations Archive (`archive-ra_destination.php`), Destination Detail (`single-ra_destination.php`), Multi-Country & Tour Archives (`page-templates/multi-country.php`, `archive-ra_tour.php`), Travel Styles (`taxonomy-ra_travel_style.php`), Tour Detail (`single-ra_tour.php` — including Vietnam 14d & Classic Thailand 13d), Partner Services — FIT, Private Groups, Educational, Concierge (`page-templates/tailor-made.php`).
+  - Travel Updates (`page-templates/travel-news.php`, 71/71 posts + 24 Polylang term pairs), Single Article & Best Time to Visit Vietnam (`single.php`), About Us (`page-templates/about.php`), Meet the Team (`page-templates/team.php`, 51/51 members), How We Work (`page-templates/how-we-work.php`), Contact Us (`page-templates/enquiry.php` + conditional B2B/B2C form + full GET prefill), Hotel Collection (`page-templates/hotels.php`, 96/96 live hotels + drawer), Brochures (`page-templates/brochures.php`, 3D hardcover books), Privacy Policy & Terms & Conditions (`singular.php`, `.lg-*` legal layout with sticky TOC).
+- **Schema v2 Portable Bilingual Data Bundle (`migration/wp-content-sync/`):**
+  - Sanitized export (zero users, secrets, or `ra_enquiry` leads) with `--wp-load=` & `--dry-run` CLI options in `export-wp-data.php` and `restore-wp-data.php`.
 
 ## Quick Resume on Any Machine
 
@@ -25,15 +26,10 @@ node scripts/build-js.mjs
 node scripts/build-mo.mjs theme/realistic-asia/languages/en_US.po
 node scripts/lint-php.mjs --theme=realistic-asia
 
-# 2. Restore full bilingual content, Polylang pairings, custom fields & 337 media files into WordPress
-php migration/wp-content-sync/restore-wp-data.php /path/to/wordpress/wp-load.php
+# 2. Restore full bilingual content, Polylang pairings, custom fields & media into WordPress
+php migration/wp-content-sync/restore-wp-data.php --wp-load=/path/to/wordpress/wp-load.php
 ```
 
 ## Remaining UI Parity Groups (Next Up)
 
-Check `docs/design-guideline.html#compare` for the paired live vs local checklist:
-1. **Trải nghiệm độc bản** (`archive-ra_experience.php`, `single-ra_experience.php`)
-2. **Du lịch có trách nhiệm** (`page-templates/responsible.php`, `archive-ra_project.php`, `single-ra_project.php`)
-3. **Về chúng tôi & Đội ngũ** (`page-templates/about.php`, `page-templates/team.php`, `page-templates/how-we-work.php`)
-4. **Blog / Travel News / Resources** (`home.php`, `single.php`, `page-templates/travel-news.php`, `page-templates/brochures.php`, `page-templates/hotels.php`)
-5. **Trang Liên hệ & Form tư vấn** (`page-templates/enquiry.php`) + final responsive/CWV/VPS deployment sweep.
+Check `docs/design-guideline.html#compare` & `docs/roadmap.md` for remaining Tab 13 `#compare` pairs (Experiences, Responsible Travel, Insights/Blog Archive, final VPS MySQL staging sweep).

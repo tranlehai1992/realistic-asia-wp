@@ -9,12 +9,20 @@
  * to commit to Git.
  *
  * Usage:
+ *   php migration/wp-content-sync/export-wp-data.php [--wp-load=/path/to/wp-load.php]
  *   php migration/wp-content-sync/export-wp-data.php [path/to/wp-load.php]
  */
 
 declare( strict_types = 1 );
 
-$wp_load = $argv[1] ?? 'C:/wp-realistic-asia/wordpress/wp-load.php';
+$wp_load = 'C:/wp-realistic-asia/wordpress/wp-load.php';
+foreach ( array_slice( $argv, 1 ) as $arg ) {
+	if ( 0 === strpos( $arg, '--wp-load=' ) ) {
+		$wp_load = substr( $arg, 10 );
+	} elseif ( '' !== $arg && '-' !== $arg[0] ) {
+		$wp_load = $arg;
+	}
+}
 if ( ! file_exists( $wp_load ) ) {
 	fwrite( STDERR, "wp-load.php not found at: {$wp_load}\n" );
 	exit( 1 );
@@ -51,6 +59,12 @@ $copied_bytes   = 0;
 
 foreach ( $attachments as $att ) {
 	$rel = ltrim( str_replace( '\\', '/', (string) get_post_meta( $att->ID, '_wp_attached_file', true ) ), '/' );
+	// Normalize accidentally stored absolute upload paths back to relative paths (e.g. 2026/12/file.webp).
+	if ( preg_match( '#/wp-content/uploads/(.+)$#i', $rel, $um ) ) {
+		$rel = ltrim( $um[1], '/' );
+	} elseif ( 0 === stripos( $rel, $upload_base . '/' ) ) {
+		$rel = ltrim( substr( $rel, strlen( $upload_base ) ), '/' );
+	}
 	if ( '' === $rel ) {
 		continue;
 	}
@@ -101,7 +115,7 @@ $normalize_meta = static function ( $val, array $att_map, array $post_map ) use 
 	}
 	$out = array();
 	foreach ( $val as $k => $v ) {
-		if ( in_array( (string) $k, array( 'image', 'photo', 'avatar', 'thumbnail', 'img_id', 'cover', 'map_image' ), true ) && is_numeric( $v ) && (int) $v > 0 ) {
+		if ( in_array( (string) $k, array( 'image', 'photo', 'photo_id', 'logo_id', 'avatar', 'thumbnail', 'img_id', 'cover', 'map_image' ), true ) && is_numeric( $v ) && (int) $v > 0 ) {
 			$iid       = (int) $v;
 			$out[ $k ] = isset( $att_map[ $iid ] ) ? '__media:' . $att_map[ $iid ] : $v;
 		} elseif ( in_array( (string) $k, array( 'tour_id', 'city_id', 'post_id', 'destination_id' ), true ) && is_numeric( $v ) && (int) $v > 0 ) {
@@ -114,9 +128,30 @@ $normalize_meta = static function ( $val, array $att_map, array $post_map ) use 
 	return $out;
 };
 
-// 2. Export taxonomies & term meta (`ra_travel_style`, `ra_traveller_type`, `category`, `post_tag`).
-$tax_names   = array( 'ra_travel_style', 'ra_traveller_type', 'category', 'post_tag' );
-$terms_out   = array();
+/**
+ * Recursively convert every numeric attachment ID inside a pure attachment-ID option
+ * (such as `ra_brochure_covers` or `ra_hotel_collages`) into portable `__media:<rel>`.
+ */
+$normalize_media_ids = static function ( $val, array $att_map ) use ( &$normalize_media_ids ) {
+	if ( is_numeric( $val ) && (int) $val > 0 ) {
+		$iid = (int) $val;
+		return isset( $att_map[ $iid ] ) ? '__media:' . $att_map[ $iid ] : $val;
+	}
+	if ( ! is_array( $val ) ) {
+		return $val;
+	}
+	$out = array();
+	foreach ( $val as $k => $v ) {
+		$out[ $k ] = $normalize_media_ids( $v, $att_map );
+	}
+	return $out;
+};
+
+// 2. Export taxonomies, term meta, and Polylang term translation pairings.
+$tax_names         = array( 'ra_travel_style', 'ra_traveller_type', 'ra_duration', 'ra_region', 'ra_experience_theme', 'category', 'post_tag' );
+$terms_out         = array();
+$term_translations = array();
+$seen_term_groups  = array();
 foreach ( $tax_names as $tax ) {
 	if ( ! taxonomy_exists( $tax ) ) {
 		continue;
@@ -131,6 +166,10 @@ foreach ( $tax_names as $tax ) {
 	if ( is_wp_error( $terms ) ) {
 		continue;
 	}
+	$tid_to_slug = array();
+	foreach ( $terms as $t ) {
+		$tid_to_slug[ (int) $t->term_id ] = (string) $t->slug;
+	}
 	foreach ( $terms as $t ) {
 		$style_img_id = (int) get_term_meta( $t->term_id, 'ra_style_image', true );
 		$term_lang    = function_exists( 'pll_get_term_language' ) ? (string) pll_get_term_language( $t->term_id ) : '';
@@ -143,6 +182,27 @@ foreach ( $tax_names as $tax ) {
 			'lang'        => $term_lang,
 			'style_image' => ( $style_img_id && isset( $att_id_to_file[ $style_img_id ] ) ) ? $att_id_to_file[ $style_img_id ] : '',
 		);
+
+		if ( function_exists( 'pll_get_term_translations' ) ) {
+			$ttrs = pll_get_term_translations( (int) $t->term_id );
+			if ( is_array( $ttrs ) && count( $ttrs ) > 1 ) {
+				$tpair = array();
+				foreach ( $ttrs as $tl => $ttid ) {
+					if ( isset( $tid_to_slug[ (int) $ttid ] ) ) {
+						$tpair[ (string) $tl ] = $tid_to_slug[ (int) $ttid ];
+					}
+				}
+				ksort( $tpair );
+				$tsig = $tax . '|' . implode( '|', $tpair );
+				if ( count( $tpair ) > 1 && ! isset( $seen_term_groups[ $tsig ] ) ) {
+					$seen_term_groups[ $tsig ] = true;
+					$term_translations[]       = array(
+						'taxonomy' => $tax,
+						'terms'    => $tpair,
+					);
+				}
+			}
+		}
 	}
 }
 
@@ -189,10 +249,19 @@ foreach ( $posts as $p ) {
 		} elseif ( 'ra_translation_of' === $mk && is_numeric( $raw ) && (int) $raw > 0 ) {
 			$rid               = (int) $raw;
 			$clean_meta[ $mk ] = isset( $id_to_key[ $rid ] ) ? '__post:' . $id_to_key[ $rid ] : $raw;
-		} elseif ( in_array( $mk, array( 'ra_featured_tours', 'ra_featured_cities' ), true ) && is_array( $raw ) ) {
+		} elseif ( in_array( $mk, array( 'ra_city_ids', 'ra_featured_tours', 'ra_featured_cities' ), true ) && is_array( $raw ) ) {
 			$clean_meta[ $mk ] = array_map(
 				static fn( $x ) => ( is_numeric( $x ) && isset( $id_to_key[ (int) $x ] ) ) ? '__post:' . $id_to_key[ (int) $x ] : $x,
 				$raw
+			);
+		} elseif ( 'ra_featured_tours' === $mk && is_string( $raw ) && '' !== trim( $raw ) ) {
+			$parts             = array_filter( array_map( 'trim', explode( ',', $raw ) ) );
+			$clean_meta[ $mk ] = implode(
+				',',
+				array_map(
+					static fn( string $x ): string => ( ctype_digit( $x ) && isset( $id_to_key[ (int) $x ] ) ) ? '__post:' . $id_to_key[ (int) $x ] : $x,
+					$parts
+				)
 			);
 		} else {
 			$clean_meta[ $mk ] = is_array( $raw ) ? $normalize_meta( $raw, $att_id_to_file, $id_to_key ) : $raw;
@@ -252,22 +321,28 @@ foreach ( $posts as $p ) {
 	);
 }
 
-// 4. Front page & blog page settings (safe non-secret options).
+// 4. Front page, blog page & portable editorial options (safe non-secret options).
 $front_id  = (int) get_option( 'page_on_front', 0 );
 $posts_id  = (int) get_option( 'page_for_posts', 0 );
 $site_opts = array(
-	'show_on_front'  => (string) get_option( 'show_on_front', 'page' ),
-	'page_on_front'  => ( $front_id && isset( $id_to_key[ $front_id ] ) ) ? $id_to_key[ $front_id ] : '',
-	'page_for_posts' => ( $posts_id && isset( $id_to_key[ $posts_id ] ) ) ? $id_to_key[ $posts_id ] : '',
+	'show_on_front'   => (string) get_option( 'show_on_front', 'page' ),
+	'page_on_front'   => ( $front_id && isset( $id_to_key[ $front_id ] ) ) ? $id_to_key[ $front_id ] : '',
+	'page_for_posts'  => ( $posts_id && isset( $id_to_key[ $posts_id ] ) ) ? $id_to_key[ $posts_id ] : '',
+	'ra_team_roster'     => $normalize_meta( get_option( 'ra_team_roster', array() ), $att_id_to_file, $id_to_key ),
+	'ra_team_gallery'    => $normalize_meta( get_option( 'ra_team_gallery', array() ), $att_id_to_file, $id_to_key ),
+	'ra_credentials'     => $normalize_meta( get_option( 'ra_credentials', array() ), $att_id_to_file, $id_to_key ),
+	'ra_brochure_covers' => $normalize_media_ids( get_option( 'ra_brochure_covers', array() ), $att_id_to_file ),
+	'ra_hotel_collages'  => $normalize_media_ids( get_option( 'ra_hotel_collages', array() ), $att_id_to_file ),
 );
 
 $payload = array(
-	'schema_version' => 1,
-	'exported_at'    => gmdate( 'c' ),
-	'site_options'   => $site_opts,
-	'terms'          => $terms_out,
-	'posts'          => $posts_out,
-	'translations'   => $pll_groups,
+	'schema_version'    => 2,
+	'exported_at'       => gmdate( 'c' ),
+	'site_options'      => $site_opts,
+	'terms'             => $terms_out,
+	'term_translations' => $term_translations,
+	'posts'             => $posts_out,
+	'translations'      => $pll_groups,
 );
 
 $json = wp_json_encode( $payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
@@ -280,7 +355,7 @@ file_put_contents(
 $gz_mb = round( filesize( $out_dir . '/content-export.json.gz' ) / 1048576, 2 );
 echo "EXPORT COMPLETE\n";
 echo "  Posts exported:        " . count( $posts_out ) . "\n";
-echo "  Terms exported:        " . count( $terms_out ) . "\n";
+echo "  Terms exported:        " . count( $terms_out ) . " (" . count( $term_translations ) . " term pairs)\n";
 echo "  Polylang pairs:        " . count( $pll_groups ) . "\n";
 echo "  Media files copied:    {$copied_files} (" . round( $copied_bytes / 1048576, 2 ) . " MB)\n";
 echo "  content-export.json.gz: {$gz_mb} MB\n";

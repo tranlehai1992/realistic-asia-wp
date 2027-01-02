@@ -997,7 +997,7 @@ msgid "Điểm đến nổi bật"
 msgstr "Featured destinations"
 
 msgid "Đọc bài viết"
-msgstr "Read story"
+msgstr "Read the article"
 
 msgid "Ưu tiên nhà cung cấp địa phương, bảo tồn văn hóa và đồng hành cùng các dự án cộng đồng."
 msgstr "Prioritising locally-owned suppliers, cultural preservation, and community projects."
@@ -3581,3 +3581,843 @@ msgstr "Educational & School Trips"
 
 msgid "Chăm sóc & điều hành tại điểm đến 24/7"
 msgstr "Concierge & On-the-Ground Support (24/7)"
+
+msgid "Cần trao đổi thêm về một thông tin cập nhật?"
+msgstr "Questions about an update?"
+
+msgid "Các văn phòng bản địa của chúng tôi có thể tư vấn rõ thay đổi này ảnh hưởng thế nào đến lịch trình của khách hàng. Gửi lời nhắn cho chúng tôi và đội ngũ sẽ phản hồi trong vòng 24 đến 48 giờ."
+msgstr "Our local offices can tell you how a change affects your clients’ plans. Send us a note and we will reply within 24 to 48 hours."
+
+msgid "Bảng giá đối tác tại Cổng đối tác"
+msgstr "Partner rates in Agent Hub"
+
+msgid "Xem tất cả bản tin"
+msgstr "View all updates"
+
+msgid "Không có bản tin phù hợp"
+msgstr "No matching updates"
+
+msgid "Tìm thấy %d bản tin"
+msgstr "Showing %d updates"
+
+msgid "Đóng"
+msgstr "Close"
+
+msgid "Vì sao đối tác ưa chuộng"
+msgstr "Why partners love it"
+
+msgid "Chủ đề du lịch"
+msgstr "Themes"
+
+msgid "Tìm bản tin, tuyến bay hoặc nhập cảnh"
+msgstr "Search updates, routes or entry rules"
+
+msgid "Trong bài viết này"
+msgstr "In this article"
+
+msgid "Mục lục bài viết"
+msgstr "Table of contents"
+
+msgid "Thêm bài viết về %s"
+msgstr "More on %s"
+
+msgid "Xem tất cả"
+msgstr "See all"
+
+msgid "Quan tâm từ bài viết: %s"
+msgstr "Inspired by: %s"
+
+msgid "Đang lên kế hoạch hành trình tương tự cho khách hàng?"
+msgstr "Planning something similar for your clients?"
+
+msgid "Chia sẻ yêu cầu của bạn và đội ngũ bản địa của chúng tôi sẽ gửi lại đề xuất thiết kế riêng, thường trong vòng 24 đến 48 giờ. Chúng tôi đã thiết kế hành trình khắp châu Á suốt 15 năm."
+msgstr "Share your brief and our local team will come back with a tailored proposal, usually within 24 to 48 hours. We have designed journeys across Asia for 15 years."
+
+msgid "Chuyên gia tại châu Á và thị trường đối tác"
+msgstr "Specialists in Asia and partner markets"
+
+msgid "Đơn vị điều hành đạt chứng nhận"
+msgstr "Certified tour operator"
+
+msgid "Chúng tôi là ai"
+msgstr "Who we are"
+
+msgid "Đội ngũ Realistic Asia trong tà áo dài trước văn phòng Hà Nội."
+msgstr "The Realistic Asia team in ao dai, outside our office."
+
+msgid "Phát triển"
+msgstr "Growth"
+
+msgid "Mở rộng khu vực"
+msgstr "Region"
+
+msgid "Hiện tại"
+msgstr "Today"
+
+msgid "Chúng tôi khởi đầu với tên S Viet Travel, tổ chức các hành trình nhỏ, chăm chút tại Việt Nam."
+msgstr "We started as S Viet Travel, running small, carefully planned journeys in Vietnam."
+
+msgid "Khi mở rộng sang Campuchia, Lào và Thái Lan, chúng tôi chọn tên gọi mới nói rõ giá trị cốt lõi: những hành trình trung thực và vận hành chuẩn mực."
+msgstr "As we added Cambodia, Laos and Thailand, we took a new name that says what we stand for: honest, well-run travel."
+
+msgid "Văn phòng ngay tại điểm đến"
+msgstr "Offices on the ground"
+
+msgid "Đội ngũ trực thuộc tại Bangkok, Siem Reap và Luang Prabang phối hợp chặt chẽ cùng trụ sở chính tại Hà Nội."
+msgstr "Our own teams in Bangkok, Siem Reap and Luang Prabang work alongside the head office in Hanoi."
+
+msgid "Các hãng lữ hành, đại lý và chuyên viên tư vấn tại châu Âu, Bắc Mỹ và Úc tin tưởng gửi gắm khách hàng và đoàn nhóm cho chúng tôi."
+msgstr "Tour operators, agencies and advisors in Europe, North America and Australia send us their clients and groups."
+
+msgid "Du lịch là cơ hội để bước vào một nền văn hóa khác, chứ không chỉ ngắm nhìn từ bên ngoài. Sứ mệnh của chúng tôi là hiện thực hóa điều đó một cách an toàn và trân trọng mảnh đất chúng tôi gọi là nhà."
+msgstr "Travel is a chance to step into another culture, not just to see it. Our job is to make that possible, safely and with care for the places we call home."
+
+msgid "Đội ngũ sáng tạo"
+msgstr "A creative team"
+
+msgid "Nhân sự của chúng tôi tại mỗi điểm đến luôn tìm kiếm địa danh, người bản địa và trải nghiệm mới để bạn luôn có điều tươi mới giới thiệu tới khách hàng."
+msgstr "Our people in each destination keep looking for new places, hosts and experiences, so there is always something fresh to put in front of your clients."
+
+msgid "Hòa mình bản địa"
+msgstr "Local immersion"
+
+msgid "Chúng tôi hợp tác cùng cộng đồng và chuyên gia địa phương để mang lại góc nhìn chân thực vào đời sống thường nhật, không phải phiên bản dàn dựng."
+msgstr "We work with communities and local experts to give real insight into daily life, not a staged version of it."
+
+msgid "Trách nhiệm là mặc định"
+msgstr "Responsible by default"
+
+msgid "Chúng tôi ưu tiên nhà cung cấp thuộc sở hữu địa phương và trải nghiệm gìn giữ tri thức truyền thống. Chúng tôi đạt chứng nhận Travelife Certified."
+msgstr "We prefer locally owned suppliers and experiences that keep traditional knowledge alive. We are Travelife Certified."
+
+msgid "Dịch vụ cá nhân hóa"
+msgstr "Personal service"
+
+msgid "Chúng tôi thấu hiểu thương hiệu, tệp khách và cách bán hàng của bạn để xây dựng từng bản đề xuất phù hợp nhất."
+msgstr "We learn your brand, your clients and your way of selling, and shape every proposal around them."
+
+msgid "Mạng lưới văn phòng"
+msgstr "Where we are"
+
+msgid "Liên hệ văn phòng"
+msgstr "Office contacts"
+
+msgid "Trụ sở chính"
+msgstr "Head office"
+
+msgid "Văn phòng đại diện"
+msgstr "Representative office"
+
+msgid "Đại diện tại thị trường đối tác"
+msgstr "Partner representatives"
+
+msgid "Trao đổi cùng người phụ trách ngay trong múi giờ của bạn."
+msgstr "Talk to someone in your own time zone."
+
+msgid "Vương quốc Anh"
+msgstr "United Kingdom"
+
+msgid "Hoa Kỳ"
+msgstr "United States"
+
+msgid "Úc & New Zealand"
+msgstr "Australia & New Zealand"
+
+msgid "Chứng nhận & uy tín"
+msgstr "Credentials"
+
+msgid "Giấy phép Kinh doanh Dịch vụ Lữ hành Quốc tế"
+msgstr "International Tour Operator Licence"
+
+msgid "Làm việc cùng chúng tôi"
+msgstr "Work with us"
+
+msgid "Chia sẻ về khách hàng của bạn để đội ngũ bản địa của chúng tôi gửi lại đề xuất thiết kế riêng, thường trong vòng 24 đến 48 giờ."
+msgstr "Tell us about your clients and you will have a tailor-made proposal from our local team, usually within 24 to 48 hours."
+
+msgid "Hà Nội"
+msgstr "Hanoi"
+
+msgid "Các chuyên viên tư vấn, điều hành và trưởng văn phòng từng là người du lịch bụi, chủ nhà bản địa, người mới đến và cư dân lâu năm. Cùng nhau, chúng tôi mang hiểu biết thực địa vào mọi chương trình thiết kế cho bạn."
+msgstr "Travel consultants, operators and local office heads who have been backpackers and hosts, newcomers and residents. Together we bring first-hand knowledge to every programme we build for you."
+
+msgid "trên năm bộ phận"
+msgstr "Across five teams"
+
+msgid "Hà Nội, Bangkok, Siem Reap, Luang Prabang"
+msgstr "Hanoi, Bangkok, Siem Reap, Luang Prabang"
+
+msgid "3 đại diện"
+msgstr "3 reps"
+
+msgid "%d thành viên"
+msgstr "%d people"
+
+msgid "Video giới thiệu"
+msgstr "Video intro"
+
+msgid "Lên hành trình cùng %s"
+msgstr "Plan a trip with %s"
+
+msgid "Xem video giới thiệu"
+msgstr "Watch intro video"
+
+msgid "Ngoài giờ làm việc"
+msgstr "Off the clock"
+
+msgid "Hành trình du lịch có trách nhiệm"
+msgstr "Our responsible travel work"
+
+msgid "Ảnh trước"
+msgstr "Previous photo"
+
+msgid "Ảnh tiếp theo"
+msgstr "Next photo"
+
+msgid "Chia sẻ về doanh nghiệp và những hành trình bạn đang bán. Chúng tôi sẽ giới thiệu chuyên viên tư vấn phù hợp nhất với thị trường và ngôn ngữ của bạn."
+msgstr "Tell us about your business and the trips you sell. We will introduce the consultant best suited to your market and language."
+
+msgid "Giới thiệu doanh nghiệp của bạn"
+msgstr "Introduce us to your business"
+
+msgid "Nhảy nhanh tới bộ phận"
+msgstr "Jump to team department"
+
+msgid "Một chuyên gia phụ trách xuyên suốt"
+msgstr "One dedicated account manager"
+
+msgid "Đề xuất nhanh, hỗ trợ 24/7"
+msgstr "Fast proposals, 24/7 support"
+
+msgid "Mọi chương trình đều do đội ngũ chuyên gia đang sinh sống, làm việc tại điểm đến thiết kế và trực tiếp khảo sát trước khi giới thiệu."
+msgstr "Every programme is designed by specialists who live and work in the destination and inspect what they sell."
+
+msgid "Từ yêu cầu đầu tiên đến ngày khởi hành, bạn chỉ cần làm việc với một chuyên gia duy nhất am hiểu doanh nghiệp và tệp khách của bạn."
+msgstr "From first enquiry to final departure you deal with one person who knows your business and your clients."
+
+msgid "Phần lớn đề xuất thiết kế riêng được gửi trong 24 đến 48 giờ. Trên đường tour, khách hàng của bạn luôn kết nối được ngay với đội ngũ điều hành bản địa."
+msgstr "Most tailor-made proposals arrive within 24 to 48 hours. On tour, your clients can always reach our local operations team."
+
+msgid "Bắt đầu bằng một yêu cầu"
+msgstr "Start with a brief"
+
+msgid "Ngày 0"
+msgstr "Day 0"
+
+msgid "24–48 giờ"
+msgstr "24–48 hours"
+
+msgid "Theo nhu cầu"
+msgstr "As needed"
+
+msgid "Khi xác nhận"
+msgstr "On confirmation"
+
+msgid "Trước khởi hành"
+msgstr "Before departure"
+
+msgid "Trong hành trình"
+msgstr "During the trip"
+
+msgid "Trong vài ngày"
+msgstr "Within days"
+
+msgid "Ngày đi dự kiến, số khách, sở thích, hạng khách sạn và ngân sách. Một email ngắn là đủ; biểu mẫu tư vấn giúp bạn không bỏ sót thông tin."
+msgstr "Dates, number of travellers, interests, hotel level and budget. A short email is enough; the enquiry form helps if you want a checklist."
+
+msgid "Lịch trình chi tiết từng ngày kèm khách sạn, hạng mục bao gồm và báo giá rõ ràng, trình bày gọn để bạn gửi thẳng cho khách."
+msgstr "A day-by-day itinerary with hotels, inclusions and a clear price, written so you can pass it straight to your client."
+
+msgid "Thay đổi khách sạn, nhịp đi hoặc trải nghiệm bao nhiêu lần tùy cần. Chuyên gia phụ trách luôn giữ từng phiên bản mạch lạc."
+msgstr "Change hotels, pace or experiences as often as the plan needs. Your account manager keeps every version tidy."
+
+msgid "Chúng tôi giữ dịch vụ khách sạn, hướng dẫn viên, vận chuyển và gửi xác nhận đặt dịch vụ cùng hóa đơn theo đúng điều khoản đã thống nhất."
+msgstr "We secure hotels, guides and transport and send the booking confirmation and invoice on the terms agreed with you."
+
+msgid "Lịch trình hoàn chỉnh, voucher dịch vụ, thông tin hướng dẫn viên, tài xế và số liên hệ khẩn cấp sẵn sàng cho bộ hồ sơ giao khách."
+msgstr "Final itinerary, vouchers, guide and driver details and emergency contacts, ready for your client pack."
+
+msgid "Các văn phòng tại Việt Nam, Thái Lan, Campuchia và Lào chăm sóc khách trực tiếp tại điểm đến kèm đường dây nóng 24/7 cho mọi tình huống gấp."
+msgstr "Our offices in Vietnam, Thailand, Cambodia and Laos look after your clients on the ground, with a 24/7 line for anything urgent."
+
+msgid "Chúng tôi chia sẻ phản hồi của khách và những đúc kết thực tế để chương trình tiếp theo càng trọn vẹn hơn."
+msgstr "We share client feedback and anything we learned, so the next proposal is even better."
+
+msgid "Dành cho đối tác"
+msgstr "For partners"
+
+msgid "Cổng thông tin trực tuyến dành cho đối tác lữ hành, truy cập nhanh ngay từ thanh đầu mọi trang."
+msgstr "Our online portal for travel partners, linked from the top of every page."
+
+msgid "Đội ngũ chuyên viên làm việc trực tiếp bằng tiếng Anh, tiếng Đức và tiếng Tây Ban Nha."
+msgstr "Consultants who work in English, German and Spanish."
+
+msgid "Đoàn riêng, du lịch khen thưởng doanh nghiệp, hành trình học đường và sự kiện — cùng một đội ngũ vận hành."
+msgstr "Private groups, incentives, school trips and events, run by the same team."
+
+msgid "Trải nghiệm cộng đồng và hệ thống khách sạn đạt chứng nhận bền vững sẵn sàng bổ sung vào mọi chương trình."
+msgstr "Community experiences and certified hotels you can add to any programme."
+
+msgid "Dịch vụ của chúng tôi"
+msgstr "Our services"
+
+msgid "Pháp lý & chứng nhận"
+msgstr "Licensed and certified"
+
+msgid "Mạng lưới đối tác"
+msgstr "Network"
+
+msgid "Đối tác Ensemble Travel"
+msgstr "Ensemble Travel partner"
+
+msgid "Hoạt động từ"
+msgstr "In business since"
+
+msgid "2011 · 15 năm"
+msgstr "2011 · 15 years"
+
+msgid "Đường dây nóng"
+msgstr "Hotline"
+
+msgid "Còn câu hỏi khác? Hãy nhắn cho chúng tôi để chuyên gia phụ trách phản hồi trực tiếp."
+msgstr "Anything else? Write to us and your account manager will come back to you."
+
+msgid "Realistic Asia hoạt động tại những quốc gia nào?"
+msgstr "Which countries do you operate?"
+
+msgid "Việt Nam, Thái Lan, Campuchia và Lào với bốn văn phòng trực thuộc, cùng Trung Quốc, Nhật Bản, Hàn Quốc, Indonesia, Ấn Độ, Nepal, Sri Lanka, Malaysia, Singapore và Philippines thông qua mạng lưới đối tác bản địa tin cậy."
+msgstr "Vietnam, Thailand, Cambodia and Laos with our own offices, plus China, Japan, South Korea, Indonesia, India, Nepal, Sri Lanka, Malaysia, Singapore and the Philippines through trusted local partners."
+
+msgid "Đơn vị có đầy đủ giấy phép và chứng nhận không?"
+msgstr "Are you licensed and insured?"
+
+msgid "Chúng tôi sở hữu Giấy phép Kinh doanh Dịch vụ Lữ hành Quốc tế số 01-1665/2022/CDLQGVN-GP LHQT và đạt chứng nhận Travelife Certified. Bạn có thể yêu cầu chuyên gia phụ trách gửi bản sao giấy phép và chứng nhận bất cứ lúc nào."
+msgstr "We hold International Tour Operator Licence 01-1665/2022/CDLQGVN-GP LHQT and are Travelife Certified. Ask your account manager for copies of our licence and certificates."
+
+msgid "Ai sẽ trực tiếp chăm sóc khách hàng của tôi trên đường tour?"
+msgstr "Who looks after my clients on tour?"
+
+msgid "Đội ngũ điều hành bản địa của chúng tôi tại từng quốc gia cùng các hướng dẫn viên và tài xế gắn bó lâu năm. Khách hàng của bạn luôn có số đường dây nóng 24/7 cho mọi tình huống khẩn cấp."
+msgstr "Our local operations team in each country, with guides and drivers we work with regularly. Your clients get a 24/7 contact number for anything urgent."
+
+# 5-Group Live Parity: Contact Us, Hotels, Brochures, Legal Pages
+
+msgid "Xin chào Realistic Asia, tôi muốn trao đổi về kế hoạch hành trình / hợp tác."
+msgstr "Hello Realistic Asia, I would like to discuss a trip or partnership."
+
+msgid "Văn phòng đại diện Mỹ"
+msgstr "US Rep. Office"
+
+msgid "Văn phòng đại diện Úc & New Zealand"
+msgstr "AU & NZ Rep. Office"
+
+msgid "Văn phòng đại diện Campuchia"
+msgstr "Cambodia Rep. Office"
+
+msgid "Văn phòng đại diện Lào"
+msgstr "Laos Rep. Office"
+
+msgid "Văn phòng đại diện Vương quốc Anh"
+msgstr "UK Rep. Office"
+
+msgid "Gửi tin nhắn cho chúng tôi"
+msgstr "Send us a message"
+
+msgid "Hien Do"
+msgstr "Hien Do"
+
+msgid "Đồng sáng lập & CEO cùng đội ngũ kinh doanh của chúng tôi trực tiếp phản hồi."
+msgstr "Co-Founder & CEO, and our sales team reply personally."
+
+msgid "Văn phòng & Đại diện khu vực"
+msgstr "Our offices & representatives"
+
+msgid "Tôi muốn đặt lịch tư vấn hành trình miễn phí qua cuộc gọi video."
+msgstr "I would like a free travel consultation by video call."
+
+msgid "Lập kế hoạch & tư vấn hành trình"
+msgstr "Trip planning & advice"
+
+msgid "Hợp tác cùng chúng tôi với tư cách đối tác lữ hành"
+msgstr "Working with us as a travel partner"
+
+msgid "Đặt lịch tư vấn qua cuộc gọi video"
+msgstr "Arrange a video consultation"
+
+msgid "Hỗ trợ đơn đặt dịch vụ hiện có"
+msgstr "My existing booking"
+
+msgid "Góp ý về chuyến đi đã trải nghiệm"
+msgstr "Feedback about a trip"
+
+msgid "Câu hỏi khác"
+msgstr "Another question"
+
+msgid "Việt Nam (GMT+7)"
+msgstr "Vietnam"
+
+msgid "Đức (Berlin)"
+msgstr "Germany (Berlin)"
+
+msgid "Áo (Vienna)"
+msgstr "Austria (Vienna)"
+
+msgid "Thụy Sĩ (Zurich)"
+msgstr "Switzerland (Zurich)"
+
+msgid "Vương quốc Anh (London)"
+msgstr "United Kingdom (London)"
+
+msgid "Mỹ / Canada (New York / Toronto)"
+msgstr "USA / Canada (New York / Toronto)"
+
+msgid "Mỹ / Canada (Los Angeles / Vancouver)"
+msgstr "USA / Canada (Los Angeles / Vancouver)"
+
+msgid "Úc (Sydney)"
+msgstr "Australia (Sydney)"
+
+msgid "Tôi làm việc trong ngành lữ hành"
+msgstr "I work in the travel trade"
+
+msgid "Tôi đang tự lên kế hoạch cho chuyến đi của mình"
+msgstr "I'm planning my own trip"
+
+msgid "Tên công ty / đại lý"
+msgstr "Company name"
+
+msgid "Tên công ty hoặc đại lý du lịch của bạn"
+msgstr "Your agency or company"
+
+msgid "Trang web (không bắt buộc)"
+msgstr "Website (optional)"
+
+msgid "Danh xưng"
+msgstr "Title"
+
+msgid "Ông / Mr"
+msgstr "Mr"
+
+msgid "Bà / Ms"
+msgstr "Ms"
+
+msgid "Họ và tên đầy đủ của bạn"
+msgstr "Your full name"
+
+msgid "Quốc tịch"
+msgstr "Nationality"
+
+msgid "Quốc tịch / Thị trường"
+msgstr "Your nationality / market"
+
+msgid "Chọn quốc tịch"
+msgstr "Choose a nationality"
+
+msgid "Mã quốc gia điện thoại"
+msgstr "Phone country code"
+
+msgid "WhatsApp (không bắt buộc)"
+msgstr "WhatsApp (optional)"
+
+msgid "Mã quốc gia WhatsApp"
+msgstr "WhatsApp country code"
+
+msgid "Số WhatsApp"
+msgstr "WhatsApp number"
+
+msgid "Nội dung bạn muốn trao đổi?"
+msgstr "What is your enquiry about?"
+
+msgid "Bạn muốn chúng tôi phản hồi qua đâu?"
+msgstr "How would you like us to reply?"
+
+msgid "Không yêu cầu cụ thể"
+msgstr "No preference"
+
+msgid "Tư vấn trực tuyến miễn phí qua Google Meet. Chọn khung giờ thuận tiện và chúng tôi sẽ gửi xác nhận qua email."
+msgstr "Free video consultation on Google Meet. Choose a time that suits you and we will confirm it by email."
+
+msgid "Múi giờ của bạn"
+msgstr "Your time zone"
+
+msgid "Ngày mong muốn"
+msgstr "Preferred date"
+
+msgid "Khung giờ mong muốn"
+msgstr "Preferred time"
+
+msgid "Mã đặt dịch vụ (không bắt buộc)"
+msgstr "Booking reference (optional)"
+
+msgid "Nội dung tin nhắn"
+msgstr "Your message"
+
+msgid "Hãy chia sẻ câu hỏi, nhu cầu của khách hàng hoặc hành trình bạn đang ấp ủ..."
+msgstr "Tell us about your question, your clients or the trip you have in mind…"
+
+msgid "Vui lòng không nhập thông tin hộ chiếu, thẻ thanh toán hoặc thông tin sức khỏe nhạy cảm."
+msgstr "Please do not include passport, payment or sensitive health information."
+
+msgid "Thông tin chuyến đi (tùy chọn)"
+msgstr "Trip details (optional)"
+
+msgid "Số khách dự kiến"
+msgstr "Estimated travellers"
+
+msgid "Số khách"
+msgstr "Travellers"
+
+msgid "Tôi đồng ý để Realistic Asia lưu trữ và sử dụng thông tin nhằm phản hồi yêu cầu của tôi theo <a href=\"%s\" target=\"_blank\" rel=\"noopener\">Chính sách bảo mật</a>."
+msgstr "I agree that Realistic Asia may store and use my details to answer my request, as described in the <a href=\"%s\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>."
+
+msgid "Gửi cho tôi ý tưởng hành trình và ưu đãi du lịch qua email (không bắt buộc, có thể hủy bất cứ lúc nào)."
+msgstr "Email me travel ideas and offers (optional, unsubscribe at any time)."
+
+msgid "Gửi tin nhắn"
+msgstr "Send message"
+
+msgid "Đang lên kế hoạch cho một chuyến đi cụ thể? <a href=\"%s\">Xem bộ sưu tập hành trình mẫu</a> để chúng tôi chuẩn bị đề xuất nhanh hơn."
+msgstr "Planning a specific trip? <a href=\"%s\">Browse our sample itineraries</a> to help us prepare a proposal faster."
+
+msgid "Đã gửi yêu cầu thành công"
+msgstr "Enquiry sent"
+
+msgid "Cảm ơn bạn đã liên hệ Realistic Asia. Chuyên gia phụ trách khu vực của chúng tôi sẽ phản hồi trong vòng 24–48 giờ làm việc."
+msgstr "Thank you for reaching out to Realistic Asia. A dedicated regional specialist will respond within 24–48 hours."
+
+msgid "Vui lòng kiểm tra lại họ tên, địa chỉ email và xác nhận đồng ý Chính sách bảo mật, rồi gửi lại."
+msgstr "Please check your name, email address, and confirm the Privacy Policy checkbox before sending."
+
+msgid "Vui lòng đợi vài phút trước khi gửi thêm, hoặc liên hệ trực tiếp với chúng tôi qua Hotline / WhatsApp."
+msgstr "Please wait a few minutes before sending another message, or contact us directly via Hotline / WhatsApp."
+
+msgid "Kết nối bị gián đoạn. Hãy thử gửi lại, hoặc liên hệ trực tiếp với chúng tôi qua email request@realisticasia.com."
+msgstr "The connection was interrupted. Please try again or email us directly at request@realisticasia.com."
+
+msgid "Nhắn tin WhatsApp"
+msgstr "Chat on WhatsApp"
+
+msgid "Gọi văn phòng Hà Nội"
+msgstr "Call our Hanoi office"
+
+msgid "Đặt lịch gọi video"
+msgstr "Book a video call"
+
+msgid "Công ty / Đại lý"
+msgstr "Company / Agency"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "Chủ đề trao đổi"
+msgstr "Topic"
+
+msgid "Kênh phản hồi mong muốn"
+msgstr "Preferred reply method"
+
+msgid "Mã đặt dịch vụ"
+msgstr "Booking reference"
+
+msgid "Ngày gọi video"
+msgstr "Video call date"
+
+msgid "Giờ gọi video"
+msgstr "Video call time"
+
+msgid "Miền Bắc"
+msgstr "The north"
+
+msgid "Miền Trung"
+msgstr "The centre"
+
+msgid "Duyên hải Nam Trung Bộ"
+msgstr "South-central coast"
+
+msgid "Miền Nam & biển đảo"
+msgstr "The south & islands"
+
+msgid "Bangkok & phụ cận"
+msgstr "Bangkok & surroundings"
+
+msgid "Các đảo miền Nam"
+msgstr "The islands"
+
+msgid "Viêng Chăn & Vang Viêng"
+msgstr "Vientiane & Vang Vieng"
+
+msgid "Nam Lào"
+msgstr "The south"
+
+msgid "Gia đình"
+msgstr "Family"
+
+msgid "Nhóm bạn"
+msgstr "Friends"
+
+msgid "Cao cấp"
+msgstr "High-end"
+
+msgid "Lãng mạn"
+msgstr "Romantic"
+
+msgid "Độc hành"
+msgstr "Solo"
+
+msgid "Tiệc cưới"
+msgstr "Weddings"
+
+msgid "Chăm sóc sức khỏe"
+msgstr "Wellness"
+
+msgid "Miền Bắc · Miền Trung · Duyên hải Nam Trung Bộ · Miền Nam & biển đảo"
+msgstr "North · Centre · South-central coast · South & islands"
+
+msgid "Từ khách sạn di sản năm 1901 tại Hà Nội đến eco-lodge giữa ruộng bậc thang, khu nghỉ dưỡng đảo riêng và lodge ven sông Mê Kông: bộ sưu tập khách sạn Việt Nam của chúng tôi, sắp xếp từ Bắc vào Nam. Mọi điểm lưu trú đều có thể kết hợp trong hành trình riêng với giá đối tác."
+msgstr "From a 1901 landmark in Hanoi to eco-lodges in the rice terraces, island retreats and Mekong river lodges: the Vietnam hotels in our catalogue, grouped from north to south. Every one can be built into a private itinerary, with partner rates in your proposal."
+
+msgid "Bangkok & phụ cận · Miền Bắc · Các đảo miền Nam"
+msgstr "Bangkok & surroundings · North · Islands"
+
+msgid "Biểu tượng ven sông tại Bangkok, nhà di sản Lanna ở miền Bắc và biệt thự hồ bơi riêng tại Phuket, Koh Samui: bộ sưu tập khách sạn Thái Lan của chúng tôi."
+msgstr "Riverside icons in Bangkok, Lanna heritage houses in the north and private-pool villas on Phuket and Koh Samui: the Thailand hotels in our catalogue."
+
+msgid "Khách sạn di sản Pháp cổ, khu nghỉ dưỡng ẩn mình do Bill Bensley thiết kế và boutique nhỏ tinh tế gần quần thể Angkor cũng như dọc bờ sông Phnom Penh."
+msgstr "Grand colonial hotels, Bensley-designed hideaways and small boutique stays close to the temples of Angkor and along the riverfront in Phnom Penh."
+
+msgid "Luang Prabang · Viêng Chăn & Vang Viêng · Nam Lào"
+msgstr "Luang Prabang · Vientiane & Vang Vieng · South"
+
+msgid "Biệt thự di sản và dinh thự hoàng gia tại Luang Prabang, điểm lưu trú ven sông ở Viêng Chăn và Vang Viêng, cùng khu nghỉ dưỡng đảo biệt lập trên dòng Mê Kông ở cực Nam."
+msgstr "Heritage houses and royal residences in Luang Prabang, riverside stays in Vientiane and Vang Vieng, and an island lodge on the Mekong in the far south."
+
+msgid "Bộ sưu tập khách sạn"
+msgstr "Hotel Collection"
+
+msgid "Khách sạn di sản, eco-lodge bản địa, du thuyền trên sông và khu nghỉ dưỡng đảo riêng: bộ sưu tập lưu trú của chúng tôi tại Việt Nam, Thái Lan, Campuchia và Lào. Bất kỳ nơi nghỉ nào cũng có thể trở thành điểm nhấn cho một hành trình thiết kế riêng."
+msgstr "Heritage landmarks, eco-lodges, river cruises and island retreats: the hotels in our catalogue across Vietnam, Thailand, Cambodia and Laos. Any of them can anchor a private itinerary."
+
+msgid "Thống kê bộ sưu tập khách sạn"
+msgstr "Hotel collection highlights"
+
+msgid "Khách sạn & lưu trú"
+msgstr "Hotels & stays"
+
+msgid "Đề xuất thiết kế riêng"
+msgstr "Tailored proposal"
+
+msgid "Khách sạn"
+msgstr "Hotels"
+
+msgid "Từ danh mục khách sạn của Realistic Asia. Hình ảnh thuộc bản quyền từng khách sạn."
+msgstr "From the Realistic Asia hotel catalogue. Photos courtesy of each hotel."
+
+msgid "Đang lên kế hoạch cho hành trình đa quốc gia?"
+msgstr "Planning a multi-country trip?"
+
+msgid "Gửi cho chúng tôi ngày đi, sở thích và ngân sách của khách hàng. Đội ngũ bản địa sẽ chọn lọc hệ thống lưu trú phù hợp phong cách và xây dựng trọn bộ hành trình, thường trong vòng 24 đến 48 giờ."
+msgstr "Send us your client's dates, interests and budget. Our local team matches the hotels to their style and builds the full itinerary, usually within 24 to 48 hours."
+
+msgid "Khác"
+msgstr "Other"
+
+msgid "Khách sạn tại %s"
+msgstr "%s hotels"
+
+msgid "Lọc theo khu vực"
+msgstr "Filter by region"
+
+msgid "Tất cả khu vực"
+msgstr "All regions"
+
+msgid "Mọi phong cách chuyến đi"
+msgstr "Any kind of trip"
+
+msgid "Xem khách sạn"
+msgstr "View hotel"
+
+msgid "Không tìm thấy khách sạn phù hợp với bộ lọc hiện tại."
+msgstr "No hotels match the current filter."
+
+msgid "Tiếp tục khám phá"
+msgstr "More to plan"
+
+msgid "Liên kết khách sạn các quốc gia"
+msgstr "Country hotel links"
+
+msgid "Cẩm nang %s"
+msgstr "%s travel guide"
+
+msgid "Hành trình %s"
+msgstr "%s tours"
+
+msgid "Khách sạn %s"
+msgstr "%s hotels"
+
+msgid "Tất cả khách sạn"
+msgstr "All hotels"
+
+msgid "Bạn đã chọn được khách sạn ưng ý?"
+msgstr "Have a hotel in mind?"
+
+msgid "Hãy chia sẻ nơi khách hàng của bạn muốn dừng chân, hoặc để đội ngũ chúng tôi gợi ý hệ thống lưu trú phù hợp phong cách và ngân sách, hoàn thiện hành trình trong 24 đến 48 giờ."
+msgstr "Tell us where your clients would like to stay, or let us match the hotels to their style and budget. Our local team builds the itinerary around them, usually within 24 to 48 hours."
+
+msgid "Đóng thông tin khách sạn"
+msgstr "Close hotel details"
+
+msgid "Quy mô phòng"
+msgstr "Rooms"
+
+msgid "Điểm làm nên dấu ấn"
+msgstr "What makes it special"
+
+msgid "Du lịch bền vững"
+msgstr "Sustainability"
+
+msgid "Đưa vào đề xuất hành trình"
+msgstr "Include in a proposal"
+
+msgid "Hỏi giá đối tác"
+msgstr "Ask about rates"
+
+msgid "Khách sạn trước"
+msgstr "Previous"
+
+msgid "Khách sạn tiếp theo"
+msgstr "Next"
+
+msgid "DANH MỤC KHÁCH SẠN"
+msgstr "HOTEL CATALOGUE"
+
+msgid "Bộ sưu tập Khách sạn"
+msgstr "Hotel Collection"
+
+msgid "96 khách sạn, eco-lodge và du thuyền được đội ngũ chúng tôi trực tiếp kiểm định theo từng quốc gia."
+msgstr "96 hotels, lodges and cruises our team knows first-hand, country by country."
+
+msgid "Mở danh mục"
+msgstr "Open the catalogue"
+
+msgid "Thượng lưu"
+msgstr "Luxury"
+
+msgid "CHUYÊN ĐỀ ĐẶC QUYỀN"
+msgstr "SPECIAL INTEREST"
+
+msgid "Nghỉ dưỡng Cao cấp & Chuyên đề"
+msgstr "Luxury & Special Interest"
+
+msgid "Điểm lưu trú hiếm có, du thuyền riêng, chăm sóc sức khỏe và ẩm thực tinh tuyển cho du khách sành điệu nhất."
+msgstr "Rare stays, private charters, wellness and table, for the most discerning guests."
+
+msgid "DANH MỤC TRẢI NGHIỆM"
+msgstr "EXPERIENCES CATALOGUE"
+
+msgid "Bộ sưu tập Trải nghiệm"
+msgstr "Experiences Collection"
+
+msgid "Khoảng 120 trải nghiệm bản địa tại bốn quốc gia, sẵn sàng lồng ghép vào bất kỳ hành trình nào."
+msgstr "Around 120 experiences across four countries, ready to add to any journey."
+
+msgid "Dành cho đối tác Agent Hub"
+msgstr "For Agent Hub members"
+
+msgid "Bộ sưu tập Realistic Asia hội tụ những gì chúng tôi am hiểu sâu sắc nhất tại Việt Nam, Thái Lan, Campuchia và Lào: con người đứng sau từng trải nghiệm, những tuyến đường tĩnh lặng, hệ thống khách sạn tin cậy và năm hành trình sẵn sàng tinh chỉnh."
+msgstr "The Realistic Asia Collection gathers what we know best across Vietnam, Thailand, Cambodia and Laos: the people behind our experiences, the quieter routes, the hotels we trust and five journeys ready to tailor."
+
+msgid "Mở bộ sưu tập"
+msgstr "Open the Collection"
+
+msgid "Ấn bản 2027/28. Đọc trực tuyến miễn phí, không cần đăng ký."
+msgstr "The 2027/28 edition. Free to read online, no sign-up."
+
+msgid "Mở Bộ sưu tập Realistic Asia"
+msgstr "Open The Realistic Asia Collection"
+
+msgid "Các ấn phẩm khác trong thư viện"
+msgstr "The rest of the library"
+
+msgid "Những cuốn danh mục đồng hành cùng Bộ sưu tập chính, dành cho những vị khách có mong muốn chuyên biệt."
+msgstr "Catalogues to keep beside the Collection, for clients with a particular wish."
+
+msgid "Cẩm nang du lịch cho từng quốc gia"
+msgstr "A travel guide for each country"
+
+msgid "Thị thực, mùa đẹp nhất, văn hóa ứng xử và những câu hỏi khách hàng thường đặt ra — được biên soạn như một cuốn sách trên từng trang điểm đến."
+msgstr "Visas, seasons, etiquette and the questions your clients ask, as a book on each destination page."
+
+msgid "Mở cẩm nang du lịch %s"
+msgstr "Open the %s travel guide"
+
+msgid "CẨM NANG DU LỊCH"
+msgstr "TRAVEL GUIDE"
+
+msgid "Chưa hợp tác cùng chúng tôi?"
+msgstr "Not working with us yet?"
+
+msgid "Đăng ký Agent Hub để xem giá đại lý, tải bộ PDF không logo và theo dõi mọi đơn đặt dịch vụ."
+msgstr "Register for the Agent Hub to see net rates, download white-label PDFs and follow every booking."
+
+msgid "Điều khoản và Điều kiện"
+msgstr "Terms and Conditions"
+
+msgid "Công ty TNHH Realistic Asia · Giấy phép Kinh doanh Dịch vụ Lữ hành Quốc tế số 01-1665/2022/CDLQGVN-GP LHQT"
+msgstr "Realistic Asia Co., Ltd · International Tour Operator Licence 01-1665/2022/CDLQGVN-GP LHQT"
+
+msgid "Mục lục trang"
+msgstr "On this page"
+
+msgid "Trong trang này"
+msgstr "On this page"
+
+msgid "Bạn có câu hỏi về trang này?"
+msgstr "Questions about this page?"
+
+msgid "Gửi email tới %s và đội ngũ của chúng tôi sẽ phản hồi."
+msgstr "Write to %s and our team will reply."
+
+msgid "Tài liệu pháp lý liên quan"
+msgstr "Related legal document"
+
+msgid "Quốc gia bản địa"
+msgstr "Countries"
+
+# Admin Performance & Cache Controls
+msgid "Realistic Asia — Tổng quan nội dung & Lead"
+msgstr "Realistic Asia — Content & Leads Overview"
+
+msgid "Hành trình (VI + EN)"
+msgstr "Itineraries (VI + EN)"
+
+msgid "Điểm đến (VI + EN)"
+msgstr "Destinations (VI + EN)"
+
+msgid "Trải nghiệm (VI + EN)"
+msgstr "Experiences (VI + EN)"
+
+msgid "Bài viết & Tin tức"
+msgstr "Articles & News"
+
+msgid "Yêu cầu tư vấn (CRM)"
+msgstr "Enquiries (CRM)"
+
+msgid "mới chưa xử lý"
+msgstr "new pending"
+
+msgid "Xóa cache giao diện ngay"
+msgstr "Flush theme cache now"
+
+msgid "Xóa cache giao diện"
+msgstr "Flush theme cache"
+
+msgid "Xóa toàn bộ transient điều hướng, bộ lọc tour, khách sạn và điểm đến"
+msgstr "Clear all navigation, tour filter, hotel, and destination transients"
+
+msgid "Đã xóa toàn bộ bộ nhớ đệm (transient) của giao diện Realistic Asia."
+msgstr "Cleared all Realistic Asia theme transient caches."
+
+msgid "Công ty điều hành du lịch bản địa tại Đông Nam Á từ năm 2011"
+msgstr "Local Southeast Asia DMC & Tailor-Made Travel Specialist Since 2011"

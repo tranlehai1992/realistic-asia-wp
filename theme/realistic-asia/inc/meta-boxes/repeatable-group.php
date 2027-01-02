@@ -118,6 +118,31 @@ function ra_render_repeatable_group( WP_Post $post, array $meta_box ): void {
 
 	$collapse_by_default = count( $rows ) > 3;
 
+	// Batch-prime attachment posts & postmeta in ONE SQL query instead of N+1 per row.
+	$image_keys = array();
+	foreach ( $group['fields'] as $fname => $fdef ) {
+		if ( 'image' === ( $fdef['type'] ?? '' ) ) {
+			$image_keys[] = $fname;
+		}
+	}
+	if ( ! empty( $image_keys ) && ! empty( $rows ) ) {
+		$att_ids = array();
+		foreach ( $rows as $r ) {
+			if ( ! is_array( $r ) ) {
+				continue;
+			}
+			foreach ( $image_keys as $ik ) {
+				$aid = (int) ( $r[ $ik ] ?? 0 );
+				if ( $aid > 0 ) {
+					$att_ids[] = $aid;
+				}
+			}
+		}
+		if ( ! empty( $att_ids ) && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( array_values( array_unique( $att_ids ) ), false, true );
+		}
+	}
+
 	echo '<div class="ra-group__rows">';
 	foreach ( $rows as $index => $row ) {
 		ra_render_repeatable_row( $key, $group, (int) $index, is_array( $row ) ? $row : array(), $collapse_by_default );
@@ -167,10 +192,12 @@ function ra_render_repeatable_row( string $key, array $group, int $index, array 
 
 	echo '<div class="ra-group__row-head">';
 	echo '<span class="ra-group__handle" aria-hidden="true">⠿</span>';
+	$row_num = -1 === $index ? '' : ( ( $index + 1 ) . '.' );
 	printf(
-		'<button type="button" class="ra-group__toggle" aria-expanded="%1$s"><span class="ra-group__row-number"></span> <span class="ra-group__row-label">%2$s</span></button>',
+		'<button type="button" class="ra-group__toggle" aria-expanded="%1$s"><span class="ra-group__row-number">%3$s</span> <span class="ra-group__row-label">%2$s</span></button>',
 		$collapsed ? 'false' : 'true',
-		esc_html( $label )
+		esc_html( $label ),
+		esc_html( $row_num )
 	);
 
 	// Text labels, not icon-only buttons, so screen reader users can move rows.
@@ -193,7 +220,8 @@ function ra_render_repeatable_row( string $key, array $group, int $index, array 
 			$position,
 			$field_name,
 			$field,
-			$row[ $field_name ] ?? ''
+			$row[ $field_name ] ?? '',
+			$collapsed
 		);
 	}
 	echo '</div>';
@@ -212,7 +240,7 @@ function ra_render_repeatable_row( string $key, array $group, int $index, array 
  * @param array<string,mixed> $field      Field definition.
  * @param mixed               $value      Stored value.
  */
-function ra_render_repeatable_field( string $key, string $position, string $field_name, array $field, $value ): void {
+function ra_render_repeatable_field( string $key, string $position, string $field_name, array $field, $value, bool $collapsed = false ): void {
 	$type  = $field['type'] ?? 'text';
 	$name  = sprintf( '%s[%s][%s]', $key, $position, $field_name );
 	$id    = sprintf( 'ra-%s-%s-%s', $key, $position, $field_name );
@@ -277,7 +305,20 @@ function ra_render_repeatable_field( string $key, string $position, string $fiel
 			);
 			echo '<span class="ra-group__media-preview">';
 			if ( $attachment_id ) {
-				echo wp_get_attachment_image( $attachment_id, 'thumbnail' );
+				$thumb_url = wp_get_attachment_image_url( $attachment_id, 'thumbnail' );
+				if ( is_string( $thumb_url ) && '' !== $thumb_url ) {
+					if ( $collapsed ) {
+						printf(
+							'<img data-lazy-src="%s" alt="" width="150" height="100" decoding="async">',
+							esc_url( $thumb_url )
+						);
+					} else {
+						printf(
+							'<img src="%s" alt="" width="150" height="100" loading="lazy" decoding="async">',
+							esc_url( $thumb_url )
+						);
+					}
+				}
 			}
 			echo '</span>';
 			printf(

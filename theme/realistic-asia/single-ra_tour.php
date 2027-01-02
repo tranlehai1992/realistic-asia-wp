@@ -181,27 +181,34 @@ while ( have_posts() ) :
 	$ra_faqs      = ra_tour_merged_faqs( $ra_faqs_raw, $ra_lang );
 	$ra_avatar_id = ra_specialist_avatar_id();
 
-	$ra_best_time = $ra_is_vi
-		? 'Tháng 2 đến tháng 4 thuận lợi trên toàn tuyến; miền Bắc và miền Nam cũng rất đẹp từ tháng 10 đến tháng 12'
-		: 'February to April for the whole route; the north and south are also lovely from October to December';
-	$ra_activity  = in_array( $ra_style_slug, array( 'adventure', 'adventure-en' ), true )
-		? ( $ra_is_vi ? 'Vừa phải — kết hợp tham quan văn hóa và hoạt động ngoài trời chọn lọc' : 'Moderate — cultural exploration paired with light outdoor discovery' )
-		: ( $ra_is_vi ? 'Nhẹ nhàng đến vừa phải — di chuyển riêng linh hoạt theo thể lực khách' : 'Easy to moderate — private pace tailored to your clients’ comfort' );
+	$ra_best_time = trim( (string) get_post_meta( $ra_id, 'ra_best_time', true ) );
+	if ( '' === $ra_best_time ) {
+		$ra_best_time = ra_tour_default_best_time( $ra_dest_label, $ra_lang );
+	}
+	$ra_activity = trim( (string) get_post_meta( $ra_id, 'ra_activity_level', true ) );
+	if ( '' === $ra_activity ) {
+		$ra_activity = in_array( $ra_style_slug, array( 'adventure', 'adventure-en' ), true )
+			? ( $ra_is_vi ? 'Vừa phải — kết hợp tham quan văn hóa và hoạt động ngoài trời chọn lọc' : 'Moderate — cultural exploration paired with light outdoor discovery' )
+			: ( $ra_is_vi ? 'Nhẹ nhàng đến vừa phải — di chuyển riêng linh hoạt theo thể lực khách' : 'Easy to moderate — private pace tailored to your clients’ comfort' );
+	}
 	$ra_age_label = ( $ra_age_min <= 2 && $ra_age_max >= 80 ) || ( 0 === $ra_age_min && 0 === $ra_age_max )
 		? __( 'Mọi độ tuổi', 'realistic-asia' )
 		: sprintf( '%d–%d', max( 1, $ra_age_min ), max( 18, $ra_age_max ) );
 
-	$ra_partner_love = $ra_is_vi
-		? sprintf(
-			'Hội tụ những trải nghiệm tiêu biểu nhất của %s trong %d ngày — một chương trình chủ lực dễ tư vấn cho khách đi lần đầu và linh hoạt nâng cấp theo yêu cầu.',
-			'' !== $ra_dest_label ? $ra_dest_label : 'châu Á',
-			max( 1, $ra_duration )
-		)
-		: sprintf(
-			'All of %s’s signature experiences in %d days — an easy flagship product for first-time visitors, with every hotel tier and pace ready to tailor.',
-			'' !== $ra_dest_label ? $ra_dest_label : 'Asia',
-			max( 1, $ra_duration )
-		);
+	$ra_partner_love = trim( (string) get_post_meta( $ra_id, 'ra_partner_love', true ) );
+	if ( '' === $ra_partner_love ) {
+		$ra_partner_love = $ra_is_vi
+			? sprintf(
+				'Hội tụ những trải nghiệm tiêu biểu nhất của %s trong %d ngày — một chương trình chủ lực dễ tư vấn cho khách đi lần đầu và linh hoạt nâng cấp theo yêu cầu.',
+				'' !== $ra_dest_label ? $ra_dest_label : 'châu Á',
+				max( 1, $ra_duration )
+			)
+			: sprintf(
+				'All of %s’s signature experiences in %d days — an easy flagship product for first-time visitors, with every hotel tier and pace ready to tailor.',
+				'' !== $ra_dest_label ? $ra_dest_label : 'Asia',
+				max( 1, $ra_duration )
+			);
+	}
 
 	// 4 related tours matching style + destination via relational catalogue index.
 	$ra_rel_cat = ra_filter_tour_catalogue(

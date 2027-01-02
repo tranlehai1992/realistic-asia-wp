@@ -226,21 +226,55 @@ function ra_register_field_groups(): void {
 			'label_key'  => 'name',
 			'add_label'  => __( 'Thêm khách sạn', 'realistic-asia' ),
 			'fields'     => array(
-				'region'   => array(
+				'region'         => array(
 					'type'  => 'text',
-					'label' => __( 'Khu vực (VD: Miền Bắc)', 'realistic-asia' ),
+					'label' => __( 'Khu vực (VD: The north)', 'realistic-asia' ),
 				),
-				'name'     => array(
+				'place'          => array(
+					'type'  => 'text',
+					'label' => __( 'Tỉnh / Thành phố (VD: Hanoi)', 'realistic-asia' ),
+				),
+				'name'           => array(
 					'type'  => 'text',
 					'label' => __( 'Tên khách sạn / du thuyền', 'realistic-asia' ),
 				),
-				'location' => array(
-					'type'  => 'text',
-					'label' => __( 'Địa điểm', 'realistic-asia' ),
+				'stars'          => array(
+					'type'  => 'number',
+					'label' => __( 'Hạng sao (3–5)', 'realistic-asia' ),
+					'min'   => 1,
+					'max'   => 5,
 				),
-				'image'    => array(
+				'location'       => array(
+					'type'  => 'text',
+					'label' => __( 'Địa điểm cụ thể', 'realistic-asia' ),
+				),
+				'rooms'          => array(
+					'type'  => 'text',
+					'label' => __( 'Quy mô phòng (VD: 50 bungalows)', 'realistic-asia' ),
+				),
+				'dining'         => array(
+					'type'  => 'text',
+					'label' => __( 'Ẩm thực', 'realistic-asia' ),
+				),
+				'intro'          => array(
+					'type'  => 'textarea',
+					'label' => __( 'Giới thiệu tổng quan', 'realistic-asia' ),
+				),
+				'special'        => array(
+					'type'  => 'textarea',
+					'label' => __( 'Điểm nổi bật (mỗi dòng 1 ý)', 'realistic-asia' ),
+				),
+				'sustainability' => array(
+					'type'  => 'textarea',
+					'label' => __( 'Tiêu chí bền vững (mỗi dòng 1 ý)', 'realistic-asia' ),
+				),
+				'perfect_for'    => array(
+					'type'  => 'text',
+					'label' => __( 'Phù hợp cho (cách nhau dấu phẩy)', 'realistic-asia' ),
+				),
+				'image'          => array(
 					'type'  => 'image',
-					'label' => __( 'Ảnh', 'realistic-asia' ),
+					'label' => __( 'Ảnh đại diện', 'realistic-asia' ),
 				),
 			),
 		)
@@ -342,8 +376,11 @@ function ra_scalar_meta_definitions(): array {
 			'ra_review_count'   => $int,
 			'ra_review_average' => $number,
 
-			// Real source data: hotel lists per star rating, group size, age range.
+			// Real source data: hotel lists per star rating, group size, age range & editorial facts.
 			'ra_accommodation'  => $string,
+			'ra_best_time'      => $string,
+			'ra_activity_level' => $string,
+			'ra_partner_love'   => array( 'type' => 'string', 'sanitize' => static fn( $value ) => sanitize_textarea_field( (string) $value ) ),
 			'ra_group_min'      => $int,
 			'ra_group_max'      => $int,
 			'ra_age_min'        => $int,
@@ -476,6 +513,21 @@ function ra_scalar_meta_box_schemas(): array {
 					'label'       => __( 'Hạng lưu trú gợi ý', 'realistic-asia' ),
 					'type'        => 'text',
 					'placeholder' => __( '4–5 sao boutique & di sản', 'realistic-asia' ),
+				),
+				'ra_best_time' => array(
+					'label'       => __( 'Thời điểm lý tưởng', 'realistic-asia' ),
+					'type'        => 'text',
+					'placeholder' => __( 'Tháng 11 đến tháng 4', 'realistic-asia' ),
+				),
+				'ra_activity_level' => array(
+					'label'       => __( 'Mức độ vận động', 'realistic-asia' ),
+					'type'        => 'text',
+					'placeholder' => __( 'Nhẹ nhàng', 'realistic-asia' ),
+				),
+				'ra_partner_love' => array(
+					'label'       => __( 'Vì sao đối tác ưa chuộng', 'realistic-asia' ),
+					'type'        => 'textarea',
+					'placeholder' => __( 'Mô tả ngắn lý do hành trình này dễ bán và dễ tùy chỉnh...', 'realistic-asia' ),
 				),
 			),
 		),

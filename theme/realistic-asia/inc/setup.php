@@ -107,6 +107,7 @@ function ra_disable_emoji(): void {
 	remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
 	remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 	remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
+	remove_action( 'wp_head', 'feed_links_extra', 3 );
 	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
 	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
 	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
@@ -124,13 +125,42 @@ function ra_disable_embeds_script(): void {
 add_action( 'wp_footer', 'ra_disable_embeds_script' );
 
 /**
- * Security hardening: disable XML-RPC and pingback header exposure.
+ * Remove unused WordPress.org DNS prefetch hint (`s.w.org`) on the front end.
+ *
+ * @param array<int,mixed> $urls          Resource hint URLs.
+ * @param string           $relation_type Hint relation type.
+ * @return array<int,mixed>
+ */
+function ra_strip_unused_resource_hints( array $urls, string $relation_type ): array {
+	if ( 'dns-prefetch' !== $relation_type ) {
+		return $urls;
+	}
+
+	return array_values(
+		array_filter(
+			$urls,
+			static function ( $hint ): bool {
+				$href = is_array( $hint ) ? (string) ( $hint['href'] ?? '' ) : (string) $hint;
+				return false === strpos( $href, 's.w.org' );
+			}
+		)
+	);
+}
+add_filter( 'wp_resource_hints', 'ra_strip_unused_resource_hints', 10, 2 );
+
+/**
+ * Security hardening: disable XML-RPC, remove pingback header, and add safe
+ * MIME/referrer headers on frontend responses.
  */
 add_filter( 'xmlrpc_enabled', '__return_false' );
 add_filter(
 	'wp_headers',
 	static function ( array $headers ): array {
 		unset( $headers['X-Pingback'] );
+		if ( ! is_admin() ) {
+			$headers['X-Content-Type-Options'] = 'nosniff';
+			$headers['Referrer-Policy']        = 'strict-origin-when-cross-origin';
+		}
 		return $headers;
 	}
 );

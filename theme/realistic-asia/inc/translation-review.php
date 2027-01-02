@@ -77,7 +77,7 @@ function ra_review_pairs(): array {
 			 * placeholders. Showing it as the source to compare against is
 			 * misleading; there is no real original for those pages.
 			 */
-			if ( $english && str_contains( $english->post_content, 'Suggested text:' ) ) {
+			if ( $english && false !== strpos( $english->post_content, 'Suggested text:' ) ) {
 				$english = null;
 			}
 
@@ -279,11 +279,19 @@ function ra_review_render(): void {
 add_action( 'template_redirect', 'ra_review_render' );
 
 /**
- * Never index the review page.
+ * Never index the review page (via core `wp_robots` filter).
+ *
+ * @param array<string,bool|string> $robots Robots directives.
+ * @return array<string,bool|string>
  */
-function ra_review_noindex(): void {
+function ra_review_noindex( array $robots ): array {
 	if ( get_query_var( 'ra_review' ) ) {
-		echo '<meta name="robots" content="noindex,nofollow">' . "\n";
+		return array(
+			'noindex'  => true,
+			'nofollow' => true,
+		);
 	}
+
+	return $robots;
 }
-add_action( 'wp_head', 'ra_review_noindex', 0 );
+add_filter( 'wp_robots', 'ra_review_noindex', 90 );

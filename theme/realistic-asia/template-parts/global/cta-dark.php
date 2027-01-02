@@ -40,7 +40,7 @@ $ra_pattern       = isset( $args['pattern'] ) && in_array( (string) $args['patte
 				<?php echo esc_html( $ra_primary_label ); ?>
 			</a>
 			<?php if ( '' !== $ra_second_label && '' !== $ra_second_url ) : ?>
-				<?php $ra_is_mailto = str_starts_with( (string) $ra_second_url, 'mailto:' ); ?>
+				<?php $ra_is_mailto = 0 === strpos( (string) $ra_second_url, 'mailto:' ); ?>
 				<a class="hero__ghost-link<?php echo $ra_is_mailto ? ' hero__ghost-link--plain' : ''; ?>" href="<?php echo esc_url( $ra_second_url ); ?>">
 					<?php echo esc_html( $ra_second_label ); ?>
 				</a>

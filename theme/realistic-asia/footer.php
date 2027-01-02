@@ -39,9 +39,9 @@ $ra_tailor_url      = (string) ( $ra_nav['tailor_url'] ?? home_url( '/hanh-trinh
 			<div class="site-footer__brand-block">
 				<a class="site-footer__brand-link" href="<?php echo esc_url( $ra_home_url ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 					<span class="site-footer__emblem" aria-hidden="true">
-						<img src="<?php echo esc_url( RA_URI . '/assets/img/ra-mark-white.webp' ); ?>" alt="" width="34" height="37" loading="lazy" decoding="async">
+						<img src="<?php echo esc_url( RA_URI . '/assets/img/ra-mark-white.webp' ); ?>" alt="" width="34" height="37" decoding="async">
 					</span>
-					<img class="site-footer__wordmark" src="<?php echo esc_url( RA_URI . '/assets/img/ra-wordmark-white.webp' ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="160" height="17" loading="lazy" decoding="async">
+					<img class="site-footer__wordmark" src="<?php echo esc_url( RA_URI . '/assets/img/ra-wordmark-white.webp' ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="160" height="17" decoding="async">
 				</a>
 				<p class="site-footer__lead"><?php esc_html_e( 'Điều hành du lịch thiết kế riêng từ năm 2011. Hà Nội · Bangkok · Siem Reap · Luang Prabang.', 'realistic-asia' ); ?></p>
 			</div>
@@ -154,7 +154,7 @@ $ra_tailor_url      = (string) ( $ra_nav['tailor_url'] ?? home_url( '/hanh-trinh
 </footer>
 
 <div class="mobile-dock" data-mobile-dock aria-hidden="true" aria-label="<?php esc_attr_e( 'Liên hệ nhanh', 'realistic-asia' ); ?>">
-	<a class="mobile-dock__btn" href="https://wa.me/84977860338" target="_blank" rel="noopener">
+	<a class="mobile-dock__btn" href="https://wa.me/84971900132" target="_blank" rel="noopener">
 		<?php echo ra_icon( 'whatsapp', 'mobile-dock__icon mobile-dock__icon--wa' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG helper. ?>
 		<span>WhatsApp</span>
 	</a>

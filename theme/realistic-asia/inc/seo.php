@@ -96,6 +96,93 @@ function ra_is_filtered_tour_archive(): bool {
 }
 
 /**
+ * Whether the current request is a filtered Travel Updates or Blog archive query.
+ */
+function ra_is_filtered_editorial_archive(): bool {
+	if ( ! is_home() && ! is_page_template( 'page-templates/travel-news.php' ) ) {
+		return false;
+	}
+
+	foreach ( array( 'q', 'chu-de', 'topic' ) as $param ) {
+		if ( isset( $_GET[ $param ] ) && '' !== trim( (string) wp_unslash( $_GET[ $param ] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Resolve the requested country slug on the Hotels template sub-view (`?country=` / `?quoc-gia=`).
+ */
+function ra_seo_hotels_country_param(): string {
+	if ( ! is_page_template( 'page-templates/hotels.php' ) ) {
+		return '';
+	}
+
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only catalogue route.
+	$raw = isset( $_GET['country'] )
+		? sanitize_title( wp_unslash( $_GET['country'] ) )
+		: ( isset( $_GET['quoc-gia'] ) ? sanitize_title( wp_unslash( $_GET['quoc-gia'] ) ) : '' );
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+	$allowed = array( 'vietnam', 'viet-nam', 'thailand', 'thai-lan', 'cambodia', 'campuchia', 'laos', 'lao' );
+
+	return in_array( $raw, $allowed, true ) ? $raw : '';
+}
+
+/**
+ * Whether the current request is a Contact Us page with prefill query parameters.
+ */
+function ra_is_prefilled_contact_page(): bool {
+	if ( ! is_page_template( 'page-templates/enquiry.php' ) ) {
+		return false;
+	}
+
+	foreach ( array( 'tour', 't', 'trai-nghiem', 'nhu-cau', 'diem-den', 'destination', 'ghi-chu', 'note', 'as', 'topic', 'enquiry' ) as $param ) {
+		if ( isset( $_GET[ $param ] ) && '' !== trim( (string) wp_unslash( $_GET[ $param ] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Dynamically tailor the `<title>` tag on Hotels country catalogue sub-views
+ * and translate the homepage tagline cleanly on English (`/en/`).
+ *
+ * @param array<string,string> $parts Document title parts.
+ * @return array<string,string>
+ */
+function ra_filter_document_title_parts( array $parts ): array {
+	if ( is_front_page() && 'en' === ra_current_lang() ) {
+		$parts['tagline'] = __( 'Công ty điều hành du lịch bản địa tại Đông Nam Á từ năm 2011', 'realistic-asia' );
+	}
+
+	$country = ra_seo_hotels_country_param();
+	if ( '' !== $country ) {
+		$is_en = 'en' === ra_current_lang();
+		$names = array(
+			'vietnam'   => $is_en ? 'Vietnam' : 'Việt Nam',
+			'viet-nam'  => $is_en ? 'Vietnam' : 'Việt Nam',
+			'thailand'  => $is_en ? 'Thailand' : 'Thái Lan',
+			'thai-lan'  => $is_en ? 'Thailand' : 'Thái Lan',
+			'cambodia'  => $is_en ? 'Cambodia' : 'Campuchia',
+			'campuchia' => $is_en ? 'Cambodia' : 'Campuchia',
+			'laos'      => $is_en ? 'Laos' : 'Lào',
+			'lao'       => $is_en ? 'Laos' : 'Lào',
+		);
+		$cname = $names[ $country ] ?? ucfirst( $country );
+		/* translators: %s: country name. */
+		$parts['title'] = sprintf( __( 'Khách sạn tại %s', 'realistic-asia' ), $cname );
+	}
+
+	return $parts;
+}
+add_filter( 'document_title_parts', 'ra_filter_document_title_parts', 20 );
+
+/**
  * Resolve the home URL for the active Polylang language.
  */
 function ra_seo_home_url(): string {
@@ -113,11 +200,22 @@ function ra_canonical_url(): string {
 	}
 
 	if ( is_singular() ) {
-		return (string) get_permalink();
+		$permalink = (string) get_permalink();
+		$h_country = ra_seo_hotels_country_param();
+		if ( '' !== $h_country ) {
+			$param_key = 'en' === ra_current_lang() ? 'country' : 'quoc-gia';
+			return (string) add_query_arg( $param_key, $h_country, $permalink );
+		}
+		return $permalink;
 	}
 
 	if ( ra_is_filtered_tour_archive() ) {
 		return (string) ( get_post_type_archive_link( 'ra_tour' ) ?: $home );
+	}
+
+	$paged = max( 1, (int) get_query_var( 'paged', 1 ) );
+	if ( $paged > 1 ) {
+		return (string) get_pagenum_link( $paged );
 	}
 
 	global $wp;
@@ -127,8 +225,8 @@ function ra_canonical_url(): string {
 }
 
 /**
- * Ensure WordPress core's rel_canonical() also emits the clean Polylang root
- * URL (e.g. /en/) on translated static front pages instead of /en/home/.
+ * Ensure WordPress core's rel_canonical() emits the clean Polylang root URL
+ * on translated static front pages and preserves Hotels country sub-view URLs.
  *
  * @param string|false $canonical_url Canonical URL.
  * @return string|false
@@ -136,6 +234,12 @@ function ra_canonical_url(): string {
 function ra_filter_front_canonical_url( $canonical_url ) {
 	if ( is_front_page() ) {
 		return ra_seo_home_url();
+	}
+
+	$h_country = ra_seo_hotels_country_param();
+	if ( '' !== $h_country && is_string( $canonical_url ) ) {
+		$param_key = 'en' === ra_current_lang() ? 'country' : 'quoc-gia';
+		return (string) add_query_arg( $param_key, $h_country, $canonical_url );
 	}
 
 	return $canonical_url;
@@ -187,6 +291,21 @@ function ra_output_meta_tags(): void {
 	if ( is_singular() && ! is_front_page() ) {
 		$post_id  = (int) get_the_ID();
 		$thumb_id = (int) get_post_thumbnail_id( $post_id );
+		if ( ! $thumb_id ) {
+			$thumb_id = (int) get_post_meta( $post_id, 'ra_cover_image', true );
+		}
+		if ( ! $thumb_id && is_page_template( 'page-templates/brochures.php' ) ) {
+			$b_covers = get_option( 'ra_brochure_covers', array() );
+			if ( is_array( $b_covers ) && ! empty( $b_covers['collection'] ) ) {
+				$thumb_id = (int) $b_covers['collection'];
+			}
+		}
+		if ( ! $thumb_id && is_page_template( 'page-templates/hotels.php' ) ) {
+			$h_col = get_option( 'ra_hotel_collages', array() );
+			if ( is_array( $h_col ) && ! empty( $h_col['vn'][0] ) ) {
+				$thumb_id = (int) $h_col['vn'][0];
+			}
+		}
 		if ( ! $thumb_id && 'ra_tour' === get_post_type( $post_id ) && function_exists( 'ra_tour_thumbnail_id' ) ) {
 			$thumb_id = ra_tour_thumbnail_id( $post_id );
 		}
@@ -316,11 +435,14 @@ function ra_output_schema(): void {
 
 	$graph[] = $org;
 
+	$lang_bcp47 = 'en' === ra_current_lang() ? 'en-US' : 'vi-VN';
+
 	$graph[] = array(
 		'@type'           => 'WebSite',
 		'@id'             => home_url( '/#website' ),
 		'url'             => $home,
 		'name'            => get_bloginfo( 'name' ),
+		'inLanguage'      => $lang_bcp47,
 		'publisher'       => array( '@id' => home_url( '/#organization' ) ),
 		'potentialAction' => array(
 			'@type'       => 'SearchAction',
@@ -334,17 +456,43 @@ function ra_output_schema(): void {
 
 	if ( is_singular( 'ra_tour' ) ) {
 		$graph[] = ra_tour_schema();
+	} elseif ( is_singular( 'ra_destination' ) ) {
+		$dest_id    = (int) get_the_ID();
+		$dest_node  = array(
+			'@type'       => 'TouristDestination',
+			'@id'         => trailingslashit( (string) get_permalink( $dest_id ) ) . '#destination',
+			'name'        => get_the_title( $dest_id ),
+			'description' => ra_meta_description(),
+			'url'         => get_permalink( $dest_id ),
+			'inLanguage'  => $lang_bcp47,
+		);
+		$dest_image = get_the_post_thumbnail_url( $dest_id, 'ra-hero' );
+		if ( $dest_image ) {
+			$dest_node['image'] = $dest_image;
+		}
+		$graph[] = $dest_node;
 	} elseif ( is_singular( 'post' ) ) {
+		$post_id    = (int) get_the_ID();
+		$post_body  = (string) get_post_field( 'post_content', $post_id );
+		$plain_body = trim( wp_strip_all_tags( $post_body ) );
+		$word_count = '' !== $plain_body ? count( preg_split( '/\s+/u', $plain_body ) ?: array() ) : 0;
+		$read_mins  = function_exists( 'ra_reading_time_minutes' ) ? ra_reading_time_minutes( $post_body ) : max( 1, (int) ceil( $word_count / 210 ) );
+		$is_news    = has_category( array( 'news', 'news-en', 'tin-tuc' ), $post_id );
+		$topic      = function_exists( 'ra_post_primary_topic' ) ? ra_post_primary_topic( $post_id ) : null;
+
 		$article = array(
-			'@type'            => 'Article',
-			'headline'         => get_the_title(),
+			'@type'            => $is_news ? 'NewsArticle' : 'BlogPosting',
+			'headline'         => get_the_title( $post_id ),
 			'description'      => ra_meta_description(),
+			'inLanguage'       => $lang_bcp47,
 			'mainEntityOfPage' => array(
 				'@type' => 'WebPage',
-				'@id'   => get_permalink(),
+				'@id'   => get_permalink( $post_id ),
 			),
-			'datePublished'    => get_the_date( 'c' ),
-			'dateModified'     => get_the_modified_date( 'c' ),
+			'datePublished'    => get_the_date( 'c', $post_id ),
+			'dateModified'     => get_the_modified_date( 'c', $post_id ),
+			'wordCount'        => $word_count,
+			'timeRequired'     => 'PT' . $read_mins . 'M',
 			'author'           => array(
 				'@type' => 'Organization',
 				'@id'   => home_url( '/#organization' ),
@@ -356,13 +504,49 @@ function ra_output_schema(): void {
 				'name'  => get_bloginfo( 'name' ),
 			),
 		);
+		if ( $topic instanceof WP_Term ) {
+			$article['articleSection'] = (string) $topic->name;
+		}
 
-		$article_image = get_the_post_thumbnail_url( get_the_ID(), 'ra-hero' );
+		$article_image = get_the_post_thumbnail_url( $post_id, 'ra-hero' );
 		if ( $article_image ) {
 			$article['image'] = $article_image;
 		}
 
 		$graph[] = $article;
+	} elseif ( is_page_template( array( 'page-templates/about.php', 'page-templates/team.php' ) ) ) {
+		$graph[] = array(
+			'@type'       => 'AboutPage',
+			'name'        => wp_get_document_title(),
+			'description' => ra_meta_description(),
+			'url'         => ra_canonical_url(),
+			'inLanguage'  => $lang_bcp47,
+			'isPartOf'    => array( '@id' => home_url( '/#website' ) ),
+		);
+	} elseif ( is_page_template( 'page-templates/enquiry.php' ) ) {
+		$graph[] = array(
+			'@type'       => 'ContactPage',
+			'name'        => wp_get_document_title(),
+			'description' => ra_meta_description(),
+			'url'         => ra_canonical_url(),
+			'inLanguage'  => $lang_bcp47,
+			'isPartOf'    => array( '@id' => home_url( '/#website' ) ),
+		);
+	} elseif (
+		is_post_type_archive() ||
+		is_tax() ||
+		is_category() ||
+		is_home() ||
+		is_page_template( array( 'page-templates/hotels.php', 'page-templates/brochures.php', 'page-templates/travel-news.php' ) )
+	) {
+		$graph[] = array(
+			'@type'       => 'CollectionPage',
+			'name'        => wp_get_document_title(),
+			'description' => ra_meta_description(),
+			'url'         => ra_canonical_url(),
+			'inLanguage'  => $lang_bcp47,
+			'isPartOf'    => array( '@id' => home_url( '/#website' ) ),
+		);
 	}
 
 	$breadcrumb = ra_breadcrumb_schema();
@@ -604,29 +788,117 @@ function ra_faq_schema(): ?array {
 }
 
 /**
- * Keep commerce, account, filtered facet, and search/404 routes out of search results.
- *
- * Commerce and account routes belong to the v2.0 booking project; until it
- * ships they must not be indexed under either / or /en/. See docs/decisions.md.
+ * Whether the current request should emit `noindex,follow`.
  */
-function ra_noindex_utility_routes(): void {
+function ra_should_noindex_current_route(): bool {
 	$path = wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH );
 
 	if ( is_string( $path ) ) {
-		$normalised = (string) preg_replace( '#^/en(?=/|$)#', '', $path );
+		$site_base  = rtrim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+		$normalised = $path;
+		if ( '' !== $site_base && 0 === strpos( $normalised, $site_base . '/' ) ) {
+			$normalised = substr( $normalised, strlen( $site_base ) );
+		}
+		$normalised = (string) preg_replace( '#^/en(?=/|$)#', '', $normalised );
 		foreach ( array( '/book-now', '/account', '/checkout', '/login', '/register' ) as $prefix ) {
-			if ( str_starts_with( $normalised, $prefix ) ) {
-				echo '<meta name="robots" content="noindex,follow">' . "\n";
-				return;
+			if ( 0 === strpos( $normalised, $prefix ) ) {
+				return true;
 			}
 		}
 	}
 
-	if ( is_search() || is_404() || ra_is_filtered_tour_archive() ) {
-		echo '<meta name="robots" content="noindex,follow">' . "\n";
-	}
+	return is_search()
+		|| is_404()
+		|| ra_is_filtered_tour_archive()
+		|| ra_is_filtered_editorial_archive()
+		|| ra_is_prefilled_contact_page();
 }
-add_action( 'wp_head', 'ra_noindex_utility_routes', 1 );
+
+/**
+ * Keep commerce, account, filtered facet, prefilled enquiry, and search/404
+ * routes out of search results via WordPress core's `wp_robots` filter so only
+ * a single authoritative robots meta tag is emitted.
+ *
+ * @param array<string,bool|string> $robots Robots directives.
+ * @return array<string,bool|string>
+ */
+function ra_filter_wp_robots( array $robots ): array {
+	if ( ra_should_noindex_current_route() ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+		unset( $robots['index'] );
+		return $robots;
+	}
+
+	if ( empty( $robots['noindex'] ) ) {
+		$robots['max-image-preview'] = 'large';
+		$robots['max-snippet']       = '-1';
+		$robots['max-video-preview'] = '-1';
+	}
+
+	return $robots;
+}
+add_filter( 'wp_robots', 'ra_filter_wp_robots', 20 );
+
+/**
+ * Serve clean, crawl-budget-friendly robots.txt directives on production
+ * (staging hosts are overridden by `ra_staging_robots` with `Disallow: /`).
+ *
+ * @param string      $output Default robots.txt output.
+ * @param bool|string $public Whether the site is public (`blog_public` option).
+ * @return string
+ */
+function ra_production_robots_txt( string $output, $public ): string {
+	if ( ! (bool) $public || ( function_exists( 'ra_is_staging' ) && ra_is_staging() ) ) {
+		return $output;
+	}
+
+	$base  = rtrim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	$lines = array(
+		'User-agent: *',
+		'Disallow: ' . $base . '/wp-admin/',
+		'Allow: ' . $base . '/wp-admin/admin-ajax.php',
+		'Disallow: ' . $base . '/?s=',
+		'Disallow: ' . $base . '/en/?s=',
+		'Disallow: ' . $base . '/book-now/',
+		'Disallow: ' . $base . '/account/',
+		'Disallow: ' . $base . '/checkout/',
+		'Disallow: /*?diem-den=',
+		'Disallow: /*?phong-cach=',
+		'Disallow: /*?thoi-luong=',
+		'Disallow: /*?q=',
+		'Disallow: /*?chu-de=',
+		'Disallow: /*?nhu-cau=',
+		'Disallow: /*?as=',
+		'Disallow: /*?topic=',
+		'Disallow: /*?enquiry=',
+		'',
+		'Sitemap: ' . home_url( '/wp-sitemap.xml' ),
+	);
+
+	return implode( "\n", $lines ) . "\n";
+}
+add_filter( 'robots_txt', 'ra_production_robots_txt', 5, 2 );
+
+/**
+ * Emit `lastmod` (UTC ISO-8601) on XML sitemap entries so crawlers focus budget
+ * on freshly updated tours, destinations, and articles.
+ *
+ * @param array<string,mixed> $sitemap_entry Sitemap entry array.
+ * @param WP_Post             $post          Post object.
+ * @return array<string,mixed>
+ */
+function ra_sitemap_add_lastmod( array $sitemap_entry, WP_Post $post ): array {
+	if ( ! empty( $post->post_modified_gmt ) && '0000-00-00 00:00:00' !== $post->post_modified_gmt ) {
+		$ts = strtotime( $post->post_modified_gmt . ' UTC' );
+		if ( false !== $ts ) {
+			$sitemap_entry['lastmod'] = gmdate( 'c', $ts );
+		}
+	}
+
+	return $sitemap_entry;
+}
+add_filter( 'wp_sitemaps_posts_entry', 'ra_sitemap_add_lastmod', 10, 2 );
 
 /**
  * Remove the users sitemap provider so author usernames are never exposed.
@@ -671,19 +943,25 @@ function ra_sitemap_exclude_utility_posts( array $args, string $post_type ): arr
 	static $demo_ids = null;
 
 	if ( null === $demo_ids ) {
-		global $wpdb;
-		// Direct indexed postmeta lookup avoids heavy NOT EXISTS meta_query joins on every sitemap page.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$demo_ids = array_map(
-			'intval',
-			(array) $wpdb->get_col(
-				$wpdb->prepare(
-					"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s",
-					'ra_is_demo',
-					'1'
+		$cached_demo = get_transient( 'ra_demo_post_ids' );
+		if ( is_array( $cached_demo ) ) {
+			$demo_ids = array_map( 'intval', $cached_demo );
+		} else {
+			global $wpdb;
+			// Direct indexed postmeta lookup cached in transient to avoid scanning postmeta on every sitemap page.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$demo_ids = array_map(
+				'intval',
+				(array) $wpdb->get_col(
+					$wpdb->prepare(
+						"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s",
+						'ra_is_demo',
+						'1'
+					)
 				)
-			)
-		);
+			);
+			set_transient( 'ra_demo_post_ids', $demo_ids, HOUR_IN_SECONDS );
+		}
 	}
 
 	$excluded_ids = $demo_ids;

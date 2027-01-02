@@ -18,7 +18,6 @@ $ra_languages = pll_the_languages(
 	array(
 		'raw'                    => 1,
 		'hide_if_no_translation' => 1,
-		'display_names_as'       => 'slug',
 	)
 );
 

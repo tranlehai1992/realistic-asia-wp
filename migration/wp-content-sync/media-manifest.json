@@ -1,474 +1,474 @@
 [
     {
-        "id": 704,
-        "file": "2026/12/ra-1600.jpg",
+        "id": 4,
+        "file": "2026/12/ra-1600.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
         "width": 1516,
         "height": 1012,
-        "bytes": 251591,
+        "bytes": 324162,
         "extra_key": ""
     },
     {
-        "id": 705,
-        "file": "2026/12/ra-1599.jpg",
+        "id": 5,
+        "file": "2026/12/ra-1599.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
         "width": 1268,
         "height": 845,
-        "bytes": 240925,
+        "bytes": 316924,
         "extra_key": ""
     },
     {
-        "id": 706,
-        "file": "2026/12/ra-1598.jpg",
+        "id": 6,
+        "file": "2026/12/ra-1598.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
         "width": 1590,
         "height": 1072,
-        "bytes": 296865,
+        "bytes": 367772,
         "extra_key": ""
     },
     {
-        "id": 707,
-        "file": "2026/12/ra-1597.jpg",
+        "id": 7,
+        "file": "2026/12/ra-1597.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
         "width": 1314,
         "height": 875,
-        "bytes": 234009,
+        "bytes": 300580,
         "extra_key": ""
     },
     {
-        "id": 708,
-        "file": "2026/12/ra-19127.jpg",
+        "id": 8,
+        "file": "2026/12/ra-19127.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
         "width": 900,
         "height": 900,
-        "bytes": 133905,
+        "bytes": 122780,
         "extra_key": ""
     },
     {
-        "id": 709,
-        "file": "2026/12/ra-3382.jpg",
+        "id": 9,
+        "file": "2026/12/ra-3382.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
         "width": 1074,
         "height": 604,
-        "bytes": 262255,
+        "bytes": 237492,
         "extra_key": ""
     },
     {
-        "id": 710,
-        "file": "2026/12/ra-19934-scaled.jpg",
+        "id": 10,
+        "file": "2026/12/ra-19934-scaled.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
-        "width": 2560,
-        "height": 1399,
-        "bytes": 274684,
+        "width": 2000,
+        "height": 1093,
+        "bytes": 210924,
         "extra_key": ""
     },
     {
-        "id": 711,
-        "file": "2026/12/ra-19128.jpg",
+        "id": 11,
+        "file": "2026/12/ra-19128.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
         "width": 900,
         "height": 900,
-        "bytes": 125062,
+        "bytes": 116200,
         "extra_key": ""
     },
     {
-        "id": 712,
-        "file": "2026/12/ra-19105.jpg",
+        "id": 12,
+        "file": "2026/12/ra-19105.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
         "width": 1238,
         "height": 1238,
-        "bytes": 369531,
+        "bytes": 380544,
         "extra_key": ""
     },
     {
-        "id": 713,
-        "file": "2026/12/ra-3421-scaled.jpg",
+        "id": 13,
+        "file": "2026/12/ra-3421-scaled.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
-        "width": 2560,
-        "height": 1708,
-        "bytes": 447574,
+        "width": 2000,
+        "height": 1334,
+        "bytes": 431388,
         "extra_key": ""
     },
     {
-        "id": 714,
-        "file": "2026/12/ra-3426.jpg",
+        "id": 14,
+        "file": "2026/12/ra-3426.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
         "width": 1500,
         "height": 1000,
-        "bytes": 104801,
+        "bytes": 195404,
         "extra_key": ""
     },
     {
-        "id": 715,
-        "file": "2026/12/ra-3488-scaled.jpg",
+        "id": 15,
+        "file": "2026/12/ra-3488-scaled.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
-        "width": 2560,
-        "height": 2146,
-        "bytes": 428663,
+        "width": 2000,
+        "height": 1677,
+        "bytes": 348826,
         "extra_key": ""
     },
     {
-        "id": 716,
-        "file": "2026/12/ra-3508-scaled.jpg",
+        "id": 16,
+        "file": "2026/12/ra-3508-scaled.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
-        "width": 2560,
-        "height": 2146,
-        "bytes": 554349,
+        "width": 2000,
+        "height": 1677,
+        "bytes": 488302,
         "extra_key": ""
     },
     {
-        "id": 717,
-        "file": "2026/12/ra-3518-scaled.jpg",
+        "id": 17,
+        "file": "2026/12/ra-3518-scaled.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
-        "width": 2560,
-        "height": 2146,
-        "bytes": 588493,
+        "width": 2000,
+        "height": 1677,
+        "bytes": 536228,
         "extra_key": ""
     },
     {
-        "id": 718,
-        "file": "2026/12/ra-22317.jpg",
+        "id": 18,
+        "file": "2026/12/ra-22317.webp",
         "mime": "image/jpeg",
         "title": "",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 320327,
+        "bytes": 285740,
         "extra_key": ""
     },
     {
-        "id": 719,
-        "file": "2026/12/ra-22605.jpg",
+        "id": 19,
+        "file": "2026/12/ra-22605.webp",
         "mime": "image/jpeg",
         "title": "Iconic Sri Lanka in 6 Days",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 345041,
+        "bytes": 307866,
         "extra_key": ""
     },
     {
-        "id": 720,
-        "file": "2026/12/ra-22590.jpg",
+        "id": 20,
+        "file": "2026/12/ra-22590.webp",
         "mime": "image/jpeg",
         "title": "Sri Lanka Unveiled in 9 Days",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 426673,
+        "bytes": 386580,
         "extra_key": ""
     },
     {
-        "id": 721,
-        "file": "2026/12/ra-22548.jpg",
+        "id": 21,
+        "file": "2026/12/ra-22548.webp",
         "mime": "image/jpeg",
         "title": "Sri Lanka Adventure in 5 Days",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 314140,
+        "bytes": 293200,
         "extra_key": ""
     },
     {
-        "id": 722,
-        "file": "2026/12/ra-22538.jpg",
+        "id": 22,
+        "file": "2026/12/ra-22538.webp",
         "mime": "image/jpeg",
         "title": "Beautiful Sri Lanka in 4 Days",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 462890,
+        "bytes": 469300,
         "extra_key": ""
     },
     {
-        "id": 723,
-        "file": "2026/12/ra-22528.jpg",
+        "id": 23,
+        "file": "2026/12/ra-22528.webp",
         "mime": "image/jpeg",
         "title": "Classic Sri Lanka in 3 Days",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 500051,
+        "bytes": 471804,
         "extra_key": ""
     },
     {
-        "id": 724,
-        "file": "2026/12/ra-22380.jpg",
+        "id": 24,
+        "file": "2026/12/ra-22380.webp",
         "mime": "image/jpeg",
         "title": "Refined Japan in 7 Days: Tokyo to Osaka",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 375807,
+        "bytes": 367214,
         "extra_key": ""
     },
     {
-        "id": 725,
-        "file": "2026/12/ra-22377.jpg",
+        "id": 25,
+        "file": "2026/12/ra-22377.webp",
         "mime": "image/jpeg",
         "title": "Classic Japan in 14 Days: Tokyo to Nara",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 532013,
+        "bytes": 535770,
         "extra_key": ""
     },
     {
-        "id": 726,
-        "file": "2026/12/ra-22220.jpg",
+        "id": 26,
+        "file": "2026/12/ra-22220.webp",
         "mime": "image/jpeg",
         "title": "6 Days Jewels of Myanmar",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 441919,
+        "bytes": 411762,
         "extra_key": ""
     },
     {
-        "id": 727,
-        "file": "2026/12/ra-22200.jpg",
+        "id": 27,
+        "file": "2026/12/ra-22200.webp",
         "mime": "image/jpeg",
         "title": "7 Days Pagoda Discovery and Beach Escape",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 152783,
+        "bytes": 109692,
         "extra_key": ""
     },
     {
-        "id": 728,
-        "file": "2026/12/ra-22193.jpg",
+        "id": 28,
+        "file": "2026/12/ra-22193.webp",
         "mime": "image/jpeg",
         "title": "12 Days Highlights of Myanmar",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 256750,
+        "bytes": 202936,
         "extra_key": ""
     },
     {
-        "id": 729,
-        "file": "2026/12/ra-22162.jpg",
+        "id": 29,
+        "file": "2026/12/ra-22162.webp",
         "mime": "image/jpeg",
-        "title": "Japan Heritage & Culture Journey in 14 Days",
+        "title": "Japan Heritage &amp; Culture Journey in 14 Days",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 414815,
+        "bytes": 412748,
         "extra_key": ""
     },
     {
-        "id": 730,
-        "file": "2026/12/ra-22137.jpg",
+        "id": 30,
+        "file": "2026/12/ra-22137.webp",
         "mime": "image/jpeg",
         "title": "Luxury Japan Odyssey in 14 Days",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 464946,
+        "bytes": 454466,
         "extra_key": ""
     },
     {
-        "id": 731,
-        "file": "2026/12/ra-22612.jpg",
+        "id": 31,
+        "file": "2026/12/ra-22612.webp",
         "mime": "image/jpeg",
         "title": "Amazing Vietnam Super Save Package in 10 Days",
         "excerpt": "",
         "alt": "",
         "width": 1920,
         "height": 1365,
-        "bytes": 384242,
+        "bytes": 386182,
         "extra_key": ""
     },
     {
-        "id": 732,
-        "file": "2026/12/ra-22613-scaled.jpg",
+        "id": 32,
+        "file": "2026/12/ra-22613-scaled.webp",
         "mime": "image/jpeg",
         "title": "Perfect Thailand in 13 Days - Private Tour",
         "excerpt": "",
         "alt": "",
-        "width": 2560,
-        "height": 1672,
-        "bytes": 526241,
+        "width": 2000,
+        "height": 1306,
+        "bytes": 526796,
         "extra_key": ""
     },
     {
-        "id": 733,
-        "file": "2026/12/ra-1167.jpg",
+        "id": 33,
+        "file": "2026/12/ra-1167.webp",
         "mime": "image/jpeg",
         "title": "Vietnam Signature Journey in 14 Days",
         "excerpt": "",
         "alt": "",
-        "width": 2560,
-        "height": 1441,
-        "bytes": 574610,
+        "width": 2000,
+        "height": 1126,
+        "bytes": 606918,
         "extra_key": ""
     },
     {
-        "id": 734,
-        "file": "2026/12/ra-19526.jpg",
+        "id": 34,
+        "file": "2026/12/ra-19526.webp",
         "mime": "image/jpeg",
         "title": "Cambodia To Vietnam By Waterway Deluxe Tour in 15 Days",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 482650,
+        "bytes": 479732,
         "extra_key": ""
     },
     {
-        "id": 735,
-        "file": "2026/12/ra-1632.jpg",
+        "id": 35,
+        "file": "2026/12/ra-1632.webp",
         "mime": "image/jpeg",
         "title": "Perfect Vietnam Holiday - 20 Days",
         "excerpt": "",
         "alt": "",
-        "width": 2348,
-        "height": 1549,
-        "bytes": 498288,
+        "width": 2000,
+        "height": 1319,
+        "bytes": 491248,
         "extra_key": ""
     },
     {
-        "id": 736,
-        "file": "2026/12/ra-1147.jpg",
+        "id": 36,
+        "file": "2026/12/ra-1147.webp",
         "mime": "image/jpeg",
         "title": "Tranquil Vietnam - 15 Days",
         "excerpt": "",
         "alt": "",
         "width": 1920,
         "height": 1280,
-        "bytes": 433097,
+        "bytes": 419830,
         "extra_key": ""
     },
     {
-        "id": 737,
-        "file": "2026/12/ra-255-scaled.jpg",
+        "id": 37,
+        "file": "2026/12/ra-255-scaled.webp",
         "mime": "image/jpeg",
         "title": "Vietnam Hidden Harmony in 14 Days - Private Tour",
         "excerpt": "",
         "alt": "",
-        "width": 2560,
-        "height": 1706,
-        "bytes": 616260,
+        "width": 2000,
+        "height": 1333,
+        "bytes": 629274,
         "extra_key": ""
     },
     {
-        "id": 738,
-        "file": "2026/12/ra-21511.jpg",
+        "id": 38,
+        "file": "2026/12/ra-21511.webp",
         "mime": "image/jpeg",
         "title": "Vietnam Culture and Community Journey in 12 Days",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 609601,
+        "bytes": 664398,
         "extra_key": ""
     },
     {
-        "id": 739,
-        "file": "2026/12/ra-20955.jpg",
+        "id": 39,
+        "file": "2026/12/ra-20955.webp",
         "mime": "image/jpeg",
-        "title": "15 Days of Vietnam: Family Funs & Cultural Wonders",
+        "title": "15 Days of Vietnam: Family Funs &amp; Cultural Wonders",
         "excerpt": "",
         "alt": "",
         "width": 1910,
         "height": 1273,
-        "bytes": 348315,
+        "bytes": 338402,
         "extra_key": ""
     },
     {
-        "id": 740,
-        "file": "2026/12/ra-19535.jpg",
+        "id": 40,
+        "file": "2026/12/ra-19535.webp",
         "mime": "image/jpeg",
         "title": "Melody of Vietnam and Bali in 15 Days",
         "excerpt": "",
         "alt": "",
         "width": 2000,
         "height": 1093,
-        "bytes": 325567,
+        "bytes": 273530,
         "extra_key": ""
     },
     {
-        "id": 741,
-        "file": "2026/12/ra-1871.jpg",
+        "id": 41,
+        "file": "2026/12/ra-1871.webp",
         "mime": "image/jpeg",
         "title": "Grand Indochina Tour in 15 Days (Cambodia,Vietnam,Laos)",
         "excerpt": "",
         "alt": "",
         "width": 900,
         "height": 600,
-        "bytes": 167025,
+        "bytes": 174272,
         "extra_key": ""
     },
     {
-        "id": 742,
-        "file": "2026/12/ra-22746-scaled.jpg",
+        "id": 42,
+        "file": "2026/12/ra-22746-scaled.webp",
         "mime": "image/jpeg",
         "title": "Beyond Angkor: Discovering Siem Reap’s Living Heritage",
         "excerpt": "",
         "alt": "",
-        "width": 2560,
-        "height": 1707,
-        "bytes": 457985,
+        "width": 2000,
+        "height": 1334,
+        "bytes": 450398,
         "extra_key": ""
     },
     {
-        "id": 743,
+        "id": 43,
         "file": "2026/12/ra-22738.png",
         "mime": "image/png",
         "title": "Travelling Sustainably Without Compromising on Comfort",
@@ -480,31 +480,31 @@
         "extra_key": ""
     },
     {
-        "id": 744,
-        "file": "2026/12/ra-22735.jpg",
+        "id": 44,
+        "file": "2026/12/ra-22735.webp",
         "mime": "image/jpeg",
         "title": "A Guide to Responsible Souvenir Shopping in Southeast Asia",
         "excerpt": "",
         "alt": "",
         "width": 1080,
         "height": 473,
-        "bytes": 128130,
+        "bytes": 128458,
         "extra_key": ""
     },
     {
-        "id": 745,
-        "file": "2026/12/ra-22703.jpg",
+        "id": 45,
+        "file": "2026/12/ra-22703.webp",
         "mime": "image/jpeg",
         "title": "A Milestone in Sustainable Travel: Realistic Asia Achieves Travelife Certified Status",
         "excerpt": "",
         "alt": "",
         "width": 1080,
         "height": 473,
-        "bytes": 113973,
+        "bytes": 110716,
         "extra_key": ""
     },
     {
-        "id": 746,
+        "id": 46,
         "file": "2026/12/ra-22702.png",
         "mime": "image/png",
         "title": "An Audience with a Prince: Meeting Tiao Nithakhong Somsanith in Luang Prabang",
@@ -516,7 +516,7 @@
         "extra_key": ""
     },
     {
-        "id": 747,
+        "id": 47,
         "file": "2026/12/ra-22350.png",
         "mime": "image/png",
         "title": "How Small Transportation Choices Create a More Responsible Journey",
@@ -528,7 +528,7 @@
         "extra_key": ""
     },
     {
-        "id": 790,
+        "id": 48,
         "file": "2026/12/realistic-asia-site-icon.png",
         "mime": "image/png",
         "title": "Realistic Asia Brand Mark",
@@ -540,7 +540,7 @@
         "extra_key": ""
     },
     {
-        "id": 1919,
+        "id": 49,
         "file": "2026/12/vn-destination-map.webp",
         "mime": "image/webp",
         "title": "Vietnam map",
@@ -552,7 +552,7 @@
         "extra_key": ""
     },
     {
-        "id": 1920,
+        "id": 50,
         "file": "2026/12/city-hanoi.webp",
         "mime": "image/webp",
         "title": "Hanoi",
@@ -564,7 +564,7 @@
         "extra_key": ""
     },
     {
-        "id": 1921,
+        "id": 51,
         "file": "2026/12/city-halong-bay.webp",
         "mime": "image/webp",
         "title": "Halong Bay",
@@ -576,7 +576,7 @@
         "extra_key": ""
     },
     {
-        "id": 1922,
+        "id": 52,
         "file": "2026/12/city-sapa.webp",
         "mime": "image/webp",
         "title": "Sapa",
@@ -588,7 +588,7 @@
         "extra_key": ""
     },
     {
-        "id": 1923,
+        "id": 53,
         "file": "2026/12/city-hue.webp",
         "mime": "image/webp",
         "title": "Hue",
@@ -600,7 +600,7 @@
         "extra_key": ""
     },
     {
-        "id": 1924,
+        "id": 54,
         "file": "2026/12/city-hoi-an.webp",
         "mime": "image/webp",
         "title": "Hoi An",
@@ -612,7 +612,7 @@
         "extra_key": ""
     },
     {
-        "id": 1925,
+        "id": 55,
         "file": "2026/12/city-hcmc.webp",
         "mime": "image/webp",
         "title": "Ho Chi Minh City",
@@ -624,7 +624,7 @@
         "extra_key": ""
     },
     {
-        "id": 1926,
+        "id": 56,
         "file": "2026/12/city-mekong-delta.webp",
         "mime": "image/webp",
         "title": "Mekong Delta",
@@ -636,7 +636,7 @@
         "extra_key": ""
     },
     {
-        "id": 1927,
+        "id": 57,
         "file": "2026/12/city-phu-quoc.webp",
         "mime": "image/webp",
         "title": "Phu Quoc",
@@ -648,7 +648,7 @@
         "extra_key": ""
     },
     {
-        "id": 1928,
+        "id": 58,
         "file": "2026/12/vn-route-1.webp",
         "mime": "image/webp",
         "title": "Classic north to south",
@@ -660,7 +660,7 @@
         "extra_key": ""
     },
     {
-        "id": 1929,
+        "id": 59,
         "file": "2026/12/vn-route-2.webp",
         "mime": "image/webp",
         "title": "Mountains of the north",
@@ -672,7 +672,7 @@
         "extra_key": ""
     },
     {
-        "id": 1930,
+        "id": 60,
         "file": "2026/12/vn-route-3.webp",
         "mime": "image/webp",
         "title": "Vietnam and Angkor",
@@ -684,7 +684,7 @@
         "extra_key": ""
     },
     {
-        "id": 1931,
+        "id": 61,
         "file": "2026/12/vn-hotel-sofitel-legend-metropole-hanoi.webp",
         "mime": "image/webp",
         "title": "Sofitel Legend Metropole Hanoi, Hanoi",
@@ -696,7 +696,7 @@
         "extra_key": ""
     },
     {
-        "id": 1932,
+        "id": 62,
         "file": "2026/12/vn-hotel-topas-ecolodge.webp",
         "mime": "image/webp",
         "title": "Topas Ecolodge, Sapa",
@@ -708,7 +708,7 @@
         "extra_key": ""
     },
     {
-        "id": 1933,
+        "id": 63,
         "file": "2026/12/vn-hotel-heritage-line-ylang-cruise.webp",
         "mime": "image/webp",
         "title": "Heritage Line Ylang Cruise, Lan Ha Bay",
@@ -720,7 +720,7 @@
         "extra_key": ""
     },
     {
-        "id": 1934,
+        "id": 64,
         "file": "2026/12/vn-hotel-stellar-of-the-seas-cruise.webp",
         "mime": "image/webp",
         "title": "Stellar of the Seas Cruise, Ha Long Bay",
@@ -732,7 +732,7 @@
         "extra_key": ""
     },
     {
-        "id": 1935,
+        "id": 65,
         "file": "2026/12/vn-hotel-pilgrimage-village-boutique-resort-spa.webp",
         "mime": "image/webp",
         "title": "Pilgrimage Village Boutique Resort &amp; Spa, Hue",
@@ -744,7 +744,7 @@
         "extra_key": ""
     },
     {
-        "id": 1936,
+        "id": 66,
         "file": "2026/12/vn-hotel-azerai-la-residence-hue.webp",
         "mime": "image/webp",
         "title": "Azerai La Residence Hue, Hue",
@@ -756,7 +756,7 @@
         "extra_key": ""
     },
     {
-        "id": 1937,
+        "id": 67,
         "file": "2026/12/vn-hotel-vedana-lagoon-resort-spa.webp",
         "mime": "image/webp",
         "title": "Vedana Lagoon Resort &amp; Spa, Hue",
@@ -768,7 +768,7 @@
         "extra_key": ""
     },
     {
-        "id": 1938,
+        "id": 68,
         "file": "2026/12/vn-hotel-banyan-tree-lang-co.webp",
         "mime": "image/webp",
         "title": "Banyan Tree Lang Co, Lang Co",
@@ -780,7 +780,7 @@
         "extra_key": ""
     },
     {
-        "id": 1939,
+        "id": 69,
         "file": "2026/12/vn-hotel-zannier-hotels-bai-san-ho.webp",
         "mime": "image/webp",
         "title": "Zannier Hotels Bai San Ho, Phu Yen",
@@ -792,7 +792,7 @@
         "extra_key": ""
     },
     {
-        "id": 1940,
+        "id": 70,
         "file": "2026/12/vn-hotel-mia-resort-nha-trang.webp",
         "mime": "image/webp",
         "title": "Mia Resort Nha Trang, Nha Trang",
@@ -804,7 +804,7 @@
         "extra_key": ""
     },
     {
-        "id": 1941,
+        "id": 71,
         "file": "2026/12/vn-hotel-six-senses-ninh-van-bay.webp",
         "mime": "image/webp",
         "title": "Six Senses Ninh Van Bay, Nha Trang",
@@ -816,7 +816,7 @@
         "extra_key": ""
     },
     {
-        "id": 1942,
+        "id": 72,
         "file": "2026/12/vn-hotel-an-lam-retreats-ninh-van-bay.webp",
         "mime": "image/webp",
         "title": "An Lam Retreats Ninh Van Bay, Nha Trang",
@@ -828,7 +828,7 @@
         "extra_key": ""
     },
     {
-        "id": 1943,
+        "id": 73,
         "file": "2026/12/vn-hotel-an-lam-retreats-saigon-river.webp",
         "mime": "image/webp",
         "title": "An Lam Retreats Saigon River, Ho Chi Minh City",
@@ -840,7 +840,7 @@
         "extra_key": ""
     },
     {
-        "id": 1944,
+        "id": 74,
         "file": "2026/12/vn-hotel-the-reverie-saigon.webp",
         "mime": "image/webp",
         "title": "The Reverie Saigon, Ho Chi Minh City",
@@ -852,7 +852,7 @@
         "extra_key": ""
     },
     {
-        "id": 1945,
+        "id": 75,
         "file": "2026/12/vn-hotel-azerai-can-tho.webp",
         "mime": "image/webp",
         "title": "Azerai Can Tho, Mekong Delta",
@@ -864,7 +864,7 @@
         "extra_key": ""
     },
     {
-        "id": 1946,
+        "id": 76,
         "file": "2026/12/vn-hotel-fusion-resort-phu-quoc.webp",
         "mime": "image/webp",
         "title": "Fusion Resort Phu Quoc, Phu Quoc",
@@ -876,7 +876,7 @@
         "extra_key": ""
     },
     {
-        "id": 1947,
+        "id": 77,
         "file": "2026/12/vn-guest-1.webp",
         "mime": "image/webp",
         "title": "Travellers in conical hats picking greens with a local farmer",
@@ -888,7 +888,7 @@
         "extra_key": ""
     },
     {
-        "id": 1948,
+        "id": 78,
         "file": "2026/12/vn-guest-2.webp",
         "mime": "image/webp",
         "title": "A couple at sunset by Tran Quoc Pagoda on West Lake",
@@ -900,7 +900,7 @@
         "extra_key": ""
     },
     {
-        "id": 1949,
+        "id": 79,
         "file": "2026/12/vn-guest-3.webp",
         "mime": "image/webp",
         "title": "A couple on a mountain trek with views over the valleys",
@@ -912,7 +912,7 @@
         "extra_key": ""
     },
     {
-        "id": 1950,
+        "id": 80,
         "file": "2026/12/vn-team-ellie-nguyen.webp",
         "mime": "image/webp",
         "title": "Éllie Nguyen - Sales Manager",
@@ -924,7 +924,7 @@
         "extra_key": ""
     },
     {
-        "id": 1951,
+        "id": 81,
         "file": "2026/12/vn-team-kathie-nguyen.webp",
         "mime": "image/webp",
         "title": "Kathie Nguyen - Travel Consultant",
@@ -936,7 +936,7 @@
         "extra_key": ""
     },
     {
-        "id": 1952,
+        "id": 82,
         "file": "2026/12/vn-team-harley-nguyen.webp",
         "mime": "image/webp",
         "title": "Harley Nguyen - Travel Consultant",
@@ -948,7 +948,7 @@
         "extra_key": ""
     },
     {
-        "id": 1953,
+        "id": 83,
         "file": "2026/12/vn-team-julie-chu.webp",
         "mime": "image/webp",
         "title": "Julie Chu - Travel Consultant",
@@ -960,7 +960,7 @@
         "extra_key": ""
     },
     {
-        "id": 1954,
+        "id": 84,
         "file": "2026/12/vn-team-ivy-tran.webp",
         "mime": "image/webp",
         "title": "Ivy Tran - Travel Consultant",
@@ -972,7 +972,7 @@
         "extra_key": ""
     },
     {
-        "id": 1955,
+        "id": 85,
         "file": "2026/12/vn-team-jennifer-bui.webp",
         "mime": "image/webp",
         "title": "Jennifer Bui - Travel Consultant",
@@ -984,7 +984,7 @@
         "extra_key": ""
     },
     {
-        "id": 1958,
+        "id": 86,
         "file": "2026/12/d14-thailand-map.webp",
         "mime": "image/webp",
         "title": "Thailand map",
@@ -996,7 +996,7 @@
         "extra_key": ""
     },
     {
-        "id": 1959,
+        "id": 87,
         "file": "2026/12/d14-thailand-place-bangkok.webp",
         "mime": "image/webp",
         "title": "Bangkok",
@@ -1008,7 +1008,7 @@
         "extra_key": ""
     },
     {
-        "id": 1960,
+        "id": 88,
         "file": "2026/12/d14-thailand-place-chiang-mai.webp",
         "mime": "image/webp",
         "title": "Chiang Mai",
@@ -1020,7 +1020,7 @@
         "extra_key": ""
     },
     {
-        "id": 1961,
+        "id": 89,
         "file": "2026/12/d14-thailand-place-chiang-rai.webp",
         "mime": "image/webp",
         "title": "Chiang Rai",
@@ -1032,7 +1032,7 @@
         "extra_key": ""
     },
     {
-        "id": 1962,
+        "id": 90,
         "file": "2026/12/d14-thailand-place-ayutthaya.webp",
         "mime": "image/webp",
         "title": "Ayutthaya",
@@ -1044,7 +1044,7 @@
         "extra_key": ""
     },
     {
-        "id": 1963,
+        "id": 91,
         "file": "2026/12/d14-thailand-place-krabi.webp",
         "mime": "image/webp",
         "title": "Krabi",
@@ -1056,7 +1056,7 @@
         "extra_key": ""
     },
     {
-        "id": 1964,
+        "id": 92,
         "file": "2026/12/d14-thailand-place-phuket.webp",
         "mime": "image/webp",
         "title": "Phuket",
@@ -1068,7 +1068,7 @@
         "extra_key": ""
     },
     {
-        "id": 1965,
+        "id": 93,
         "file": "2026/12/d14-thailand-place-koh-pha-ngan.webp",
         "mime": "image/webp",
         "title": "Koh Pha Ngan",
@@ -1080,7 +1080,7 @@
         "extra_key": ""
     },
     {
-        "id": 1966,
+        "id": 94,
         "file": "2026/12/d14-thailand-place-koh-samui.webp",
         "mime": "image/webp",
         "title": "Koh Samui",
@@ -1092,7 +1092,7 @@
         "extra_key": ""
     },
     {
-        "id": 1967,
+        "id": 95,
         "file": "2026/12/d14-thailand-route-1.webp",
         "mime": "image/webp",
         "title": "Classic Thailand",
@@ -1104,7 +1104,7 @@
         "extra_key": ""
     },
     {
-        "id": 1968,
+        "id": 96,
         "file": "2026/12/d14-thailand-route-2.webp",
         "mime": "image/webp",
         "title": "The quieter south",
@@ -1116,7 +1116,7 @@
         "extra_key": ""
     },
     {
-        "id": 1969,
+        "id": 97,
         "file": "2026/12/d14-thailand-route-3.webp",
         "mime": "image/webp",
         "title": "Andaman island hopping",
@@ -1128,7 +1128,7 @@
         "extra_key": ""
     },
     {
-        "id": 1970,
+        "id": 98,
         "file": "2026/12/d14-thailand-hotel-four-seasons-hotel-bangkok-at-chao-phraya-river.webp",
         "mime": "image/webp",
         "title": "Four Seasons Hotel Bangkok at Chao Phraya River, Bangkok",
@@ -1140,7 +1140,7 @@
         "extra_key": ""
     },
     {
-        "id": 1971,
+        "id": 99,
         "file": "2026/12/d14-thailand-hotel-the-st-regis-bangkok.webp",
         "mime": "image/webp",
         "title": "The St. Regis Bangkok, Bangkok",
@@ -1152,7 +1152,7 @@
         "extra_key": ""
     },
     {
-        "id": 1972,
+        "id": 100,
         "file": "2026/12/d14-thailand-hotel-siam-kempinski-hotel-bangkok.webp",
         "mime": "image/webp",
         "title": "Siam Kempinski Hotel Bangkok, Bangkok",
@@ -1164,7 +1164,7 @@
         "extra_key": ""
     },
     {
-        "id": 1973,
+        "id": 101,
         "file": "2026/12/d14-thailand-hotel-sindhorn-kempinski-hotel-bangkok.webp",
         "mime": "image/webp",
         "title": "Sindhorn Kempinski Hotel Bangkok, Bangkok",
@@ -1176,7 +1176,7 @@
         "extra_key": ""
     },
     {
-        "id": 1974,
+        "id": 102,
         "file": "2026/12/d14-thailand-hotel-137-pillars-house-chiang-mai.webp",
         "mime": "image/webp",
         "title": "137 Pillars House Chiang Mai, Chiang Mai",
@@ -1188,7 +1188,7 @@
         "extra_key": ""
     },
     {
-        "id": 1975,
+        "id": 103,
         "file": "2026/12/d14-thailand-hotel-raya-heritage.webp",
         "mime": "image/webp",
         "title": "Raya Heritage, Chiang Mai",
@@ -1200,7 +1200,7 @@
         "extra_key": ""
     },
     {
-        "id": 1976,
+        "id": 104,
         "file": "2026/12/d14-thailand-hotel-four-seasons-resort-chiang-mai.webp",
         "mime": "image/webp",
         "title": "Four Seasons Resort Chiang Mai, Chiang Mai",
@@ -1212,7 +1212,7 @@
         "extra_key": ""
     },
     {
-        "id": 1977,
+        "id": 105,
         "file": "2026/12/d14-thailand-hotel-the-legend-chiang-rai-boutique-river-resort-spa.webp",
         "mime": "image/webp",
         "title": "The Legend Chiang Rai Boutique River Resort &amp; Spa, Chiang Rai",
@@ -1224,7 +1224,7 @@
         "extra_key": ""
     },
     {
-        "id": 1978,
+        "id": 106,
         "file": "2026/12/d14-thailand-hotel-amanpuri.webp",
         "mime": "image/webp",
         "title": "Amanpuri, Phuket",
@@ -1236,7 +1236,7 @@
         "extra_key": ""
     },
     {
-        "id": 1979,
+        "id": 107,
         "file": "2026/12/d14-thailand-hotel-trisara.webp",
         "mime": "image/webp",
         "title": "Trisara, Phuket",
@@ -1248,7 +1248,7 @@
         "extra_key": ""
     },
     {
-        "id": 1980,
+        "id": 108,
         "file": "2026/12/d14-thailand-hotel-banyan-tree-phuket.webp",
         "mime": "image/webp",
         "title": "Banyan Tree Phuket, Phuket",
@@ -1260,7 +1260,7 @@
         "extra_key": ""
     },
     {
-        "id": 1981,
+        "id": 109,
         "file": "2026/12/d14-thailand-hotel-sala-phuket-mai-khao-beach-resort.webp",
         "mime": "image/webp",
         "title": "SALA Phuket Mai Khao Beach Resort, Phuket",
@@ -1272,7 +1272,7 @@
         "extra_key": ""
     },
     {
-        "id": 1982,
+        "id": 110,
         "file": "2026/12/d14-team-ellie-nguyen.webp",
         "mime": "image/webp",
         "title": "Éllie Nguyen - Sales Manager",
@@ -1284,7 +1284,7 @@
         "extra_key": ""
     },
     {
-        "id": 1983,
+        "id": 111,
         "file": "2026/12/d14-team-kathie-nguyen.webp",
         "mime": "image/webp",
         "title": "Kathie Nguyen - Travel Consultant",
@@ -1296,7 +1296,7 @@
         "extra_key": ""
     },
     {
-        "id": 1984,
+        "id": 112,
         "file": "2026/12/d14-team-harley-nguyen.webp",
         "mime": "image/webp",
         "title": "Harley Nguyen - Travel Consultant",
@@ -1308,7 +1308,7 @@
         "extra_key": ""
     },
     {
-        "id": 1985,
+        "id": 113,
         "file": "2026/12/d14-team-julie-chu.webp",
         "mime": "image/webp",
         "title": "Julie Chu - Travel Consultant",
@@ -1320,7 +1320,7 @@
         "extra_key": ""
     },
     {
-        "id": 1986,
+        "id": 114,
         "file": "2026/12/d14-team-ivy-tran.webp",
         "mime": "image/webp",
         "title": "Ivy Tran - Travel Consultant",
@@ -1332,7 +1332,7 @@
         "extra_key": ""
     },
     {
-        "id": 1987,
+        "id": 115,
         "file": "2026/12/d14-team-jennifer-bui.webp",
         "mime": "image/webp",
         "title": "Jennifer Bui - Travel Consultant",
@@ -1344,7 +1344,7 @@
         "extra_key": ""
     },
     {
-        "id": 1988,
+        "id": 116,
         "file": "2026/12/d14-cambodia-map.webp",
         "mime": "image/webp",
         "title": "Cambodia map",
@@ -1356,7 +1356,7 @@
         "extra_key": ""
     },
     {
-        "id": 1989,
+        "id": 117,
         "file": "2026/12/d14-cambodia-place-siem-reap.webp",
         "mime": "image/webp",
         "title": "Siem Reap",
@@ -1368,7 +1368,7 @@
         "extra_key": ""
     },
     {
-        "id": 1990,
+        "id": 118,
         "file": "2026/12/d14-cambodia-place-phnom-penh.webp",
         "mime": "image/webp",
         "title": "Phnom Penh",
@@ -1380,7 +1380,7 @@
         "extra_key": ""
     },
     {
-        "id": 1991,
+        "id": 119,
         "file": "2026/12/d14-cambodia-place-battambang.webp",
         "mime": "image/webp",
         "title": "Battambang",
@@ -1392,7 +1392,7 @@
         "extra_key": ""
     },
     {
-        "id": 1992,
+        "id": 120,
         "file": "2026/12/d14-cambodia-place-koh-rong-island.webp",
         "mime": "image/webp",
         "title": "Koh Rong Island",
@@ -1404,7 +1404,7 @@
         "extra_key": ""
     },
     {
-        "id": 1993,
+        "id": 121,
         "file": "2026/12/d14-cambodia-route-1.webp",
         "mime": "image/webp",
         "title": "Angkor and Tonle Sap",
@@ -1416,7 +1416,7 @@
         "extra_key": ""
     },
     {
-        "id": 1994,
+        "id": 122,
         "file": "2026/12/d14-cambodia-route-2.webp",
         "mime": "image/webp",
         "title": "Cambodia to Vietnam by river",
@@ -1428,7 +1428,7 @@
         "extra_key": ""
     },
     {
-        "id": 1995,
+        "id": 123,
         "file": "2026/12/d14-cambodia-route-3.webp",
         "mime": "image/webp",
         "title": "Grand Indochina",
@@ -1440,7 +1440,7 @@
         "extra_key": ""
     },
     {
-        "id": 1996,
+        "id": 124,
         "file": "2026/12/d14-cambodia-hotel-park-hyatt-siem-reap.webp",
         "mime": "image/webp",
         "title": "Park Hyatt Siem Reap, Siem Reap",
@@ -1452,7 +1452,7 @@
         "extra_key": ""
     },
     {
-        "id": 1997,
+        "id": 125,
         "file": "2026/12/d14-cambodia-hotel-raffles-grand-hotel-d-angkor.webp",
         "mime": "image/webp",
         "title": "Raffles Grand Hotel d'Angkor, Siem Reap",
@@ -1464,7 +1464,7 @@
         "extra_key": ""
     },
     {
-        "id": 1998,
+        "id": 126,
         "file": "2026/12/d14-cambodia-hotel-shinta-mani-angkor-bensley-collection-pool-villa.webp",
         "mime": "image/webp",
         "title": "Shinta Mani Angkor &amp; Bensley Collection Pool Villas, Siem Reap",
@@ -1476,7 +1476,7 @@
         "extra_key": ""
     },
     {
-        "id": 1999,
+        "id": 127,
         "file": "2026/12/d14-cambodia-hotel-zannier-hotels-phum-baitang.webp",
         "mime": "image/webp",
         "title": "Zannier Hotels Phum Baitang, Siem Reap",
@@ -1488,7 +1488,7 @@
         "extra_key": ""
     },
     {
-        "id": 2000,
+        "id": 128,
         "file": "2026/12/d14-cambodia-hotel-raffles-hotel-le-royal.webp",
         "mime": "image/webp",
         "title": "Raffles Hotel Le Royal, Phnom Penh",
@@ -1500,7 +1500,7 @@
         "extra_key": ""
     },
     {
-        "id": 2001,
+        "id": 129,
         "file": "2026/12/d14-cambodia-hotel-rosewood-phnom-penh.webp",
         "mime": "image/webp",
         "title": "Rosewood Phnom Penh, Phnom Penh",
@@ -1512,7 +1512,7 @@
         "extra_key": ""
     },
     {
-        "id": 2002,
+        "id": 130,
         "file": "2026/12/d14-cambodia-hotel-hyatt-regency-phnom-penh.webp",
         "mime": "image/webp",
         "title": "Hyatt Regency Phnom Penh, Phnom Penh",
@@ -1524,7 +1524,7 @@
         "extra_key": ""
     },
     {
-        "id": 2003,
+        "id": 131,
         "file": "2026/12/d14-cambodia-hotel-sofitel-phnom-penh-phokeethra.webp",
         "mime": "image/webp",
         "title": "Sofitel Phnom Penh Phokeethra, Phnom Penh",
@@ -1536,7 +1536,7 @@
         "extra_key": ""
     },
     {
-        "id": 2004,
+        "id": 132,
         "file": "2026/12/d14-laos-map.webp",
         "mime": "image/webp",
         "title": "Laos map",
@@ -1548,7 +1548,7 @@
         "extra_key": ""
     },
     {
-        "id": 2005,
+        "id": 133,
         "file": "2026/12/d14-laos-place-vientiane.webp",
         "mime": "image/webp",
         "title": "Vientiane",
@@ -1560,7 +1560,7 @@
         "extra_key": ""
     },
     {
-        "id": 2006,
+        "id": 134,
         "file": "2026/12/d14-laos-place-luang-prabang.webp",
         "mime": "image/webp",
         "title": "Luang Prabang",
@@ -1572,7 +1572,7 @@
         "extra_key": ""
     },
     {
-        "id": 2007,
+        "id": 135,
         "file": "2026/12/d14-laos-place-vang-vieng.webp",
         "mime": "image/webp",
         "title": "Vang Vieng",
@@ -1584,7 +1584,7 @@
         "extra_key": ""
     },
     {
-        "id": 2008,
+        "id": 136,
         "file": "2026/12/d14-laos-place-pakse.webp",
         "mime": "image/webp",
         "title": "Pakse",
@@ -1596,7 +1596,7 @@
         "extra_key": ""
     },
     {
-        "id": 2009,
+        "id": 137,
         "file": "2026/12/d14-laos-route-1.webp",
         "mime": "image/webp",
         "title": "Highlights of Laos",
@@ -1608,7 +1608,7 @@
         "extra_key": ""
     },
     {
-        "id": 2010,
+        "id": 138,
         "file": "2026/12/d14-laos-route-2.webp",
         "mime": "image/webp",
         "title": "Laos north to south",
@@ -1620,7 +1620,7 @@
         "extra_key": ""
     },
     {
-        "id": 2011,
+        "id": 139,
         "file": "2026/12/d14-laos-route-3.webp",
         "mime": "image/webp",
         "title": "Vietnam and Laos",
@@ -1632,7 +1632,7 @@
         "extra_key": ""
     },
     {
-        "id": 2012,
+        "id": 140,
         "file": "2026/12/d14-laos-hotel-sofitel-luang-prabang.webp",
         "mime": "image/webp",
         "title": "Sofitel Luang Prabang, Luang Prabang",
@@ -1644,7 +1644,7 @@
         "extra_key": ""
     },
     {
-        "id": 2013,
+        "id": 141,
         "file": "2026/12/d14-laos-hotel-burasari-heritage-luang-prabang.webp",
         "mime": "image/webp",
         "title": "Burasari Heritage Luang Prabang, Luang Prabang",
@@ -1656,7 +1656,7 @@
         "extra_key": ""
     },
     {
-        "id": 2014,
+        "id": 142,
         "file": "2026/12/d14-laos-hotel-satri-house.webp",
         "mime": "image/webp",
         "title": "Satri House, Luang Prabang",
@@ -1668,7 +1668,7 @@
         "extra_key": ""
     },
     {
-        "id": 2015,
+        "id": 143,
         "file": "2026/12/d14-laos-hotel-rosewood-luang-prabang.webp",
         "mime": "image/webp",
         "title": "Rosewood Luang Prabang, Luang Prabang",
@@ -1680,7 +1680,7 @@
         "extra_key": ""
     },
     {
-        "id": 2016,
+        "id": 144,
         "file": "2026/12/d14-laos-hotel-la-seine-hotel.webp",
         "mime": "image/webp",
         "title": "La Seine Hotel, Vientiane",
@@ -1692,7 +1692,7 @@
         "extra_key": ""
     },
     {
-        "id": 2017,
+        "id": 145,
         "file": "2026/12/d14-laos-hotel-tmark-resort-vang-vieng.webp",
         "mime": "image/webp",
         "title": "Tmark Resort Vang Vieng, Vang Vieng",
@@ -1704,7 +1704,7 @@
         "extra_key": ""
     },
     {
-        "id": 2018,
+        "id": 146,
         "file": "2026/12/d14-laos-hotel-green-park-boutique-hotel.webp",
         "mime": "image/webp",
         "title": "Green Park Boutique Hotel, Vientiane",
@@ -1716,7 +1716,7 @@
         "extra_key": ""
     },
     {
-        "id": 2019,
+        "id": 147,
         "file": "2026/12/d14-laos-hotel-salana-boutique-hotel.webp",
         "mime": "image/webp",
         "title": "Salana Boutique Hotel, Vientiane",
@@ -1728,7 +1728,7 @@
         "extra_key": ""
     },
     {
-        "id": 2020,
+        "id": 148,
         "file": "2026/12/d14-laos-hotel-la-folie-lodge.webp",
         "mime": "image/webp",
         "title": "La Folie Lodge, Champasak",
@@ -1740,7 +1740,7 @@
         "extra_key": ""
     },
     {
-        "id": 2021,
+        "id": 149,
         "file": "2026/12/d14-laos-hotel-champasak-grand-hotel.webp",
         "mime": "image/webp",
         "title": "Champasak Grand Hotel, Pakse",
@@ -1752,7 +1752,7 @@
         "extra_key": ""
     },
     {
-        "id": 2022,
+        "id": 150,
         "file": "2026/12/d14-bali-map.webp",
         "mime": "image/webp",
         "title": "Bali (Indonesia) map",
@@ -1764,7 +1764,7 @@
         "extra_key": ""
     },
     {
-        "id": 2023,
+        "id": 151,
         "file": "2026/12/d14-bali-route-1.webp",
         "mime": "image/webp",
         "title": "Vietnam and Bali",
@@ -1776,7 +1776,7 @@
         "extra_key": ""
     },
     {
-        "id": 2024,
+        "id": 152,
         "file": "2026/12/d14-bali-route-2.webp",
         "mime": "image/webp",
         "title": "Thailand and Bali",
@@ -1788,7 +1788,7 @@
         "extra_key": ""
     },
     {
-        "id": 2025,
+        "id": 153,
         "file": "2026/12/d14-bali-route-3.webp",
         "mime": "image/webp",
         "title": "Bali, Flores and Komodo",
@@ -1800,7 +1800,7 @@
         "extra_key": ""
     },
     {
-        "id": 2026,
+        "id": 154,
         "file": "2026/12/d14-china-map.webp",
         "mime": "image/webp",
         "title": "China map",
@@ -1812,7 +1812,7 @@
         "extra_key": ""
     },
     {
-        "id": 2027,
+        "id": 155,
         "file": "2026/12/d14-china-place-beijing.webp",
         "mime": "image/webp",
         "title": "Beijing",
@@ -1824,7 +1824,7 @@
         "extra_key": ""
     },
     {
-        "id": 2028,
+        "id": 156,
         "file": "2026/12/d14-china-place-xi-an.webp",
         "mime": "image/webp",
         "title": "Xi'An",
@@ -1836,7 +1836,7 @@
         "extra_key": ""
     },
     {
-        "id": 2029,
+        "id": 157,
         "file": "2026/12/d14-china-place-shanghai.webp",
         "mime": "image/webp",
         "title": "Shanghai",
@@ -1848,7 +1848,7 @@
         "extra_key": ""
     },
     {
-        "id": 2030,
+        "id": 158,
         "file": "2026/12/d14-china-place-guilin.webp",
         "mime": "image/webp",
         "title": "Guilin",
@@ -1860,7 +1860,7 @@
         "extra_key": ""
     },
     {
-        "id": 2031,
+        "id": 159,
         "file": "2026/12/d14-china-place-yangshuo.webp",
         "mime": "image/webp",
         "title": "Yangshuo",
@@ -1872,7 +1872,7 @@
         "extra_key": ""
     },
     {
-        "id": 2032,
+        "id": 160,
         "file": "2026/12/d14-china-place-chongqing.webp",
         "mime": "image/webp",
         "title": "Chongqing",
@@ -1884,7 +1884,7 @@
         "extra_key": ""
     },
     {
-        "id": 2033,
+        "id": 161,
         "file": "2026/12/d14-china-place-yangtze.webp",
         "mime": "image/webp",
         "title": "Yangtze",
@@ -1896,7 +1896,7 @@
         "extra_key": ""
     },
     {
-        "id": 2034,
+        "id": 162,
         "file": "2026/12/d14-china-place-zhangjiajie.webp",
         "mime": "image/webp",
         "title": "Zhangjiajie",
@@ -1908,7 +1908,7 @@
         "extra_key": ""
     },
     {
-        "id": 2035,
+        "id": 163,
         "file": "2026/12/d14-china-route-1.webp",
         "mime": "image/webp",
         "title": "Beijing, Xi'an and Shanghai",
@@ -1920,7 +1920,7 @@
         "extra_key": ""
     },
     {
-        "id": 2036,
+        "id": 164,
         "file": "2026/12/d14-china-route-2.webp",
         "mime": "image/webp",
         "title": "Highlights of China",
@@ -1932,7 +1932,7 @@
         "extra_key": ""
     },
     {
-        "id": 2037,
+        "id": 165,
         "file": "2026/12/d14-china-route-3.webp",
         "mime": "image/webp",
         "title": "China with a Yangtze cruise",
@@ -1944,7 +1944,7 @@
         "extra_key": ""
     },
     {
-        "id": 2038,
+        "id": 166,
         "file": "2026/12/d14-japan-map.webp",
         "mime": "image/webp",
         "title": "Japan map",
@@ -1956,7 +1956,7 @@
         "extra_key": ""
     },
     {
-        "id": 2039,
+        "id": 167,
         "file": "2026/12/d14-japan-place-nara.webp",
         "mime": "image/webp",
         "title": "Nara",
@@ -1968,7 +1968,7 @@
         "extra_key": ""
     },
     {
-        "id": 2040,
+        "id": 168,
         "file": "2026/12/d14-japan-place-hiroshima.webp",
         "mime": "image/webp",
         "title": "Hiroshima",
@@ -1980,7 +1980,7 @@
         "extra_key": ""
     },
     {
-        "id": 2041,
+        "id": 169,
         "file": "2026/12/d14-japan-place-hokkaido.webp",
         "mime": "image/webp",
         "title": "Hokkaido",
@@ -1992,7 +1992,7 @@
         "extra_key": ""
     },
     {
-        "id": 2042,
+        "id": 170,
         "file": "2026/12/d14-japan-place-fukuoka.webp",
         "mime": "image/webp",
         "title": "Fukuoka",
@@ -2004,7 +2004,7 @@
         "extra_key": ""
     },
     {
-        "id": 2043,
+        "id": 171,
         "file": "2026/12/d14-japan-place-osaka.webp",
         "mime": "image/webp",
         "title": "Osaka",
@@ -2016,7 +2016,7 @@
         "extra_key": ""
     },
     {
-        "id": 2044,
+        "id": 172,
         "file": "2026/12/d14-japan-place-kyoto.webp",
         "mime": "image/webp",
         "title": "Kyoto",
@@ -2028,7 +2028,7 @@
         "extra_key": ""
     },
     {
-        "id": 2045,
+        "id": 173,
         "file": "2026/12/d14-japan-place-mount-fuji.webp",
         "mime": "image/webp",
         "title": "Mount Fuji",
@@ -2040,7 +2040,7 @@
         "extra_key": ""
     },
     {
-        "id": 2046,
+        "id": 174,
         "file": "2026/12/d14-japan-place-tokyo.webp",
         "mime": "image/webp",
         "title": "Tokyo",
@@ -2052,7 +2052,7 @@
         "extra_key": ""
     },
     {
-        "id": 2047,
+        "id": 175,
         "file": "2026/12/d14-japan-route-1.webp",
         "mime": "image/webp",
         "title": "Tokyo to Osaka",
@@ -2064,7 +2064,7 @@
         "extra_key": ""
     },
     {
-        "id": 2048,
+        "id": 176,
         "file": "2026/12/d14-japan-route-2.webp",
         "mime": "image/webp",
         "title": "The Golden Route",
@@ -2076,7 +2076,7 @@
         "extra_key": ""
     },
     {
-        "id": 2049,
+        "id": 177,
         "file": "2026/12/d14-japan-route-3.webp",
         "mime": "image/webp",
         "title": "Cultural Japan",
@@ -2088,7 +2088,7 @@
         "extra_key": ""
     },
     {
-        "id": 2050,
+        "id": 178,
         "file": "2026/12/d14-india-map.webp",
         "mime": "image/webp",
         "title": "India map",
@@ -2100,7 +2100,7 @@
         "extra_key": ""
     },
     {
-        "id": 2051,
+        "id": 179,
         "file": "2026/12/d14-india-place-rishikesh.webp",
         "mime": "image/webp",
         "title": "Rishikesh",
@@ -2112,7 +2112,7 @@
         "extra_key": ""
     },
     {
-        "id": 2052,
+        "id": 180,
         "file": "2026/12/d14-india-place-tawang.webp",
         "mime": "image/webp",
         "title": "Tawang",
@@ -2124,7 +2124,7 @@
         "extra_key": ""
     },
     {
-        "id": 2053,
+        "id": 181,
         "file": "2026/12/d14-india-place-chennai.webp",
         "mime": "image/webp",
         "title": "Chennai",
@@ -2136,7 +2136,7 @@
         "extra_key": ""
     },
     {
-        "id": 2054,
+        "id": 182,
         "file": "2026/12/d14-india-place-arga.webp",
         "mime": "image/webp",
         "title": "Arga",
@@ -2148,7 +2148,7 @@
         "extra_key": ""
     },
     {
-        "id": 2055,
+        "id": 183,
         "file": "2026/12/d14-india-place-new-delhi.webp",
         "mime": "image/webp",
         "title": "New Delhi",
@@ -2160,7 +2160,7 @@
         "extra_key": ""
     },
     {
-        "id": 2056,
+        "id": 184,
         "file": "2026/12/d14-india-place-kolkata.webp",
         "mime": "image/webp",
         "title": "Kolkata",
@@ -2172,7 +2172,7 @@
         "extra_key": ""
     },
     {
-        "id": 2057,
+        "id": 185,
         "file": "2026/12/d14-india-place-jaipur.webp",
         "mime": "image/webp",
         "title": "Jaipur",
@@ -2184,7 +2184,7 @@
         "extra_key": ""
     },
     {
-        "id": 2058,
+        "id": 186,
         "file": "2026/12/d14-india-place-mumbai.webp",
         "mime": "image/webp",
         "title": "Mumbai",
@@ -2196,7 +2196,7 @@
         "extra_key": ""
     },
     {
-        "id": 2059,
+        "id": 187,
         "file": "2026/12/d14-india-route-1.webp",
         "mime": "image/webp",
         "title": "The Golden Triangle",
@@ -2208,7 +2208,7 @@
         "extra_key": ""
     },
     {
-        "id": 2060,
+        "id": 188,
         "file": "2026/12/d14-india-route-2.webp",
         "mime": "image/webp",
         "title": "Rajasthan in depth",
@@ -2220,7 +2220,7 @@
         "extra_key": ""
     },
     {
-        "id": 2061,
+        "id": 189,
         "file": "2026/12/d14-india-route-3.webp",
         "mime": "image/webp",
         "title": "The essence of Kerala",
@@ -2232,7 +2232,7 @@
         "extra_key": ""
     },
     {
-        "id": 2062,
+        "id": 190,
         "file": "2026/12/d14-sri-lanka-map.webp",
         "mime": "image/webp",
         "title": "Sri Lanka map",
@@ -2244,7 +2244,7 @@
         "extra_key": ""
     },
     {
-        "id": 2063,
+        "id": 191,
         "file": "2026/12/d14-sri-lanka-place-trincomalee.webp",
         "mime": "image/webp",
         "title": "Trincomalee",
@@ -2256,7 +2256,7 @@
         "extra_key": ""
     },
     {
-        "id": 2064,
+        "id": 192,
         "file": "2026/12/d14-sri-lanka-place-anuradhapura.webp",
         "mime": "image/webp",
         "title": "Anuradhapura",
@@ -2268,7 +2268,7 @@
         "extra_key": ""
     },
     {
-        "id": 2065,
+        "id": 193,
         "file": "2026/12/d14-sri-lanka-place-nuwara-eliya.webp",
         "mime": "image/webp",
         "title": "Nuwara Eliya",
@@ -2280,7 +2280,7 @@
         "extra_key": ""
     },
     {
-        "id": 2066,
+        "id": 194,
         "file": "2026/12/d14-sri-lanka-place-ella.webp",
         "mime": "image/webp",
         "title": "Ella",
@@ -2292,7 +2292,7 @@
         "extra_key": ""
     },
     {
-        "id": 2067,
+        "id": 195,
         "file": "2026/12/d14-sri-lanka-place-sigiriya.webp",
         "mime": "image/webp",
         "title": "Sigiriya",
@@ -2304,7 +2304,7 @@
         "extra_key": ""
     },
     {
-        "id": 2068,
+        "id": 196,
         "file": "2026/12/d14-sri-lanka-place-galle.webp",
         "mime": "image/webp",
         "title": "Galle",
@@ -2316,7 +2316,7 @@
         "extra_key": ""
     },
     {
-        "id": 2069,
+        "id": 197,
         "file": "2026/12/d14-sri-lanka-place-kandy.webp",
         "mime": "image/webp",
         "title": "Kandy",
@@ -2328,7 +2328,7 @@
         "extra_key": ""
     },
     {
-        "id": 2070,
+        "id": 198,
         "file": "2026/12/d14-sri-lanka-place-colombo.webp",
         "mime": "image/webp",
         "title": "Colombo",
@@ -2340,7 +2340,7 @@
         "extra_key": ""
     },
     {
-        "id": 2071,
+        "id": 199,
         "file": "2026/12/d14-sri-lanka-route-1.webp",
         "mime": "image/webp",
         "title": "Iconic Sri Lanka",
@@ -2352,7 +2352,7 @@
         "extra_key": ""
     },
     {
-        "id": 2072,
+        "id": 200,
         "file": "2026/12/d14-sri-lanka-route-2.webp",
         "mime": "image/webp",
         "title": "The hill country",
@@ -2364,7 +2364,7 @@
         "extra_key": ""
     },
     {
-        "id": 2073,
+        "id": 201,
         "file": "2026/12/d14-sri-lanka-route-3.webp",
         "mime": "image/webp",
         "title": "Ancient cities and wildlife",
@@ -2376,7 +2376,7 @@
         "extra_key": ""
     },
     {
-        "id": 2074,
+        "id": 202,
         "file": "2026/12/d14-nepal-map.webp",
         "mime": "image/webp",
         "title": "Nepal map",
@@ -2388,7 +2388,7 @@
         "extra_key": ""
     },
     {
-        "id": 2075,
+        "id": 203,
         "file": "2026/12/d14-nepal-place-lalitpur.webp",
         "mime": "image/webp",
         "title": "Lalitpur",
@@ -2400,7 +2400,7 @@
         "extra_key": ""
     },
     {
-        "id": 2076,
+        "id": 204,
         "file": "2026/12/d14-nepal-place-pokhara.webp",
         "mime": "image/webp",
         "title": "Pokhara",
@@ -2412,7 +2412,7 @@
         "extra_key": ""
     },
     {
-        "id": 2077,
+        "id": 205,
         "file": "2026/12/d14-nepal-place-bhaktapur.webp",
         "mime": "image/webp",
         "title": "Bhaktapur",
@@ -2424,7 +2424,7 @@
         "extra_key": ""
     },
     {
-        "id": 2078,
+        "id": 206,
         "file": "2026/12/d14-nepal-place-kathmandu.webp",
         "mime": "image/webp",
         "title": "Kathmandu",
@@ -2436,7 +2436,7 @@
         "extra_key": ""
     },
     {
-        "id": 2079,
+        "id": 207,
         "file": "2026/12/d14-nepal-place-hile.webp",
         "mime": "image/webp",
         "title": "Hile",
@@ -2448,7 +2448,7 @@
         "extra_key": ""
     },
     {
-        "id": 2080,
+        "id": 208,
         "file": "2026/12/d14-nepal-place-chitwan.webp",
         "mime": "image/webp",
         "title": "Chitwan",
@@ -2460,7 +2460,7 @@
         "extra_key": ""
     },
     {
-        "id": 2081,
+        "id": 209,
         "file": "2026/12/d14-nepal-place-koshi.webp",
         "mime": "image/webp",
         "title": "Koshi",
@@ -2472,7 +2472,7 @@
         "extra_key": ""
     },
     {
-        "id": 2082,
+        "id": 210,
         "file": "2026/12/d14-nepal-place-bandipur.webp",
         "mime": "image/webp",
         "title": "Bandipur",
@@ -2484,7 +2484,7 @@
         "extra_key": ""
     },
     {
-        "id": 2083,
+        "id": 211,
         "file": "2026/12/d14-nepal-route-1.webp",
         "mime": "image/webp",
         "title": "Best of Nepal",
@@ -2496,7 +2496,7 @@
         "extra_key": ""
     },
     {
-        "id": 2084,
+        "id": 212,
         "file": "2026/12/d14-nepal-route-2.webp",
         "mime": "image/webp",
         "title": "Annapurna Base Camp",
@@ -2508,7 +2508,7 @@
         "extra_key": ""
     },
     {
-        "id": 2085,
+        "id": 213,
         "file": "2026/12/d14-nepal-route-3.webp",
         "mime": "image/webp",
         "title": "Everest Base Camp",
@@ -2520,7 +2520,7 @@
         "extra_key": ""
     },
     {
-        "id": 2086,
+        "id": 214,
         "file": "2026/12/d14-singapore-map.webp",
         "mime": "image/webp",
         "title": "Singapore map",
@@ -2532,7 +2532,7 @@
         "extra_key": ""
     },
     {
-        "id": 2087,
+        "id": 215,
         "file": "2026/12/d14-singapore-place-sentosa-island.webp",
         "mime": "image/webp",
         "title": "Sentosa Island",
@@ -2544,7 +2544,7 @@
         "extra_key": ""
     },
     {
-        "id": 2088,
+        "id": 216,
         "file": "2026/12/d14-singapore-place-little-india.webp",
         "mime": "image/webp",
         "title": "Little India",
@@ -2556,7 +2556,7 @@
         "extra_key": ""
     },
     {
-        "id": 2089,
+        "id": 217,
         "file": "2026/12/d14-singapore-place-chinatown.webp",
         "mime": "image/webp",
         "title": "Chinatown",
@@ -2568,7 +2568,7 @@
         "extra_key": ""
     },
     {
-        "id": 2090,
+        "id": 218,
         "file": "2026/12/d14-singapore-place-singapore-city-center.webp",
         "mime": "image/webp",
         "title": "Singapore City Center",
@@ -2580,7 +2580,7 @@
         "extra_key": ""
     },
     {
-        "id": 2091,
+        "id": 219,
         "file": "2026/12/d14-south-korea-map.webp",
         "mime": "image/webp",
         "title": "South Korea map",
@@ -2592,7 +2592,7 @@
         "extra_key": ""
     },
     {
-        "id": 2092,
+        "id": 220,
         "file": "2026/12/d14-south-korea-place-incheon.webp",
         "mime": "image/webp",
         "title": "Incheon",
@@ -2604,7 +2604,7 @@
         "extra_key": ""
     },
     {
-        "id": 2093,
+        "id": 221,
         "file": "2026/12/d14-south-korea-place-jeju-island.webp",
         "mime": "image/webp",
         "title": "Jeju Island",
@@ -2616,7 +2616,7 @@
         "extra_key": ""
     },
     {
-        "id": 2094,
+        "id": 222,
         "file": "2026/12/d14-south-korea-place-busan.webp",
         "mime": "image/webp",
         "title": "Busan",
@@ -2628,7 +2628,7 @@
         "extra_key": ""
     },
     {
-        "id": 2095,
+        "id": 223,
         "file": "2026/12/d14-south-korea-place-seoul.webp",
         "mime": "image/webp",
         "title": "Seoul",
@@ -2640,7 +2640,7 @@
         "extra_key": ""
     },
     {
-        "id": 2096,
+        "id": 224,
         "file": "2026/12/d14-south-korea-route-1.webp",
         "mime": "image/webp",
         "title": "Korean heritage",
@@ -2652,7 +2652,7 @@
         "extra_key": ""
     },
     {
-        "id": 2097,
+        "id": 225,
         "file": "2026/12/d14-south-korea-route-2.webp",
         "mime": "image/webp",
         "title": "All of Korea",
@@ -2664,7 +2664,7 @@
         "extra_key": ""
     },
     {
-        "id": 2098,
+        "id": 226,
         "file": "2026/12/d14-south-korea-route-3.webp",
         "mime": "image/webp",
         "title": "Korea and Japan",
@@ -2676,7 +2676,7 @@
         "extra_key": ""
     },
     {
-        "id": 2099,
+        "id": 227,
         "file": "2026/12/d14-malaysia-map.webp",
         "mime": "image/webp",
         "title": "Malaysia map",
@@ -2688,7 +2688,7 @@
         "extra_key": ""
     },
     {
-        "id": 2100,
+        "id": 228,
         "file": "2026/12/d14-malaysia-place-penang.webp",
         "mime": "image/webp",
         "title": "Penang",
@@ -2700,7 +2700,7 @@
         "extra_key": ""
     },
     {
-        "id": 2101,
+        "id": 229,
         "file": "2026/12/d14-malaysia-place-malacca.webp",
         "mime": "image/webp",
         "title": "Malacca",
@@ -2712,7 +2712,7 @@
         "extra_key": ""
     },
     {
-        "id": 2102,
+        "id": 230,
         "file": "2026/12/d14-malaysia-place-sandakan.webp",
         "mime": "image/webp",
         "title": "Sandakan",
@@ -2724,7 +2724,7 @@
         "extra_key": ""
     },
     {
-        "id": 2103,
+        "id": 231,
         "file": "2026/12/d14-malaysia-place-kuala-lumpur.webp",
         "mime": "image/webp",
         "title": "Kuala Lumpur",
@@ -2736,7 +2736,7 @@
         "extra_key": ""
     },
     {
-        "id": 2104,
+        "id": 232,
         "file": "2026/12/d14-philippines-map.webp",
         "mime": "image/webp",
         "title": "Philippines map",
@@ -2748,7 +2748,7 @@
         "extra_key": ""
     },
     {
-        "id": 2105,
+        "id": 233,
         "file": "2026/12/d14-philippines-place-manila.webp",
         "mime": "image/webp",
         "title": "Manila",
@@ -2760,7 +2760,7 @@
         "extra_key": ""
     },
     {
-        "id": 2106,
+        "id": 234,
         "file": "2026/12/d14-philippines-place-cebu.webp",
         "mime": "image/webp",
         "title": "Cebu",
@@ -2772,7 +2772,7 @@
         "extra_key": ""
     },
     {
-        "id": 2107,
+        "id": 235,
         "file": "2026/12/d14-philippines-place-boracay.webp",
         "mime": "image/webp",
         "title": "Boracay",
@@ -2784,7 +2784,7 @@
         "extra_key": ""
     },
     {
-        "id": 2108,
+        "id": 236,
         "file": "2026/12/d14-philippines-place-palawan.webp",
         "mime": "image/webp",
         "title": "Palawan",
@@ -2796,7 +2796,7 @@
         "extra_key": ""
     },
     {
-        "id": 2109,
+        "id": 237,
         "file": "2026/12/d14-philippines-route-1.webp",
         "mime": "image/webp",
         "title": "Northern heritage",
@@ -2808,7 +2808,7 @@
         "extra_key": ""
     },
     {
-        "id": 2110,
+        "id": 238,
         "file": "2026/12/d14-philippines-route-2.webp",
         "mime": "image/webp",
         "title": "Island odyssey",
@@ -2820,7 +2820,7 @@
         "extra_key": ""
     },
     {
-        "id": 2111,
+        "id": 239,
         "file": "2026/12/d14-philippines-route-3.webp",
         "mime": "image/webp",
         "title": "Discover the Philippines",
@@ -2832,7 +2832,7 @@
         "extra_key": ""
     },
     {
-        "id": 2112,
+        "id": 240,
         "file": "2026/12/d14-myanmar-map.webp",
         "mime": "image/webp",
         "title": "Myanmar map",
@@ -2844,7 +2844,7 @@
         "extra_key": ""
     },
     {
-        "id": 2113,
+        "id": 241,
         "file": "2026/12/d14-myanmar-place-bagan.webp",
         "mime": "image/webp",
         "title": "Bagan",
@@ -2856,7 +2856,7 @@
         "extra_key": ""
     },
     {
-        "id": 2114,
+        "id": 242,
         "file": "2026/12/d14-myanmar-place-inle-lake.webp",
         "mime": "image/webp",
         "title": "Inle Lake",
@@ -2868,7 +2868,7 @@
         "extra_key": ""
     },
     {
-        "id": 2115,
+        "id": 243,
         "file": "2026/12/d14-myanmar-place-yangon.webp",
         "mime": "image/webp",
         "title": "Yangon",
@@ -2880,7 +2880,7 @@
         "extra_key": ""
     },
     {
-        "id": 2116,
+        "id": 244,
         "file": "2026/12/d14-myanmar-place-mandalay.webp",
         "mime": "image/webp",
         "title": "Mandalay",
@@ -2892,7 +2892,7 @@
         "extra_key": ""
     },
     {
-        "id": 2145,
+        "id": 245,
         "file": "2026/12/co-hien-do.webp",
         "mime": "image/webp",
         "title": "Hien Do",
@@ -2904,7 +2904,7 @@
         "extra_key": ""
     },
     {
-        "id": 2146,
+        "id": 246,
         "file": "2026/12/co-ha-trinh.webp",
         "mime": "image/webp",
         "title": "Ha Trinh",
@@ -2916,7 +2916,7 @@
         "extra_key": ""
     },
     {
-        "id": 2147,
+        "id": 247,
         "file": "2026/12/co-alex-nguyen.webp",
         "mime": "image/webp",
         "title": "Alex Nguyen",
@@ -2928,7 +2928,7 @@
         "extra_key": ""
     },
     {
-        "id": 2148,
+        "id": 248,
         "file": "2026/12/co-irina-hatcher.webp",
         "mime": "image/webp",
         "title": "Irina Hatcher",
@@ -2940,7 +2940,7 @@
         "extra_key": ""
     },
     {
-        "id": 2149,
+        "id": 249,
         "file": "2026/12/co-tong-cam.webp",
         "mime": "image/webp",
         "title": "Tong Cam",
@@ -2952,7 +2952,7 @@
         "extra_key": ""
     },
     {
-        "id": 2150,
+        "id": 250,
         "file": "2026/12/co-ellie-nguyen.webp",
         "mime": "image/webp",
         "title": "Éllie Nguyen",
@@ -2964,7 +2964,7 @@
         "extra_key": ""
     },
     {
-        "id": 2151,
+        "id": 251,
         "file": "2026/12/co-rosie-nguyen.webp",
         "mime": "image/webp",
         "title": "Rosie Nguyen",
@@ -2976,7 +2976,7 @@
         "extra_key": ""
     },
     {
-        "id": 2152,
+        "id": 252,
         "file": "2026/12/co-sorn-vireak.webp",
         "mime": "image/webp",
         "title": "Sorn Vireak",
@@ -2988,7 +2988,7 @@
         "extra_key": ""
     },
     {
-        "id": 2153,
+        "id": 253,
         "file": "2026/12/co-thavinh-manoroth.webp",
         "mime": "image/webp",
         "title": "Thavinh Manoroth",
@@ -3000,7 +3000,7 @@
         "extra_key": ""
     },
     {
-        "id": 2154,
+        "id": 254,
         "file": "2026/12/co-kasem-janngam-eak.webp",
         "mime": "image/webp",
         "title": "Kasem Janngam (Eak)",
@@ -3012,7 +3012,7 @@
         "extra_key": ""
     },
     {
-        "id": 2155,
+        "id": 255,
         "file": "2026/12/co-tessa-ta.webp",
         "mime": "image/webp",
         "title": "Tessa Ta",
@@ -3024,7 +3024,7 @@
         "extra_key": ""
     },
     {
-        "id": 2156,
+        "id": 256,
         "file": "2026/12/co-emilia-vu.webp",
         "mime": "image/webp",
         "title": "Emilia Vu",
@@ -3036,7 +3036,7 @@
         "extra_key": ""
     },
     {
-        "id": 2157,
+        "id": 257,
         "file": "2026/12/co-seb-pham.webp",
         "mime": "image/webp",
         "title": "Seb Pham",
@@ -3048,7 +3048,7 @@
         "extra_key": ""
     },
     {
-        "id": 2158,
+        "id": 258,
         "file": "2026/12/co-kathie-nguyen.webp",
         "mime": "image/webp",
         "title": "Kathie Nguyen",
@@ -3060,7 +3060,7 @@
         "extra_key": ""
     },
     {
-        "id": 2159,
+        "id": 259,
         "file": "2026/12/co-ashley-luu.webp",
         "mime": "image/webp",
         "title": "Ashley Luu",
@@ -3072,7 +3072,7 @@
         "extra_key": ""
     },
     {
-        "id": 2160,
+        "id": 260,
         "file": "2026/12/co-callista-tran.webp",
         "mime": "image/webp",
         "title": "Callista Tran",
@@ -3084,7 +3084,7 @@
         "extra_key": ""
     },
     {
-        "id": 2161,
+        "id": 261,
         "file": "2026/12/co-julie-chu.webp",
         "mime": "image/webp",
         "title": "Julie Chu",
@@ -3096,7 +3096,7 @@
         "extra_key": ""
     },
     {
-        "id": 2162,
+        "id": 262,
         "file": "2026/12/co-maia-nguyen.webp",
         "mime": "image/webp",
         "title": "Maia Nguyen",
@@ -3108,7 +3108,7 @@
         "extra_key": ""
     },
     {
-        "id": 2163,
+        "id": 263,
         "file": "2026/12/co-ethan-le.webp",
         "mime": "image/webp",
         "title": "Ethan Le",
@@ -3120,7 +3120,7 @@
         "extra_key": ""
     },
     {
-        "id": 2164,
+        "id": 264,
         "file": "2026/12/co-harley-nguyen.webp",
         "mime": "image/webp",
         "title": "Harley Nguyen",
@@ -3132,7 +3132,7 @@
         "extra_key": ""
     },
     {
-        "id": 2165,
+        "id": 265,
         "file": "2026/12/co-nerea-pham.webp",
         "mime": "image/webp",
         "title": "Nerea Pham",
@@ -3144,7 +3144,7 @@
         "extra_key": ""
     },
     {
-        "id": 2166,
+        "id": 266,
         "file": "2026/12/co-heilee-do.webp",
         "mime": "image/webp",
         "title": "Heilee Do",
@@ -3156,7 +3156,7 @@
         "extra_key": ""
     },
     {
-        "id": 2167,
+        "id": 267,
         "file": "2026/12/co-stephen-bui.webp",
         "mime": "image/webp",
         "title": "Stephen Bui",
@@ -3168,7 +3168,7 @@
         "extra_key": ""
     },
     {
-        "id": 2168,
+        "id": 268,
         "file": "2026/12/co-ivy-tran.webp",
         "mime": "image/webp",
         "title": "Ivy Tran",
@@ -3180,7 +3180,7 @@
         "extra_key": ""
     },
     {
-        "id": 2169,
+        "id": 269,
         "file": "2026/12/co-jennifer-bui.webp",
         "mime": "image/webp",
         "title": "Jennifer Bui",
@@ -3192,7 +3192,7 @@
         "extra_key": ""
     },
     {
-        "id": 2170,
+        "id": 270,
         "file": "2026/12/co-thang-tran.webp",
         "mime": "image/webp",
         "title": "Thang Tran",
@@ -3204,7 +3204,7 @@
         "extra_key": ""
     },
     {
-        "id": 2171,
+        "id": 271,
         "file": "2026/12/co-huyen-dang.webp",
         "mime": "image/webp",
         "title": "Huyen Dang",
@@ -3216,7 +3216,7 @@
         "extra_key": ""
     },
     {
-        "id": 2172,
+        "id": 272,
         "file": "2026/12/co-ori-hoang.webp",
         "mime": "image/webp",
         "title": "Ori Hoang",
@@ -3228,7 +3228,7 @@
         "extra_key": ""
     },
     {
-        "id": 2173,
+        "id": 273,
         "file": "2026/12/co-annie-hoang.webp",
         "mime": "image/webp",
         "title": "Annie Hoang",
@@ -3240,7 +3240,7 @@
         "extra_key": ""
     },
     {
-        "id": 2174,
+        "id": 274,
         "file": "2026/12/co-vi-do.webp",
         "mime": "image/webp",
         "title": "Vi Do",
@@ -3252,7 +3252,7 @@
         "extra_key": ""
     },
     {
-        "id": 2175,
+        "id": 275,
         "file": "2026/12/co-hien-dinh.webp",
         "mime": "image/webp",
         "title": "Hien Dinh",
@@ -3264,7 +3264,7 @@
         "extra_key": ""
     },
     {
-        "id": 2176,
+        "id": 276,
         "file": "2026/12/co-max-duong.webp",
         "mime": "image/webp",
         "title": "Max Duong",
@@ -3276,7 +3276,7 @@
         "extra_key": ""
     },
     {
-        "id": 2177,
+        "id": 277,
         "file": "2026/12/co-jasmine-nguyen.webp",
         "mime": "image/webp",
         "title": "Jasmine Nguyen",
@@ -3288,7 +3288,7 @@
         "extra_key": ""
     },
     {
-        "id": 2178,
+        "id": 278,
         "file": "2026/12/co-nghia-tran.webp",
         "mime": "image/webp",
         "title": "Nghia Tran",
@@ -3300,7 +3300,7 @@
         "extra_key": ""
     },
     {
-        "id": 2179,
+        "id": 279,
         "file": "2026/12/co-hieu-ha.webp",
         "mime": "image/webp",
         "title": "Hieu Ha",
@@ -3312,7 +3312,7 @@
         "extra_key": ""
     },
     {
-        "id": 2180,
+        "id": 280,
         "file": "2026/12/co-ploy.webp",
         "mime": "image/webp",
         "title": "Ploy",
@@ -3324,7 +3324,7 @@
         "extra_key": ""
     },
     {
-        "id": 2181,
+        "id": 281,
         "file": "2026/12/co-fern-nguyen.webp",
         "mime": "image/webp",
         "title": "Fern Nguyen",
@@ -3336,7 +3336,7 @@
         "extra_key": ""
     },
     {
-        "id": 2182,
+        "id": 282,
         "file": "2026/12/co-rachanoo-laowthanusorn-joon.webp",
         "mime": "image/webp",
         "title": "Rachanoo Laowthanusorn (Joon)",
@@ -3348,7 +3348,7 @@
         "extra_key": ""
     },
     {
-        "id": 2183,
+        "id": 283,
         "file": "2026/12/co-ngan-aria.webp",
         "mime": "image/webp",
         "title": "Ngan Aria",
@@ -3360,7 +3360,7 @@
         "extra_key": ""
     },
     {
-        "id": 2184,
+        "id": 284,
         "file": "2026/12/co-ngoc-mai.webp",
         "mime": "image/webp",
         "title": "Ngoc Mai",
@@ -3372,7 +3372,7 @@
         "extra_key": ""
     },
     {
-        "id": 2185,
+        "id": 285,
         "file": "2026/12/co-hoai-an.webp",
         "mime": "image/webp",
         "title": "Hoai An",
@@ -3384,7 +3384,7 @@
         "extra_key": ""
     },
     {
-        "id": 2186,
+        "id": 286,
         "file": "2026/12/co-nhat-pham.webp",
         "mime": "image/webp",
         "title": "Nhat Pham",
@@ -3396,7 +3396,7 @@
         "extra_key": ""
     },
     {
-        "id": 2187,
+        "id": 287,
         "file": "2026/12/co-chi-nguyen.webp",
         "mime": "image/webp",
         "title": "Chi Nguyen",
@@ -3408,7 +3408,7 @@
         "extra_key": ""
     },
     {
-        "id": 2188,
+        "id": 288,
         "file": "2026/12/co-thuy-hien.webp",
         "mime": "image/webp",
         "title": "Thuy Hien",
@@ -3420,7 +3420,7 @@
         "extra_key": ""
     },
     {
-        "id": 2189,
+        "id": 289,
         "file": "2026/12/co-hai-anh.webp",
         "mime": "image/webp",
         "title": "Hai Anh",
@@ -3432,7 +3432,7 @@
         "extra_key": ""
     },
     {
-        "id": 2190,
+        "id": 290,
         "file": "2026/12/co-minh-hien.webp",
         "mime": "image/webp",
         "title": "Minh Hien",
@@ -3444,7 +3444,7 @@
         "extra_key": ""
     },
     {
-        "id": 2191,
+        "id": 291,
         "file": "2026/12/co-aimee-bui.webp",
         "mime": "image/webp",
         "title": "Aimee Bui",
@@ -3456,7 +3456,7 @@
         "extra_key": ""
     },
     {
-        "id": 2192,
+        "id": 292,
         "file": "2026/12/co-ha-linh.webp",
         "mime": "image/webp",
         "title": "Ha Linh",
@@ -3468,7 +3468,7 @@
         "extra_key": ""
     },
     {
-        "id": 2193,
+        "id": 293,
         "file": "2026/12/co-kirsty-thomas.webp",
         "mime": "image/webp",
         "title": "Kirsty Thomas",
@@ -3480,7 +3480,7 @@
         "extra_key": ""
     },
     {
-        "id": 2194,
+        "id": 294,
         "file": "2026/12/co-mark-anderson.webp",
         "mime": "image/webp",
         "title": "Mark Anderson",
@@ -3492,7 +3492,7 @@
         "extra_key": ""
     },
     {
-        "id": 2195,
+        "id": 295,
         "file": "2026/12/co-kristen-moore.webp",
         "mime": "image/webp",
         "title": "Kristen Moore",
@@ -3504,7 +3504,7 @@
         "extra_key": ""
     },
     {
-        "id": 2196,
+        "id": 296,
         "file": "2026/12/co-the-whole-team-at-the-2024-year-end-party.webp",
         "mime": "image/webp",
         "title": "The whole team at the 2024 year-end party",
@@ -3516,7 +3516,7 @@
         "extra_key": ""
     },
     {
-        "id": 2197,
+        "id": 297,
         "file": "2026/12/co-team-celebration-in-the-hanoi-office.webp",
         "mime": "image/webp",
         "title": "Team celebration in the Hanoi office",
@@ -3528,7 +3528,7 @@
         "extra_key": ""
     },
     {
-        "id": 2198,
+        "id": 298,
         "file": "2026/12/co-the-team-in-traditional-ao-dai-outside-the-o.webp",
         "mime": "image/webp",
         "title": "The team in traditional ao dai outside the office",
@@ -3540,7 +3540,7 @@
         "extra_key": ""
     },
     {
-        "id": 2199,
+        "id": 299,
         "file": "2026/12/co-colleagues-celebrating-the-holidays-in-the-o.webp",
         "mime": "image/webp",
         "title": "Colleagues celebrating the holidays in the office",
@@ -3552,7 +3552,7 @@
         "extra_key": ""
     },
     {
-        "id": 2200,
+        "id": 300,
         "file": "2026/12/co-colleagues-on-a-tea-plantation-team-trip.webp",
         "mime": "image/webp",
         "title": "Colleagues on a tea plantation team trip",
@@ -3564,7 +3564,7 @@
         "extra_key": ""
     },
     {
-        "id": 2201,
+        "id": 301,
         "file": "2026/12/co-the-team-in-the-forest-on-a-company-outing.webp",
         "mime": "image/webp",
         "title": "The team in the forest on a company outing",
@@ -3576,7 +3576,7 @@
         "extra_key": ""
     },
     {
-        "id": 2202,
+        "id": 302,
         "file": "2026/12/co-the-team-together-on-a-company-trip.webp",
         "mime": "image/webp",
         "title": "The team together on a company trip",
@@ -3588,7 +3588,7 @@
         "extra_key": ""
     },
     {
-        "id": 2203,
+        "id": 303,
         "file": "2026/12/co-the-team-at-a-training-day.webp",
         "mime": "image/webp",
         "title": "The team at a training day",
@@ -3600,7 +3600,7 @@
         "extra_key": ""
     },
     {
-        "id": 2204,
+        "id": 304,
         "file": "2026/12/co-our-consultants-meeting-travel-partners-at-a.webp",
         "mime": "image/webp",
         "title": "Our consultants meeting travel partners at a trade show",
@@ -3612,7 +3612,7 @@
         "extra_key": ""
     },
     {
-        "id": 2211,
+        "id": 305,
         "file": "2026/12/co-cred-travelife-certified.webp",
         "mime": "image/webp",
         "title": "Travelife Certified",
@@ -3624,7 +3624,7 @@
         "extra_key": ""
     },
     {
-        "id": 2212,
+        "id": 306,
         "file": "2026/12/co-cred-proud-partner-of-ensemble.png",
         "mime": "image/png",
         "title": "Proud partner of Ensemble",
@@ -3636,7 +3636,7 @@
         "extra_key": ""
     },
     {
-        "id": 2213,
+        "id": 307,
         "file": "2026/12/co-cred-member-of-responsible-travel.webp",
         "mime": "image/webp",
         "title": "Member of Responsible Travel",
@@ -3648,7 +3648,7 @@
         "extra_key": ""
     },
     {
-        "id": 2214,
+        "id": 308,
         "file": "2026/12/co-cred-xo-private-partner.webp",
         "mime": "image/webp",
         "title": "XO Private partner",
@@ -3660,7 +3660,7 @@
         "extra_key": ""
     },
     {
-        "id": 2233,
+        "id": 309,
         "file": "2026/12/co-proj-ba-vi-eco-tour-1.webp",
         "mime": "image/webp",
         "title": "Ba Vi Eco Tour",
@@ -3672,7 +3672,7 @@
         "extra_key": ""
     },
     {
-        "id": 2234,
+        "id": 310,
         "file": "2026/12/co-proj-think-playground-1.webp",
         "mime": "image/webp",
         "title": "Think Playground",
@@ -3684,7 +3684,7 @@
         "extra_key": ""
     },
     {
-        "id": 2235,
+        "id": 311,
         "file": "2026/12/co-proj-action-for-a-green-halong-1.webp",
         "mime": "image/webp",
         "title": "Action for a Green Halong",
@@ -3696,7 +3696,7 @@
         "extra_key": ""
     },
     {
-        "id": 2236,
+        "id": 312,
         "file": "2026/12/co-proj-school-renovation-in-mai-chau-1.webp",
         "mime": "image/webp",
         "title": "School renovation in Mai Chau",
@@ -3708,7 +3708,7 @@
         "extra_key": ""
     },
     {
-        "id": 2237,
+        "id": 313,
         "file": "2026/12/co-proj-community-work-in-sapa-1.webp",
         "mime": "image/webp",
         "title": "Community work in Sapa",
@@ -3720,7 +3720,7 @@
         "extra_key": ""
     },
     {
-        "id": 2238,
+        "id": 314,
         "file": "2026/12/co-proj-community-work-in-mu-cang-chai-1.webp",
         "mime": "image/webp",
         "title": "Community work in Mu Cang Chai",
@@ -3732,7 +3732,7 @@
         "extra_key": ""
     },
     {
-        "id": 2239,
+        "id": 315,
         "file": "2026/12/ra-style-culture-and-history.webp",
         "mime": "image/webp",
         "title": "Travel Style: Culture and History",
@@ -3744,7 +3744,7 @@
         "extra_key": ""
     },
     {
-        "id": 2240,
+        "id": 316,
         "file": "2026/12/ra-style-adventure.webp",
         "mime": "image/webp",
         "title": "Travel Style: Adventure",
@@ -3756,7 +3756,7 @@
         "extra_key": ""
     },
     {
-        "id": 2241,
+        "id": 317,
         "file": "2026/12/ra-style-family.webp",
         "mime": "image/webp",
         "title": "Travel Style: Family",
@@ -3768,7 +3768,7 @@
         "extra_key": ""
     },
     {
-        "id": 2242,
+        "id": 318,
         "file": "2026/12/ra-style-culinary.webp",
         "mime": "image/webp",
         "title": "Travel Style: Culinary",
@@ -3780,7 +3780,7 @@
         "extra_key": ""
     },
     {
-        "id": 2243,
+        "id": 319,
         "file": "2026/12/ra-style-local-immersion.webp",
         "mime": "image/webp",
         "title": "Travel Style: Local Immersion",
@@ -3792,7 +3792,7 @@
         "extra_key": ""
     },
     {
-        "id": 2244,
+        "id": 320,
         "file": "2026/12/ra-style-slow-travel.webp",
         "mime": "image/webp",
         "title": "Travel Style: Slow Travel",
@@ -3804,7 +3804,7 @@
         "extra_key": ""
     },
     {
-        "id": 2245,
+        "id": 321,
         "file": "2026/12/ra-style-sustainable-tours.webp",
         "mime": "image/webp",
         "title": "Travel Style: Sustainable Tours",
@@ -3816,7 +3816,7 @@
         "extra_key": ""
     },
     {
-        "id": 2246,
+        "id": 322,
         "file": "2026/12/ra-style-beach.webp",
         "mime": "image/webp",
         "title": "Travel Style: Beach",
@@ -3828,7 +3828,7 @@
         "extra_key": ""
     },
     {
-        "id": 2247,
+        "id": 323,
         "file": "2026/12/ra-style-romantic.webp",
         "mime": "image/webp",
         "title": "Travel Style: Romantic",
@@ -3840,7 +3840,7 @@
         "extra_key": ""
     },
     {
-        "id": 2248,
+        "id": 324,
         "file": "2026/12/ra-style-wellness.webp",
         "mime": "image/webp",
         "title": "Travel Style: Wellness",
@@ -3852,7 +3852,7 @@
         "extra_key": ""
     },
     {
-        "id": 2249,
+        "id": 325,
         "file": "2026/12/ra-style-luxury.webp",
         "mime": "image/webp",
         "title": "Travel Style: Luxury",
@@ -3864,7 +3864,7 @@
         "extra_key": ""
     },
     {
-        "id": 2250,
+        "id": 326,
         "file": "2026/12/ra-style-mice.webp",
         "mime": "image/webp",
         "title": "Travel Style: MICE",
@@ -3876,7 +3876,7 @@
         "extra_key": ""
     },
     {
-        "id": 2251,
+        "id": 327,
         "file": "2026/12/ra-tour-212-hero.webp",
         "mime": "image/webp",
         "title": "Vietnam Signature Journey in 14 Days",
@@ -3888,7 +3888,7 @@
         "extra_key": ""
     },
     {
-        "id": 2252,
+        "id": 328,
         "file": "2026/12/ra-tour-212-day-1.webp",
         "mime": "image/webp",
         "title": "Hanoi Old Quarter &amp; Hoan Kiem",
@@ -3900,7 +3900,7 @@
         "extra_key": ""
     },
     {
-        "id": 2253,
+        "id": 329,
         "file": "2026/12/ra-tour-212-day-2.webp",
         "mime": "image/webp",
         "title": "Ninh Binh limestone karst valleys",
@@ -3912,7 +3912,7 @@
         "extra_key": ""
     },
     {
-        "id": 2254,
+        "id": 330,
         "file": "2026/12/ra-tour-212-day-3.webp",
         "mime": "image/webp",
         "title": "Hanoi egg coffee &amp; street food walk",
@@ -3924,7 +3924,7 @@
         "extra_key": ""
     },
     {
-        "id": 2255,
+        "id": 331,
         "file": "2026/12/ra-tour-212-day-4.webp",
         "mime": "image/webp",
         "title": "Mountain pass road to Sapa",
@@ -3936,7 +3936,7 @@
         "extra_key": ""
     },
     {
-        "id": 2256,
+        "id": 332,
         "file": "2026/12/ra-tour-212-day-5.webp",
         "mime": "image/webp",
         "title": "Sapa rice terraces trekking",
@@ -3948,7 +3948,7 @@
         "extra_key": ""
     },
     {
-        "id": 2257,
+        "id": 333,
         "file": "2026/12/ra-tour-212-day-6.webp",
         "mime": "image/webp",
         "title": "Ta Van &amp; Giang Ta Chai villages",
@@ -3960,7 +3960,7 @@
         "extra_key": ""
     },
     {
-        "id": 2258,
+        "id": 334,
         "file": "2026/12/ra-tour-212-day-7.webp",
         "mime": "image/webp",
         "title": "Overnight cruise on Halong Bay",
@@ -3972,7 +3972,7 @@
         "extra_key": ""
     },
     {
-        "id": 2259,
+        "id": 335,
         "file": "2026/12/ra-tour-212-day-8.webp",
         "mime": "image/webp",
         "title": "Lantern streets of Hoi An",
@@ -3984,7 +3984,7 @@
         "extra_key": ""
     },
     {
-        "id": 2260,
+        "id": 336,
         "file": "2026/12/ra-tour-212-day-9.webp",
         "mime": "image/webp",
         "title": "Hoi An basket boat eco tour",
@@ -3996,7 +3996,7 @@
         "extra_key": ""
     },
     {
-        "id": 2261,
+        "id": 337,
         "file": "2026/12/service-tailor-made-fit-hero-scaled.webp",
         "mime": "image/webp",
         "title": "Tailor-Made FIT Travel — Rice Terraces",
@@ -4008,7 +4008,7 @@
         "extra_key": "fit"
     },
     {
-        "id": 2262,
+        "id": 338,
         "file": "2026/12/service-private-group-hero.webp",
         "mime": "image/webp",
         "title": "Private Group Travel — Scenic Mountain Vista",
@@ -4020,7 +4020,7 @@
         "extra_key": "group"
     },
     {
-        "id": 2263,
+        "id": 339,
         "file": "2026/12/service-educational-school-hero.webp",
         "mime": "image/webp",
         "title": "Educational &amp; School Trips — Heritage Pavilion",
@@ -4032,7 +4032,7 @@
         "extra_key": "edu"
     },
     {
-        "id": 2264,
+        "id": 340,
         "file": "2026/12/service-concierge-support-hero.webp",
         "mime": "image/webp",
         "title": "Concierge &amp; On-the-Ground Support — Boutique Lobby",
@@ -4042,5 +4042,3437 @@
         "height": 1200,
         "bytes": 194170,
         "extra_key": "concierge"
+    },
+    {
+        "id": 1686,
+        "file": "2026/12/th13-day-01-bangkok-arrival.jpg",
+        "mime": "image/jpeg",
+        "title": "Welcome to Thailand – Bangkok arrival",
+        "excerpt": "",
+        "alt": "Welcome to Thailand – Bangkok arrival",
+        "width": 1000,
+        "height": 547,
+        "bytes": 137262,
+        "extra_key": ""
+    },
+    {
+        "id": 1687,
+        "file": "2026/12/th13-day-02-bangkok-heritage.jpg",
+        "mime": "image/jpeg",
+        "title": "Explore the cultural heritage of Bangkok",
+        "excerpt": "",
+        "alt": "Explore the cultural heritage of Bangkok",
+        "width": 1000,
+        "height": 547,
+        "bytes": 162915,
+        "extra_key": ""
+    },
+    {
+        "id": 1688,
+        "file": "2026/12/th13-day-03-railway-floating-market.jpg",
+        "mime": "image/jpeg",
+        "title": "Maeklong railway market and Damnoen Saduak floating market",
+        "excerpt": "",
+        "alt": "Maeklong railway market and Damnoen Saduak floating market",
+        "width": 1000,
+        "height": 547,
+        "bytes": 110734,
+        "extra_key": ""
+    },
+    {
+        "id": 1689,
+        "file": "2026/12/th13-day-04-ayutthaya.jpg",
+        "mime": "image/jpeg",
+        "title": "Ancient Siam capital of Ayutthaya",
+        "excerpt": "",
+        "alt": "Ancient Siam capital of Ayutthaya",
+        "width": 1000,
+        "height": 547,
+        "bytes": 192150,
+        "extra_key": ""
+    },
+    {
+        "id": 1690,
+        "file": "2026/12/th13-day-05-chiang-mai-mae-ping.jpg",
+        "mime": "image/jpeg",
+        "title": "Chiang Mai and boat trip along the Mae Ping River",
+        "excerpt": "",
+        "alt": "Chiang Mai and boat trip along the Mae Ping River",
+        "width": 1000,
+        "height": 547,
+        "bytes": 154285,
+        "extra_key": ""
+    },
+    {
+        "id": 1691,
+        "file": "2026/12/th13-day-06-elephant-sanctuary.jpg",
+        "mime": "image/jpeg",
+        "title": "Ethical Elephant Jungle Sanctuary in Chiang Mai",
+        "excerpt": "",
+        "alt": "Ethical Elephant Jungle Sanctuary in Chiang Mai",
+        "width": 1000,
+        "height": 547,
+        "bytes": 110169,
+        "extra_key": ""
+    },
+    {
+        "id": 1692,
+        "file": "2026/12/th13-day-07-chiang-mai-temples.jpg",
+        "mime": "image/jpeg",
+        "title": "Traditional spiritual life and temples of Chiang Mai",
+        "excerpt": "",
+        "alt": "Traditional spiritual life and temples of Chiang Mai",
+        "width": 1000,
+        "height": 547,
+        "bytes": 142954,
+        "extra_key": ""
+    },
+    {
+        "id": 1693,
+        "file": "2026/12/th13-day-08-mae-kampong.jpg",
+        "mime": "image/jpeg",
+        "title": "Thai countryside life at Mae Kampong village",
+        "excerpt": "",
+        "alt": "Thai countryside life at Mae Kampong village",
+        "width": 1000,
+        "height": 547,
+        "bytes": 90738,
+        "extra_key": ""
+    },
+    {
+        "id": 1694,
+        "file": "2026/12/th13-day-09-phuket-arrival.jpg",
+        "mime": "image/jpeg",
+        "title": "Flight from Chiang Mai to Phuket coast",
+        "excerpt": "",
+        "alt": "Flight from Chiang Mai to Phuket coast",
+        "width": 1000,
+        "height": 547,
+        "bytes": 147629,
+        "extra_key": ""
+    },
+    {
+        "id": 1695,
+        "file": "2026/12/th13-day-10-phuket-explore.jpg",
+        "mime": "image/jpeg",
+        "title": "Off-the-beaten-path Phuket exploration",
+        "excerpt": "",
+        "alt": "Off-the-beaten-path Phuket exploration",
+        "width": 1000,
+        "height": 547,
+        "bytes": 108643,
+        "extra_key": ""
+    },
+    {
+        "id": 1696,
+        "file": "2026/12/th13-day-11-phuket-beach.jpg",
+        "mime": "image/jpeg",
+        "title": "Relaxing beach day in Phuket",
+        "excerpt": "",
+        "alt": "Relaxing beach day in Phuket",
+        "width": 1000,
+        "height": 547,
+        "bytes": 75098,
+        "extra_key": ""
+    },
+    {
+        "id": 1697,
+        "file": "2026/12/th13-day-12-phuket-island.jpg",
+        "mime": "image/jpeg",
+        "title": "Tropical island waters of Phuket",
+        "excerpt": "",
+        "alt": "Tropical island waters of Phuket",
+        "width": 1000,
+        "height": 547,
+        "bytes": 67613,
+        "extra_key": ""
+    },
+    {
+        "id": 1705,
+        "file": "2026/12/news-31.jpg",
+        "mime": "image/jpeg",
+        "title": "Travel To Make The World A Better Place",
+        "excerpt": "",
+        "alt": "Travel To Make The World A Better Place",
+        "width": 300,
+        "height": 300,
+        "bytes": 45670,
+        "extra_key": ""
+    },
+    {
+        "id": 1706,
+        "file": "2026/12/news-52.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam's tourism industry shines at World Travel Awards 2023",
+        "excerpt": "",
+        "alt": "Vietnam's tourism industry shines at World Travel Awards 2023",
+        "width": 300,
+        "height": 300,
+        "bytes": 53927,
+        "extra_key": ""
+    },
+    {
+        "id": 1707,
+        "file": "2026/12/news-54.jpg",
+        "mime": "image/jpeg",
+        "title": "Laos to Launch Visit Laos Year 2024: Get Ready for an Adventure of a Lifetime!",
+        "excerpt": "",
+        "alt": "Laos to Launch Visit Laos Year 2024: Get Ready for an Adventure of a Lifetime!",
+        "width": 300,
+        "height": 300,
+        "bytes": 37015,
+        "extra_key": ""
+    },
+    {
+        "id": 1708,
+        "file": "2026/12/news-55.jpg",
+        "mime": "image/jpeg",
+        "title": "Si Thep - Thailand's Ancient Ruined Town Now a UNESCO World Heritage Gem",
+        "excerpt": "",
+        "alt": "Si Thep - Thailand's Ancient Ruined Town Now a UNESCO World Heritage Gem",
+        "width": 300,
+        "height": 300,
+        "bytes": 46087,
+        "extra_key": ""
+    },
+    {
+        "id": 1709,
+        "file": "2026/12/news-56.jpg",
+        "mime": "image/jpeg",
+        "title": "Angkor Enterprise Announces New Policy to Encourage Ticket Sales",
+        "excerpt": "",
+        "alt": "Angkor Enterprise Announces New Policy to Encourage Ticket Sales",
+        "width": 300,
+        "height": 300,
+        "bytes": 48306,
+        "extra_key": ""
+    },
+    {
+        "id": 1710,
+        "file": "2026/12/news-57.jpg",
+        "mime": "image/jpeg",
+        "title": "Siem Reap Angkor International Airport to Open on October 16, 2023",
+        "excerpt": "",
+        "alt": "Siem Reap Angkor International Airport to Open on October 16, 2023",
+        "width": 300,
+        "height": 300,
+        "bytes": 32206,
+        "extra_key": ""
+    },
+    {
+        "id": 1711,
+        "file": "2026/12/news-58.jpg",
+        "mime": "image/jpeg",
+        "title": "Giant Buddha Statue to Rise on Cambodia's Bokor Mountain",
+        "excerpt": "",
+        "alt": "Giant Buddha Statue to Rise on Cambodia's Bokor Mountain",
+        "width": 300,
+        "height": 300,
+        "bytes": 24395,
+        "extra_key": ""
+    },
+    {
+        "id": 1712,
+        "file": "2026/12/news-59.jpg",
+        "mime": "image/jpeg",
+        "title": "Wat Bo Village, Siem Reap Ranked Third Coolest Neighborhood in the World",
+        "excerpt": "",
+        "alt": "Wat Bo Village, Siem Reap Ranked Third Coolest Neighborhood in the World",
+        "width": 300,
+        "height": 300,
+        "bytes": 58175,
+        "extra_key": ""
+    },
+    {
+        "id": 1713,
+        "file": "2026/12/news-60.jpg",
+        "mime": "image/jpeg",
+        "title": "Thailand extends visa-free entry to Indian and Taiwanese tourists to boost tourism",
+        "excerpt": "",
+        "alt": "Thailand extends visa-free entry to Indian and Taiwanese tourists to boost tourism",
+        "width": 300,
+        "height": 300,
+        "bytes": 36352,
+        "extra_key": ""
+    },
+    {
+        "id": 1714,
+        "file": "2026/12/news-61.jpg",
+        "mime": "image/jpeg",
+        "title": "Laos listed among the breathtaking travel destinations for 2023 by National Geographic",
+        "excerpt": "",
+        "alt": "Laos listed among the breathtaking travel destinations for 2023 by National Geographic",
+        "width": 300,
+        "height": 300,
+        "bytes": 35814,
+        "extra_key": ""
+    },
+    {
+        "id": 1715,
+        "file": "2026/12/news-63.jpg",
+        "mime": "image/jpeg",
+        "title": "Bali charge Foreign Tourists $10 Tax for Waste Management and Cultural Preservation",
+        "excerpt": "",
+        "alt": "Bali charge Foreign Tourists $10 Tax for Waste Management and Cultural Preservation",
+        "width": 300,
+        "height": 300,
+        "bytes": 59986,
+        "extra_key": ""
+    },
+    {
+        "id": 1716,
+        "file": "2026/12/news-64.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietjet Launches 5 New Routes to Connect Vietnam with Major Cities in Asia-Pacific",
+        "excerpt": "",
+        "alt": "Vietjet Launches 5 New Routes to Connect Vietnam with Major Cities in Asia-Pacific",
+        "width": 300,
+        "height": 300,
+        "bytes": 26600,
+        "extra_key": ""
+    },
+    {
+        "id": 1717,
+        "file": "2026/12/news-65.jpg",
+        "mime": "image/jpeg",
+        "title": "Capella Hotel Group Makes Debut in Vietnam with Grand Opening of Capella Hanoi",
+        "excerpt": "",
+        "alt": "Capella Hotel Group Makes Debut in Vietnam with Grand Opening of Capella Hanoi",
+        "width": 300,
+        "height": 300,
+        "bytes": 44321,
+        "extra_key": ""
+    },
+    {
+        "id": 1718,
+        "file": "2026/12/news-66.jpg",
+        "mime": "image/jpeg",
+        "title": "Hanoi's Temple of Literature Official Night Tour",
+        "excerpt": "",
+        "alt": "Hanoi's Temple of Literature Official Night Tour",
+        "width": 300,
+        "height": 300,
+        "bytes": 51346,
+        "extra_key": ""
+    },
+    {
+        "id": 1719,
+        "file": "2026/12/news-67.jpg",
+        "mime": "image/jpeg",
+        "title": "Cambodia's Water Festival Returns After Three-Year Hiatus",
+        "excerpt": "",
+        "alt": "Cambodia's Water Festival Returns After Three-Year Hiatus",
+        "width": 300,
+        "height": 300,
+        "bytes": 49195,
+        "extra_key": ""
+    },
+    {
+        "id": 1720,
+        "file": "2026/12/news-68.jpg",
+        "mime": "image/jpeg",
+        "title": "Hanoi - World's best golf city destination in 2023 by World Golf Awards",
+        "excerpt": "",
+        "alt": "Hanoi - World's best golf city destination in 2023 by World Golf Awards",
+        "width": 300,
+        "height": 300,
+        "bytes": 31436,
+        "extra_key": ""
+    },
+    {
+        "id": 1721,
+        "file": "2026/12/news-69.jpg",
+        "mime": "image/jpeg",
+        "title": "Nvidia CEO Explores Vietnamese Culture and Street Food Delights in Hanoi",
+        "excerpt": "",
+        "alt": "Nvidia CEO Explores Vietnamese Culture and Street Food Delights in Hanoi",
+        "width": 300,
+        "height": 300,
+        "bytes": 64142,
+        "extra_key": ""
+    },
+    {
+        "id": 1722,
+        "file": "2026/12/news-70.jpg",
+        "mime": "image/jpeg",
+        "title": "Hanoi named World's Leading City Break Destination 2023",
+        "excerpt": "",
+        "alt": "Hanoi named World's Leading City Break Destination 2023",
+        "width": 300,
+        "height": 300,
+        "bytes": 43870,
+        "extra_key": ""
+    },
+    {
+        "id": 1723,
+        "file": "2026/12/news-72.jpg",
+        "mime": "image/jpeg",
+        "title": "ANA to begin restoring Ta Prohm southern gate",
+        "excerpt": "",
+        "alt": "ANA to begin restoring Ta Prohm southern gate",
+        "width": 300,
+        "height": 300,
+        "bytes": 51908,
+        "extra_key": ""
+    },
+    {
+        "id": 1724,
+        "file": "2026/12/news-73.jpg",
+        "mime": "image/jpeg",
+        "title": "Thailand has 8 more airlines in 2024",
+        "excerpt": "",
+        "alt": "Thailand has 8 more airlines in 2024",
+        "width": 300,
+        "height": 300,
+        "bytes": 51784,
+        "extra_key": ""
+    },
+    {
+        "id": 1725,
+        "file": "2026/12/news-74.jpg",
+        "mime": "image/jpeg",
+        "title": "Hanoi tops the list of 'World's most delicious food destinations'",
+        "excerpt": "",
+        "alt": "Hanoi tops the list of 'World's most delicious food destinations'",
+        "width": 300,
+        "height": 300,
+        "bytes": 51656,
+        "extra_key": ""
+    },
+    {
+        "id": 1726,
+        "file": "2026/12/news-75.jpg",
+        "mime": "image/jpeg",
+        "title": "Realistic Asia 2023 Sustainable Report",
+        "excerpt": "",
+        "alt": "Realistic Asia 2023 Sustainable Report",
+        "width": 300,
+        "height": 300,
+        "bytes": 56491,
+        "extra_key": ""
+    },
+    {
+        "id": 1727,
+        "file": "2026/12/news-78.jpg",
+        "mime": "image/jpeg",
+        "title": "Animal welfare policy",
+        "excerpt": "",
+        "alt": "Animal welfare policy",
+        "width": 300,
+        "height": 300,
+        "bytes": 53842,
+        "extra_key": ""
+    },
+    {
+        "id": 1728,
+        "file": "2026/12/news-80.jpg",
+        "mime": "image/jpeg",
+        "title": "Thang Long Imperial Citadel and Duong Lam Ancient Village won the 2024 ASEAN Tourism Award",
+        "excerpt": "",
+        "alt": "Thang Long Imperial Citadel and Duong Lam Ancient Village won the 2024 ASEAN Tourism Award",
+        "width": 300,
+        "height": 300,
+        "bytes": 55864,
+        "extra_key": ""
+    },
+    {
+        "id": 1729,
+        "file": "2026/12/news-81.jpg",
+        "mime": "image/jpeg",
+        "title": "\"Awakening\" the tourism potential of West Lake",
+        "excerpt": "",
+        "alt": "\"Awakening\" the tourism potential of West Lake",
+        "width": 300,
+        "height": 300,
+        "bytes": 41631,
+        "extra_key": ""
+    },
+    {
+        "id": 1730,
+        "file": "2026/12/news-82.jpg",
+        "mime": "image/jpeg",
+        "title": "Laos's Hin Namno National Park Moves Closer to World Heritage Status",
+        "excerpt": "",
+        "alt": "Laos's Hin Namno National Park Moves Closer to World Heritage Status",
+        "width": 300,
+        "height": 300,
+        "bytes": 45255,
+        "extra_key": ""
+    },
+    {
+        "id": 1731,
+        "file": "2026/12/news-85.jpg",
+        "mime": "image/jpeg",
+        "title": "Discovered 22 new caves in Quang Binh",
+        "excerpt": "",
+        "alt": "Discovered 22 new caves in Quang Binh",
+        "width": 300,
+        "height": 300,
+        "bytes": 40679,
+        "extra_key": ""
+    },
+    {
+        "id": 1732,
+        "file": "2026/12/news-86.jpg",
+        "mime": "image/jpeg",
+        "title": "Realistic Asia Achieves Travelife Partnership: A Milestone for Sustainable Travel",
+        "excerpt": "",
+        "alt": "Realistic Asia Achieves Travelife Partnership: A Milestone for Sustainable Travel",
+        "width": 300,
+        "height": 300,
+        "bytes": 53458,
+        "extra_key": ""
+    },
+    {
+        "id": 1733,
+        "file": "2026/12/news-87.jpg",
+        "mime": "image/jpeg",
+        "title": "Realistic Asia Partners with FoodTripGo to Elevate Your Culinary Travel Experiences in Asia!",
+        "excerpt": "",
+        "alt": "Realistic Asia Partners with FoodTripGo to Elevate Your Culinary Travel Experiences in Asia!",
+        "width": 300,
+        "height": 300,
+        "bytes": 65335,
+        "extra_key": ""
+    },
+    {
+        "id": 1734,
+        "file": "2026/12/news-89.jpg",
+        "mime": "image/jpeg",
+        "title": "The Realistic Asia Scholarship Program: Providing Opportunities for Ba Vi Students",
+        "excerpt": "",
+        "alt": "The Realistic Asia Scholarship Program: Providing Opportunities for Ba Vi Students",
+        "width": 300,
+        "height": 300,
+        "bytes": 50799,
+        "extra_key": ""
+    },
+    {
+        "id": 1735,
+        "file": "2026/12/news-95.jpg",
+        "mime": "image/jpeg",
+        "title": "Realistic Asia Has a New Home!",
+        "excerpt": "",
+        "alt": "Realistic Asia Has a New Home!",
+        "width": 300,
+        "height": 300,
+        "bytes": 45262,
+        "extra_key": ""
+    },
+    {
+        "id": 1736,
+        "file": "2026/12/news-96.jpg",
+        "mime": "image/jpeg",
+        "title": "Tran Phu Street in Hoi An Among the Most Beautiful Streets in the World",
+        "excerpt": "",
+        "alt": "Tran Phu Street in Hoi An Among the Most Beautiful Streets in the World",
+        "width": 300,
+        "height": 300,
+        "bytes": 67899,
+        "extra_key": ""
+    },
+    {
+        "id": 1737,
+        "file": "2026/12/news-97.jpg",
+        "mime": "image/jpeg",
+        "title": "Ho Chi Minh City: One of “The world’s 20 best cities for food”",
+        "excerpt": "",
+        "alt": "Ho Chi Minh City: One of “The world’s 20 best cities for food”",
+        "width": 300,
+        "height": 300,
+        "bytes": 55215,
+        "extra_key": ""
+    },
+    {
+        "id": 1738,
+        "file": "2026/12/news-99.jpg",
+        "mime": "image/jpeg",
+        "title": "Building a Brighter Future: Realistic Asia's Charity Project in Thai Nguyen",
+        "excerpt": "",
+        "alt": "Building a Brighter Future: Realistic Asia's Charity Project in Thai Nguyen",
+        "width": 300,
+        "height": 300,
+        "bytes": 199307,
+        "extra_key": ""
+    },
+    {
+        "id": 1739,
+        "file": "2026/12/news-100.jpg",
+        "mime": "image/jpeg",
+        "title": "Thailand Extends Tourist Visas to 60 Days - Stay Longer and Explore More!",
+        "excerpt": "",
+        "alt": "Thailand Extends Tourist Visas to 60 Days - Stay Longer and Explore More!",
+        "width": 300,
+        "height": 300,
+        "bytes": 128806,
+        "extra_key": ""
+    },
+    {
+        "id": 1740,
+        "file": "2026/12/news-106.jpg",
+        "mime": "image/jpeg",
+        "title": "Realistic Asia Joins \"Hoi Sinh\" Charity Art Program to Support Typhoon Recovery Efforts",
+        "excerpt": "",
+        "alt": "Realistic Asia Joins \"Hoi Sinh\" Charity Art Program to Support Typhoon Recovery Efforts",
+        "width": 300,
+        "height": 300,
+        "bytes": 57494,
+        "extra_key": ""
+    },
+    {
+        "id": 1741,
+        "file": "2026/12/news-108.jpg",
+        "mime": "image/jpeg",
+        "title": "Realistic Asia at Fitven 2024 - the most important tourism event in Venezuela",
+        "excerpt": "",
+        "alt": "Realistic Asia at Fitven 2024 - the most important tourism event in Venezuela",
+        "width": 300,
+        "height": 300,
+        "bytes": 41595,
+        "extra_key": ""
+    },
+    {
+        "id": 1742,
+        "file": "2026/12/news-112.jpg",
+        "mime": "image/jpeg",
+        "title": "A Journey of Sustainability: Realistic Asia’s Halong Bay Adventure",
+        "excerpt": "",
+        "alt": "A Journey of Sustainability: Realistic Asia’s Halong Bay Adventure",
+        "width": 300,
+        "height": 300,
+        "bytes": 48690,
+        "extra_key": ""
+    },
+    {
+        "id": 1743,
+        "file": "2026/12/news-114.jpg",
+        "mime": "image/jpeg",
+        "title": "One Team, Green Team: Realistic Asia’s Road Project in Sapa",
+        "excerpt": "",
+        "alt": "One Team, Green Team: Realistic Asia’s Road Project in Sapa",
+        "width": 300,
+        "height": 300,
+        "bytes": 65684,
+        "extra_key": ""
+    },
+    {
+        "id": 1744,
+        "file": "2026/12/news-115.jpg",
+        "mime": "image/jpeg",
+        "title": "China Expands Visa-Free Transit Policy to Boost International Travel and Economic Growth",
+        "excerpt": "",
+        "alt": "China Expands Visa-Free Transit Policy to Boost International Travel and Economic Growth",
+        "width": 300,
+        "height": 300,
+        "bytes": 41810,
+        "extra_key": ""
+    },
+    {
+        "id": 1745,
+        "file": "2026/12/news-116.jpg",
+        "mime": "image/jpeg",
+        "title": "Realistic Asia Brings Warmth to Patients at K Hospital",
+        "excerpt": "",
+        "alt": "Realistic Asia Brings Warmth to Patients at K Hospital",
+        "width": 300,
+        "height": 300,
+        "bytes": 45470,
+        "extra_key": ""
+    },
+    {
+        "id": 1746,
+        "file": "2026/12/news-117.jpg",
+        "mime": "image/jpeg",
+        "title": "Spreading Love at Ngoc Hoi Kidney Patients' Community",
+        "excerpt": "",
+        "alt": "Spreading Love at Ngoc Hoi Kidney Patients' Community",
+        "width": 300,
+        "height": 300,
+        "bytes": 43602,
+        "extra_key": ""
+    },
+    {
+        "id": 1747,
+        "file": "2026/12/news-118.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietjet, one of the best cost effective airlines in the world",
+        "excerpt": "",
+        "alt": "Vietjet, one of the best cost effective airlines in the world",
+        "width": 300,
+        "height": 300,
+        "bytes": 23130,
+        "extra_key": ""
+    },
+    {
+        "id": 1748,
+        "file": "2026/12/news-123.jpg",
+        "mime": "image/jpeg",
+        "title": "New Experience ever for your Top Luxury: Heritage Wheels and Cocktail Crafting in HCMC",
+        "excerpt": "",
+        "alt": "New Experience ever for your Top Luxury: Heritage Wheels and Cocktail Crafting in HCMC",
+        "width": 300,
+        "height": 300,
+        "bytes": 46130,
+        "extra_key": ""
+    },
+    {
+        "id": 1749,
+        "file": "2026/12/news-124.jpg",
+        "mime": "image/jpeg",
+        "title": "Searches for Vietnam hotels during Tet up 139%",
+        "excerpt": "",
+        "alt": "Searches for Vietnam hotels during Tet up 139%",
+        "width": 300,
+        "height": 300,
+        "bytes": 54314,
+        "extra_key": ""
+    },
+    {
+        "id": 1750,
+        "file": "2026/12/news-127.jpg",
+        "mime": "image/jpeg",
+        "title": "Sustainable Support for Education: Realistic Asia's Charitable Mission in Bắc Kạn",
+        "excerpt": "",
+        "alt": "Sustainable Support for Education: Realistic Asia's Charitable Mission in Bắc Kạn",
+        "width": 300,
+        "height": 300,
+        "bytes": 51967,
+        "extra_key": ""
+    },
+    {
+        "id": 1751,
+        "file": "2026/12/news-128.jpg",
+        "mime": "image/jpeg",
+        "title": "Realistic Asia 2024 Sustainability Report",
+        "excerpt": "",
+        "alt": "Realistic Asia 2024 Sustainability Report",
+        "width": 300,
+        "height": 300,
+        "bytes": 48406,
+        "extra_key": ""
+    },
+    {
+        "id": 1752,
+        "file": "2026/12/news-134.jpg",
+        "mime": "image/jpeg",
+        "title": "Realistic Asia Spreads Love and Support to Patients at K Hospital",
+        "excerpt": "",
+        "alt": "Realistic Asia Spreads Love and Support to Patients at K Hospital",
+        "width": 300,
+        "height": 300,
+        "bytes": 39386,
+        "extra_key": ""
+    },
+    {
+        "id": 1753,
+        "file": "2026/12/news-135.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam Grants Visa Exemption to Citizens of 12 Countries",
+        "excerpt": "",
+        "alt": "Vietnam Grants Visa Exemption to Citizens of 12 Countries",
+        "width": 300,
+        "height": 300,
+        "bytes": 42623,
+        "extra_key": ""
+    },
+    {
+        "id": 1754,
+        "file": "2026/12/news-137.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam Pho Festival 2025 will be held in Hanoi from April 18 to 20",
+        "excerpt": "",
+        "alt": "Vietnam Pho Festival 2025 will be held in Hanoi from April 18 to 20",
+        "width": 300,
+        "height": 300,
+        "bytes": 49841,
+        "extra_key": ""
+    },
+    {
+        "id": 1755,
+        "file": "2026/12/news-138.jpg",
+        "mime": "image/jpeg",
+        "title": "Together, We Stand With Myanmar",
+        "excerpt": "",
+        "alt": "Together, We Stand With Myanmar",
+        "width": 300,
+        "height": 300,
+        "bytes": 46599,
+        "extra_key": ""
+    },
+    {
+        "id": 1756,
+        "file": "2026/12/news-139.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam Prepares for Grand Celebrations Marking Reunification",
+        "excerpt": "",
+        "alt": "Vietnam Prepares for Grand Celebrations Marking Reunification",
+        "width": 300,
+        "height": 300,
+        "bytes": 49620,
+        "extra_key": ""
+    },
+    {
+        "id": 1757,
+        "file": "2026/12/news-146.jpg",
+        "mime": "image/jpeg",
+        "title": "Thailand Clarifies New Digital Arrival Card For Foreign Visitors",
+        "excerpt": "",
+        "alt": "Thailand Clarifies New Digital Arrival Card For Foreign Visitors",
+        "width": 300,
+        "height": 300,
+        "bytes": 50065,
+        "extra_key": ""
+    },
+    {
+        "id": 1758,
+        "file": "2026/12/news-161.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam Reshapes Map: Merging into 34 Provinces &amp; Cities",
+        "excerpt": "",
+        "alt": "Vietnam Reshapes Map: Merging into 34 Provinces & Cities",
+        "width": 300,
+        "height": 300,
+        "bytes": 17777,
+        "extra_key": ""
+    },
+    {
+        "id": 1759,
+        "file": "2026/12/news-164.jpg",
+        "mime": "image/jpeg",
+        "title": "China Expands Visa-Free Access to More than 70 Countries",
+        "excerpt": "",
+        "alt": "China Expands Visa-Free Access to More than 70 Countries",
+        "width": 300,
+        "height": 300,
+        "bytes": 44402,
+        "extra_key": ""
+    },
+    {
+        "id": 1760,
+        "file": "2026/12/news-165.jpg",
+        "mime": "image/jpeg",
+        "title": "Singapore's Scoot to Launch New Direct Routes to Vietnam amid Tourism Boom",
+        "excerpt": "",
+        "alt": "Singapore's Scoot to Launch New Direct Routes to Vietnam amid Tourism Boom",
+        "width": 300,
+        "height": 300,
+        "bytes": 35809,
+        "extra_key": ""
+    },
+    {
+        "id": 1761,
+        "file": "2026/12/news-169.jpg",
+        "mime": "image/jpeg",
+        "title": "Japan Accounts for Three of the 10 Best Cities in the Asia-Pacific",
+        "excerpt": "",
+        "alt": "Japan Accounts for Three of the 10 Best Cities in the Asia-Pacific",
+        "width": 300,
+        "height": 300,
+        "bytes": 53017,
+        "extra_key": ""
+    },
+    {
+        "id": 1762,
+        "file": "2026/12/news-180.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam Opens Doors Wider: 45-Day Visa-Free Stays for 12 More Countries",
+        "excerpt": "",
+        "alt": "Vietnam Opens Doors Wider: 45-Day Visa-Free Stays for 12 More Countries",
+        "width": 300,
+        "height": 300,
+        "bytes": 30361,
+        "extra_key": ""
+    },
+    {
+        "id": 1763,
+        "file": "2026/12/news-182.jpg",
+        "mime": "image/jpeg",
+        "title": "South Korea Will Allow Chinese Tourists to Enter without Needing a Visa from Late September",
+        "excerpt": "",
+        "alt": "South Korea Will Allow Chinese Tourists to Enter without Needing a Visa from Late September",
+        "width": 300,
+        "height": 300,
+        "bytes": 30317,
+        "extra_key": ""
+    },
+    {
+        "id": 1764,
+        "file": "2026/12/news-189.jpg",
+        "mime": "image/jpeg",
+        "title": "First Time Opening the Revolutionary Relic – The Cipher Bunker",
+        "excerpt": "",
+        "alt": "First Time Opening the Revolutionary Relic – The Cipher Bunker",
+        "width": 300,
+        "height": 300,
+        "bytes": 51948,
+        "extra_key": ""
+    },
+    {
+        "id": 1765,
+        "file": "2026/12/news-191.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam Railway Launches \"The Hanoi Train - Five Gates\" for Tourists",
+        "excerpt": "",
+        "alt": "Vietnam Railway Launches \"The Hanoi Train - Five Gates\" for Tourists",
+        "width": 300,
+        "height": 300,
+        "bytes": 39272,
+        "extra_key": ""
+    },
+    {
+        "id": 1766,
+        "file": "2026/12/news-196.jpg",
+        "mime": "image/jpeg",
+        "title": "Thailand, Southeast Asia’s second-largest economy, to offer free flights for UK tourists",
+        "excerpt": "",
+        "alt": "Thailand, Southeast Asia’s second-largest economy, to offer free flights for UK tourists",
+        "width": 300,
+        "height": 300,
+        "bytes": 49372,
+        "extra_key": ""
+    },
+    {
+        "id": 1767,
+        "file": "2026/12/news-209.jpg",
+        "mime": "image/jpeg",
+        "title": "Southeast Asia Travel Updates: New Entry Requirements and Airport Launches",
+        "excerpt": "",
+        "alt": "Southeast Asia Travel Updates: New Entry Requirements and Airport Launches",
+        "width": 300,
+        "height": 300,
+        "bytes": 35171,
+        "extra_key": ""
+    },
+    {
+        "id": 1768,
+        "file": "2026/12/news-211.jpg",
+        "mime": "image/jpeg",
+        "title": "Navi Mumbai International Airport Opens, Aiming to Make India a Global Aviation Hub",
+        "excerpt": "",
+        "alt": "Navi Mumbai International Airport Opens, Aiming to Make India a Global Aviation Hub",
+        "width": 300,
+        "height": 300,
+        "bytes": 32334,
+        "extra_key": ""
+    },
+    {
+        "id": 1769,
+        "file": "2026/12/news-213.jpg",
+        "mime": "image/jpeg",
+        "title": "Lo Lo Chai and Quynh Son Named World’s Best Tourism Villages 2025",
+        "excerpt": "",
+        "alt": "Lo Lo Chai and Quynh Son Named World’s Best Tourism Villages 2025",
+        "width": 300,
+        "height": 300,
+        "bytes": 52481,
+        "extra_key": ""
+    },
+    {
+        "id": 1770,
+        "file": "2026/12/news-219.jpg",
+        "mime": "image/jpeg",
+        "title": "Hoi An stands out as a top Tet destination in Asia",
+        "excerpt": "",
+        "alt": "Hoi An stands out as a top Tet destination in Asia",
+        "width": 300,
+        "height": 300,
+        "bytes": 55217,
+        "extra_key": ""
+    },
+    {
+        "id": 1771,
+        "file": "2026/12/news-221.jpg",
+        "mime": "image/jpeg",
+        "title": "Lao Airlines Resumes Direct Air Link Between Vientiane and Da Nang",
+        "excerpt": "",
+        "alt": "Lao Airlines Resumes Direct Air Link Between Vientiane and Da Nang",
+        "width": 300,
+        "height": 300,
+        "bytes": 26242,
+        "extra_key": ""
+    },
+    {
+        "id": 1772,
+        "file": "2026/12/news-224.jpg",
+        "mime": "image/jpeg",
+        "title": "2025 Sustainability Report",
+        "excerpt": "",
+        "alt": "2025 Sustainability Report",
+        "width": 300,
+        "height": 300,
+        "bytes": 49996,
+        "extra_key": ""
+    },
+    {
+        "id": 1773,
+        "file": "2026/12/news-225.jpg",
+        "mime": "image/jpeg",
+        "title": "Save the Dates: Da Nang International Fireworks Festival 2026 Runs from May 30 to July 11",
+        "excerpt": "",
+        "alt": "Save the Dates: Da Nang International Fireworks Festival 2026 Runs from May 30 to July 11",
+        "width": 300,
+        "height": 300,
+        "bytes": 58190,
+        "extra_key": ""
+    },
+    {
+        "id": 1774,
+        "file": "2026/12/news-231.jpg",
+        "mime": "image/jpeg",
+        "title": "A Milestone in Sustainable Travel: Realistic Asia Achieves Travelife Certified Status",
+        "excerpt": "",
+        "alt": "A Milestone in Sustainable Travel: Realistic Asia Achieves Travelife Certified Status",
+        "width": 1080,
+        "height": 473,
+        "bytes": 445038,
+        "extra_key": ""
+    },
+    {
+        "id": 1963,
+        "file": "2026/12/best-time-vn-hero.webp",
+        "mime": "image/webp",
+        "title": "Best Time to Visit Vietnam – Ha Long Bay",
+        "excerpt": "",
+        "alt": "Traditional rowing boats gliding through a limestone cave in Ha Long Bay, Vietnam",
+        "width": 1440,
+        "height": 960,
+        "bytes": 185964,
+        "extra_key": ""
+    },
+    {
+        "id": 1964,
+        "file": "2026/12/best-time-vn-halong.webp",
+        "mime": "image/webp",
+        "title": "Ha Long Bay limestone karsts",
+        "excerpt": "",
+        "alt": "Ha Long Bay limestone islands and calm emerald waters",
+        "width": 1080,
+        "height": 810,
+        "bytes": 118824,
+        "extra_key": ""
+    },
+    {
+        "id": 1965,
+        "file": "2026/12/best-time-vn-sapa.webp",
+        "mime": "image/webp",
+        "title": "Sapa terraced rice fields",
+        "excerpt": "",
+        "alt": "Terraced rice fields in the northern mountains of Sapa, Vietnam",
+        "width": 1080,
+        "height": 720,
+        "bytes": 269270,
+        "extra_key": ""
+    },
+    {
+        "id": 1966,
+        "file": "2026/12/best-time-vn-hoian.webp",
+        "mime": "image/webp",
+        "title": "Hoi An silk lanterns at dusk",
+        "excerpt": "",
+        "alt": "Colourful silk lanterns glowing in Hoi An Ancient Town, Vietnam",
+        "width": 1080,
+        "height": 608,
+        "bytes": 143924,
+        "extra_key": ""
+    },
+    {
+        "id": 1969,
+        "file": "2026/12/blog-11.jpg",
+        "mime": "image/jpeg",
+        "title": "Ha Long Bay Cruises for Luxury Clients: Which Bay, When and How Long",
+        "excerpt": "",
+        "alt": "Ha Long Bay Cruises for Luxury Clients: Which Bay, When and How Long",
+        "width": 300,
+        "height": 300,
+        "bytes": 29640,
+        "extra_key": ""
+    },
+    {
+        "id": 1970,
+        "file": "2026/12/blog-13.jpg",
+        "mime": "image/jpeg",
+        "title": "Tết in Vietnam for Travel Advisors: Dates, Customs and Planning Tips",
+        "excerpt": "",
+        "alt": "Tết in Vietnam for Travel Advisors: Dates, Customs and Planning Tips",
+        "width": 300,
+        "height": 300,
+        "bytes": 51889,
+        "extra_key": ""
+    },
+    {
+        "id": 1971,
+        "file": "2026/12/blog-14.jpg",
+        "mime": "image/jpeg",
+        "title": "Hoi An for Luxury Clients: Where to Stay, When to Go and How to Avoid the Crowds",
+        "excerpt": "",
+        "alt": "Hoi An for Luxury Clients: Where to Stay, When to Go and How to Avoid the Crowds",
+        "width": 300,
+        "height": 300,
+        "bytes": 55939,
+        "extra_key": ""
+    },
+    {
+        "id": 1972,
+        "file": "2026/12/blog-15.jpg",
+        "mime": "image/jpeg",
+        "title": "Mai Chau for Travel Advisors: A Quiet Valley Alternative to Sapa",
+        "excerpt": "",
+        "alt": "Mai Chau for Travel Advisors: A Quiet Valley Alternative to Sapa",
+        "width": 300,
+        "height": 300,
+        "bytes": 59326,
+        "extra_key": ""
+    },
+    {
+        "id": 1973,
+        "file": "2026/12/blog-17.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam's 9 UNESCO World Heritage Sites: A Guide for Travel Advisors",
+        "excerpt": "",
+        "alt": "Vietnam's 9 UNESCO World Heritage Sites: A Guide for Travel Advisors",
+        "width": 300,
+        "height": 300,
+        "bytes": 45240,
+        "extra_key": ""
+    },
+    {
+        "id": 1974,
+        "file": "2026/12/blog-20.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam with Kids: Best Family Activities for Luxury Clients",
+        "excerpt": "",
+        "alt": "Vietnam with Kids: Best Family Activities for Luxury Clients",
+        "width": 300,
+        "height": 300,
+        "bytes": 63509,
+        "extra_key": ""
+    },
+    {
+        "id": 1975,
+        "file": "2026/12/blog-21.jpg",
+        "mime": "image/jpeg",
+        "title": "Best Beaches in Vietnam by Season: A Guide for Travel Advisors",
+        "excerpt": "",
+        "alt": "Best Beaches in Vietnam by Season: A Guide for Travel Advisors",
+        "width": 300,
+        "height": 300,
+        "bytes": 37560,
+        "extra_key": ""
+    },
+    {
+        "id": 1976,
+        "file": "2026/12/blog-22.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam Cultural Shows for Travel Advisors: Water Puppets to AO Show",
+        "excerpt": "",
+        "alt": "Vietnam Cultural Shows for Travel Advisors: Water Puppets to AO Show",
+        "width": 300,
+        "height": 300,
+        "bytes": 62967,
+        "extra_key": ""
+    },
+    {
+        "id": 1977,
+        "file": "2026/12/blog-23.jpg",
+        "mime": "image/jpeg",
+        "title": "10 Things to Do in Vietnam with Luxury Clients: A Guide for Advisors",
+        "excerpt": "",
+        "alt": "10 Things to Do in Vietnam with Luxury Clients: A Guide for Advisors",
+        "width": 300,
+        "height": 300,
+        "bytes": 66355,
+        "extra_key": ""
+    },
+    {
+        "id": 1978,
+        "file": "2026/12/blog-25.jpg",
+        "mime": "image/jpeg",
+        "title": "Nature Resorts in Vietnam for Luxury Clients: An Advisor's Shortlist",
+        "excerpt": "",
+        "alt": "Nature Resorts in Vietnam for Luxury Clients: An Advisor's Shortlist",
+        "width": 300,
+        "height": 300,
+        "bytes": 57423,
+        "extra_key": ""
+    },
+    {
+        "id": 1979,
+        "file": "2026/12/blog-84.jpg",
+        "mime": "image/jpeg",
+        "title": "Sapa for Luxury Clients: Where to Stay, Best Treks and When to Go, A Guide for Advisors",
+        "excerpt": "",
+        "alt": "Sapa for Luxury Clients: Where to Stay, Best Treks and When to Go, A Guide for Advisors",
+        "width": 300,
+        "height": 300,
+        "bytes": 68967,
+        "extra_key": ""
+    },
+    {
+        "id": 1980,
+        "file": "2026/12/blog-105.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam in Autumn for Travel Advisors: Where to Send Clients",
+        "excerpt": "",
+        "alt": "Vietnam in Autumn for Travel Advisors: Where to Send Clients",
+        "width": 300,
+        "height": 300,
+        "bytes": 74276,
+        "extra_key": ""
+    },
+    {
+        "id": 1981,
+        "file": "2026/12/blog-181.jpg",
+        "mime": "image/jpeg",
+        "title": "Da Nang Airport Transfers for Luxury Clients: A Guide for Advisors",
+        "excerpt": "",
+        "alt": "Da Nang Airport Transfers for Luxury Clients: A Guide for Advisors",
+        "width": 300,
+        "height": 300,
+        "bytes": 19992,
+        "extra_key": ""
+    },
+    {
+        "id": 1982,
+        "file": "2026/12/blog-183.jpg",
+        "mime": "image/jpeg",
+        "title": "Vietnam for Luxury Clients: Matching Regions to Client Interests",
+        "excerpt": "",
+        "alt": "Vietnam for Luxury Clients: Matching Regions to Client Interests",
+        "width": 300,
+        "height": 300,
+        "bytes": 63316,
+        "extra_key": ""
+    },
+    {
+        "id": 1983,
+        "file": "2026/12/blog-217.jpg",
+        "mime": "image/jpeg",
+        "title": "Christmas in Vietnam for Luxury Clients: Where to Go and What to Expect",
+        "excerpt": "",
+        "alt": "Christmas in Vietnam for Luxury Clients: Where to Go and What to Expect",
+        "width": 300,
+        "height": 300,
+        "bytes": 53583,
+        "extra_key": ""
+    },
+    {
+        "id": 1984,
+        "file": "2026/12/about-us-cover.webp",
+        "mime": "image/webp",
+        "title": "About Realistic Asia – Basket boats in Cam Thanh",
+        "excerpt": "",
+        "alt": "Overhead view of traditional bamboo basket boats gliding through the coconut palm canals in Vietnam",
+        "width": 1600,
+        "height": 1066,
+        "bytes": 440110,
+        "extra_key": ""
+    },
+    {
+        "id": 1985,
+        "file": "2026/12/about-team-ao-dai.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia team in traditional ao dai",
+        "excerpt": "",
+        "alt": "The Realistic Asia team in traditional ao dai outside our Hanoi office",
+        "width": 1050,
+        "height": 580,
+        "bytes": 124636,
+        "extra_key": ""
+    },
+    {
+        "id": 1986,
+        "file": "2026/12/leader-hien-do.webp",
+        "mime": "image/webp",
+        "title": "Hien Do – Co-Founder &amp; CEO",
+        "excerpt": "",
+        "alt": "Hien Do, Co-Founder & CEO",
+        "width": 480,
+        "height": 480,
+        "bytes": 30786,
+        "extra_key": ""
+    },
+    {
+        "id": 1987,
+        "file": "2026/12/leader-ha-trinh.webp",
+        "mime": "image/webp",
+        "title": "Ha Trinh – Co-Founder &amp; Director",
+        "excerpt": "",
+        "alt": "Ha Trinh, Co-Founder & Director",
+        "width": 480,
+        "height": 480,
+        "bytes": 23754,
+        "extra_key": ""
+    },
+    {
+        "id": 1988,
+        "file": "2026/12/leader-alex-nguyen.webp",
+        "mime": "image/webp",
+        "title": "Alex Nguyen – Director of Sales / Product Manager",
+        "excerpt": "",
+        "alt": "Alex Nguyen, Director of Sales/ Product Manager",
+        "width": 480,
+        "height": 480,
+        "bytes": 24928,
+        "extra_key": ""
+    },
+    {
+        "id": 1989,
+        "file": "2026/12/leader-irina-hatcher.webp",
+        "mime": "image/webp",
+        "title": "Irina Hatcher – Marketing Manager",
+        "excerpt": "",
+        "alt": "Irina Hatcher, Marketing Manager",
+        "width": 480,
+        "height": 480,
+        "bytes": 25546,
+        "extra_key": ""
+    },
+    {
+        "id": 1990,
+        "file": "2026/12/cred-travelife.webp",
+        "mime": "image/webp",
+        "title": "Travelife Certified",
+        "excerpt": "",
+        "alt": "Travelife Certified",
+        "width": 460,
+        "height": 179,
+        "bytes": 12254,
+        "extra_key": ""
+    },
+    {
+        "id": 1991,
+        "file": "2026/12/cred-ensemble.png",
+        "mime": "image/png",
+        "title": "Proud partner of Ensemble",
+        "excerpt": "",
+        "alt": "Proud partner of Ensemble",
+        "width": 826,
+        "height": 217,
+        "bytes": 15187,
+        "extra_key": ""
+    },
+    {
+        "id": 1992,
+        "file": "2026/12/cred-responsible.webp",
+        "mime": "image/webp",
+        "title": "Member of Responsible Travel",
+        "excerpt": "",
+        "alt": "Member of Responsible Travel",
+        "width": 335,
+        "height": 176,
+        "bytes": 8224,
+        "extra_key": ""
+    },
+    {
+        "id": 1993,
+        "file": "2026/12/cred-xo-private.webp",
+        "mime": "image/webp",
+        "title": "XO Private partner",
+        "excerpt": "",
+        "alt": "XO Private partner",
+        "width": 176,
+        "height": 176,
+        "bytes": 1942,
+        "extra_key": ""
+    },
+    {
+        "id": 1996,
+        "file": "2026/12/team-night-of-gratitude.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia – Night of Gratitude 15 Years",
+        "excerpt": "",
+        "alt": "The Realistic Asia team celebrating 15 years at the Night of Gratitude gathering",
+        "width": 1600,
+        "height": 703,
+        "bytes": 235184,
+        "extra_key": ""
+    },
+    {
+        "id": 1997,
+        "file": "2026/12/team-member-4.webp",
+        "mime": "image/webp",
+        "title": "Tong Cam – Accounting Manager",
+        "excerpt": "",
+        "alt": "Tong Cam, Accounting Manager",
+        "width": 480,
+        "height": 480,
+        "bytes": 35250,
+        "extra_key": ""
+    },
+    {
+        "id": 1998,
+        "file": "2026/12/team-member-33.webp",
+        "mime": "image/webp",
+        "title": "Éllie Nguyen – Sales Manager",
+        "excerpt": "",
+        "alt": "Éllie Nguyen, Sales Manager",
+        "width": 480,
+        "height": 480,
+        "bytes": 37572,
+        "extra_key": ""
+    },
+    {
+        "id": 1999,
+        "file": "2026/12/team-member-26.webp",
+        "mime": "image/webp",
+        "title": "Rosie Nguyen – Customer Care Service Manager/ Sales Team Leader",
+        "excerpt": "",
+        "alt": "Rosie Nguyen, Customer Care Service Manager/ Sales Team Leader",
+        "width": 480,
+        "height": 480,
+        "bytes": 18162,
+        "extra_key": ""
+    },
+    {
+        "id": 2000,
+        "file": "2026/12/team-member-30.webp",
+        "mime": "image/webp",
+        "title": "Sorn Vireak – Head of Cambodia Office",
+        "excerpt": "",
+        "alt": "Sorn Vireak, Head of Cambodia Office",
+        "width": 480,
+        "height": 480,
+        "bytes": 55396,
+        "extra_key": ""
+    },
+    {
+        "id": 2001,
+        "file": "2026/12/team-member-6.webp",
+        "mime": "image/webp",
+        "title": "Thavinh Manoroth – Head of Laos Office",
+        "excerpt": "",
+        "alt": "Thavinh Manoroth, Head of Laos Office",
+        "width": 480,
+        "height": 480,
+        "bytes": 14176,
+        "extra_key": ""
+    },
+    {
+        "id": 2002,
+        "file": "2026/12/team-member-8.webp",
+        "mime": "image/webp",
+        "title": "Kasem Janngam (Eak) – Head of Thailand Office",
+        "excerpt": "",
+        "alt": "Kasem Janngam (Eak), Head of Thailand Office",
+        "width": 480,
+        "height": 480,
+        "bytes": 26994,
+        "extra_key": ""
+    },
+    {
+        "id": 2003,
+        "file": "2026/12/team-member-9.webp",
+        "mime": "image/webp",
+        "title": "Tessa Ta – Sales Team Leader",
+        "excerpt": "",
+        "alt": "Tessa Ta, Sales Team Leader",
+        "width": 480,
+        "height": 480,
+        "bytes": 45288,
+        "extra_key": ""
+    },
+    {
+        "id": 2004,
+        "file": "2026/12/team-member-12.webp",
+        "mime": "image/webp",
+        "title": "Emilia Vu – German Sales Team Leader",
+        "excerpt": "",
+        "alt": "Emilia Vu, German Sales Team Leader",
+        "width": 480,
+        "height": 480,
+        "bytes": 52756,
+        "extra_key": ""
+    },
+    {
+        "id": 2005,
+        "file": "2026/12/team-member-19.webp",
+        "mime": "image/webp",
+        "title": "Seb Pham – Travel Consultant",
+        "excerpt": "",
+        "alt": "Seb Pham, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 41620,
+        "extra_key": ""
+    },
+    {
+        "id": 2006,
+        "file": "2026/12/team-member-34.webp",
+        "mime": "image/webp",
+        "title": "Kathie Nguyen – Travel Consultant",
+        "excerpt": "",
+        "alt": "Kathie Nguyen, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 42560,
+        "extra_key": ""
+    },
+    {
+        "id": 2007,
+        "file": "2026/12/team-member-22.webp",
+        "mime": "image/webp",
+        "title": "Ashley Luu – Travel Consultant",
+        "excerpt": "",
+        "alt": "Ashley Luu, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 28600,
+        "extra_key": ""
+    },
+    {
+        "id": 2008,
+        "file": "2026/12/team-member-78.webp",
+        "mime": "image/webp",
+        "title": "Callista Tran – Travel Consultant",
+        "excerpt": "",
+        "alt": "Callista Tran, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 22204,
+        "extra_key": ""
+    },
+    {
+        "id": 2009,
+        "file": "2026/12/team-member-79.webp",
+        "mime": "image/webp",
+        "title": "Julie Chu – Travel Consultant",
+        "excerpt": "",
+        "alt": "Julie Chu, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 27064,
+        "extra_key": ""
+    },
+    {
+        "id": 2010,
+        "file": "2026/12/team-member-82.webp",
+        "mime": "image/webp",
+        "title": "Maia Nguyen – Travel Consultant",
+        "excerpt": "",
+        "alt": "Maia Nguyen, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 21344,
+        "extra_key": ""
+    },
+    {
+        "id": 2011,
+        "file": "2026/12/team-member-92.webp",
+        "mime": "image/webp",
+        "title": "Ethan Le – Travel Consultant",
+        "excerpt": "",
+        "alt": "Ethan Le, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 44554,
+        "extra_key": ""
+    },
+    {
+        "id": 2012,
+        "file": "2026/12/team-member-87.webp",
+        "mime": "image/webp",
+        "title": "Harley Nguyen – Travel Consultant",
+        "excerpt": "",
+        "alt": "Harley Nguyen, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 36494,
+        "extra_key": ""
+    },
+    {
+        "id": 2013,
+        "file": "2026/12/team-member-88.webp",
+        "mime": "image/webp",
+        "title": "Nerea Pham – Travel Consultant",
+        "excerpt": "",
+        "alt": "Nerea Pham, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 48070,
+        "extra_key": ""
+    },
+    {
+        "id": 2014,
+        "file": "2026/12/team-member-64.webp",
+        "mime": "image/webp",
+        "title": "Heilee Do – Travel Consultant",
+        "excerpt": "",
+        "alt": "Heilee Do, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 24998,
+        "extra_key": ""
+    },
+    {
+        "id": 2015,
+        "file": "2026/12/team-member-53.webp",
+        "mime": "image/webp",
+        "title": "Stephen Bui – Travel Consultant",
+        "excerpt": "",
+        "alt": "Stephen Bui, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 37280,
+        "extra_key": ""
+    },
+    {
+        "id": 2016,
+        "file": "2026/12/team-member-50.webp",
+        "mime": "image/webp",
+        "title": "Ivy Tran – Travel Consultant",
+        "excerpt": "",
+        "alt": "Ivy Tran, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 24608,
+        "extra_key": ""
+    },
+    {
+        "id": 2017,
+        "file": "2026/12/team-member-37.webp",
+        "mime": "image/webp",
+        "title": "Jennifer Bui – Travel Consultant",
+        "excerpt": "",
+        "alt": "Jennifer Bui, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 48114,
+        "extra_key": ""
+    },
+    {
+        "id": 2018,
+        "file": "2026/12/team-member-20.webp",
+        "mime": "image/webp",
+        "title": "Thang Tran – Travel Consultant",
+        "excerpt": "",
+        "alt": "Thang Tran, Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 41816,
+        "extra_key": ""
+    },
+    {
+        "id": 2019,
+        "file": "2026/12/team-member-67.webp",
+        "mime": "image/webp",
+        "title": "Huyen Dang – Spanish Speaking Travel Consultant",
+        "excerpt": "",
+        "alt": "Huyen Dang, Spanish Speaking Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 17442,
+        "extra_key": ""
+    },
+    {
+        "id": 2020,
+        "file": "2026/12/team-member-45.webp",
+        "mime": "image/webp",
+        "title": "Ori Hoang – German Speaking Travel Consultant",
+        "excerpt": "",
+        "alt": "Ori Hoang, German Speaking Travel Consultant",
+        "width": 480,
+        "height": 480,
+        "bytes": 20834,
+        "extra_key": ""
+    },
+    {
+        "id": 2021,
+        "file": "2026/12/team-member-21.webp",
+        "mime": "image/webp",
+        "title": "Annie Hoang – Manager Assistant",
+        "excerpt": "",
+        "alt": "Annie Hoang, Manager Assistant",
+        "width": 480,
+        "height": 480,
+        "bytes": 55456,
+        "extra_key": ""
+    },
+    {
+        "id": 2022,
+        "file": "2026/12/team-member-46.webp",
+        "mime": "image/webp",
+        "title": "Vi Do – Business Development Leader",
+        "excerpt": "",
+        "alt": "Vi Do, Business Development Leader",
+        "width": 480,
+        "height": 480,
+        "bytes": 35800,
+        "extra_key": ""
+    },
+    {
+        "id": 2023,
+        "file": "2026/12/team-member-59.webp",
+        "mime": "image/webp",
+        "title": "Hien Dinh – Digital Marketing Executive",
+        "excerpt": "",
+        "alt": "Hien Dinh, Digital Marketing Executive",
+        "width": 480,
+        "height": 480,
+        "bytes": 14522,
+        "extra_key": ""
+    },
+    {
+        "id": 2024,
+        "file": "2026/12/team-member-55.webp",
+        "mime": "image/webp",
+        "title": "Max Duong – Digital Marketing Leader",
+        "excerpt": "",
+        "alt": "Max Duong, Digital Marketing Leader",
+        "width": 480,
+        "height": 480,
+        "bytes": 35342,
+        "extra_key": ""
+    },
+    {
+        "id": 2025,
+        "file": "2026/12/team-member-76.webp",
+        "mime": "image/webp",
+        "title": "Jasmine Nguyen – Manager Assistant",
+        "excerpt": "",
+        "alt": "Jasmine Nguyen, Manager Assistant",
+        "width": 480,
+        "height": 480,
+        "bytes": 41912,
+        "extra_key": ""
+    },
+    {
+        "id": 2026,
+        "file": "2026/12/team-member-73.webp",
+        "mime": "image/webp",
+        "title": "Nghia Tran – Tour Operator",
+        "excerpt": "",
+        "alt": "Nghia Tran, Tour Operator",
+        "width": 480,
+        "height": 480,
+        "bytes": 39312,
+        "extra_key": ""
+    },
+    {
+        "id": 2027,
+        "file": "2026/12/team-member-83.webp",
+        "mime": "image/webp",
+        "title": "Hieu Ha – Tour Operator",
+        "excerpt": "",
+        "alt": "Hieu Ha, Tour Operator",
+        "width": 480,
+        "height": 480,
+        "bytes": 41450,
+        "extra_key": ""
+    },
+    {
+        "id": 2028,
+        "file": "2026/12/team-member-86.webp",
+        "mime": "image/webp",
+        "title": "Ploy – Thailand Tour Operator",
+        "excerpt": "",
+        "alt": "Ploy, Thailand Tour Operator",
+        "width": 480,
+        "height": 480,
+        "bytes": 10930,
+        "extra_key": ""
+    },
+    {
+        "id": 2029,
+        "file": "2026/12/team-member-89.webp",
+        "mime": "image/webp",
+        "title": "Fern Nguyen – Tour Operator",
+        "excerpt": "",
+        "alt": "Fern Nguyen, Tour Operator",
+        "width": 480,
+        "height": 480,
+        "bytes": 47780,
+        "extra_key": ""
+    },
+    {
+        "id": 2030,
+        "file": "2026/12/team-member-91.webp",
+        "mime": "image/webp",
+        "title": "Rachanoo Laowthanusorn (Joon) – Thailand Tour Operator",
+        "excerpt": "",
+        "alt": "Rachanoo Laowthanusorn (Joon), Thailand Tour Operator",
+        "width": 480,
+        "height": 480,
+        "bytes": 21522,
+        "extra_key": ""
+    },
+    {
+        "id": 2031,
+        "file": "2026/12/team-member-72.webp",
+        "mime": "image/webp",
+        "title": "Ngan Aria – Tour Operator",
+        "excerpt": "",
+        "alt": "Ngan Aria, Tour Operator",
+        "width": 480,
+        "height": 480,
+        "bytes": 29942,
+        "extra_key": ""
+    },
+    {
+        "id": 2032,
+        "file": "2026/12/team-member-71.webp",
+        "mime": "image/webp",
+        "title": "Ngoc Mai – Tour Operator",
+        "excerpt": "",
+        "alt": "Ngoc Mai, Tour Operator",
+        "width": 480,
+        "height": 480,
+        "bytes": 19764,
+        "extra_key": ""
+    },
+    {
+        "id": 2033,
+        "file": "2026/12/team-member-57.webp",
+        "mime": "image/webp",
+        "title": "Hoai An – Tour Operator",
+        "excerpt": "",
+        "alt": "Hoai An, Tour Operator",
+        "width": 480,
+        "height": 480,
+        "bytes": 31006,
+        "extra_key": ""
+    },
+    {
+        "id": 2034,
+        "file": "2026/12/team-member-36.webp",
+        "mime": "image/webp",
+        "title": "Nhat Pham – Accountant",
+        "excerpt": "",
+        "alt": "Nhat Pham, Accountant",
+        "width": 480,
+        "height": 480,
+        "bytes": 19306,
+        "extra_key": ""
+    },
+    {
+        "id": 2035,
+        "file": "2026/12/team-member-16.webp",
+        "mime": "image/webp",
+        "title": "Chi Nguyen – Accountant",
+        "excerpt": "",
+        "alt": "Chi Nguyen, Accountant",
+        "width": 480,
+        "height": 480,
+        "bytes": 23248,
+        "extra_key": ""
+    },
+    {
+        "id": 2036,
+        "file": "2026/12/team-member-58.webp",
+        "mime": "image/webp",
+        "title": "Thuy Hien – Accountant",
+        "excerpt": "",
+        "alt": "Thuy Hien, Accountant",
+        "width": 480,
+        "height": 480,
+        "bytes": 24500,
+        "extra_key": ""
+    },
+    {
+        "id": 2037,
+        "file": "2026/12/team-member-77.webp",
+        "mime": "image/webp",
+        "title": "Hai Anh – Accountant",
+        "excerpt": "",
+        "alt": "Hai Anh, Accountant",
+        "width": 480,
+        "height": 480,
+        "bytes": 57734,
+        "extra_key": ""
+    },
+    {
+        "id": 2038,
+        "file": "2026/12/team-member-63.webp",
+        "mime": "image/webp",
+        "title": "Minh Hien – Accountant",
+        "excerpt": "",
+        "alt": "Minh Hien, Accountant",
+        "width": 480,
+        "height": 480,
+        "bytes": 31632,
+        "extra_key": ""
+    },
+    {
+        "id": 2039,
+        "file": "2026/12/team-member-81.webp",
+        "mime": "image/webp",
+        "title": "Aimee Bui – Human Resources Manager",
+        "excerpt": "",
+        "alt": "Aimee Bui, Human Resources Manager",
+        "width": 480,
+        "height": 480,
+        "bytes": 34846,
+        "extra_key": ""
+    },
+    {
+        "id": 2040,
+        "file": "2026/12/team-member-70.webp",
+        "mime": "image/webp",
+        "title": "Ha Linh – Human Resources",
+        "excerpt": "",
+        "alt": "Ha Linh, Human Resources",
+        "width": 480,
+        "height": 480,
+        "bytes": 36506,
+        "extra_key": ""
+    },
+    {
+        "id": 2041,
+        "file": "2026/12/team-member-41.webp",
+        "mime": "image/webp",
+        "title": "Kirsty Thomas – Australia &amp; New Zealand Representative",
+        "excerpt": "",
+        "alt": "Kirsty Thomas, Australia & New Zealand Representative",
+        "width": 480,
+        "height": 480,
+        "bytes": 18702,
+        "extra_key": ""
+    },
+    {
+        "id": 2042,
+        "file": "2026/12/team-member-69.webp",
+        "mime": "image/webp",
+        "title": "Mark Anderson – UK Representative",
+        "excerpt": "",
+        "alt": "Mark Anderson, UK Representative",
+        "width": 480,
+        "height": 480,
+        "bytes": 15018,
+        "extra_key": ""
+    },
+    {
+        "id": 2043,
+        "file": "2026/12/team-member-68.webp",
+        "mime": "image/webp",
+        "title": "Kristen Moore – US Representative",
+        "excerpt": "",
+        "alt": "Kristen Moore, US Representative",
+        "width": 480,
+        "height": 480,
+        "bytes": 10556,
+        "extra_key": ""
+    },
+    {
+        "id": 2044,
+        "file": "2026/12/team-life-01.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia Team Culture 1",
+        "excerpt": "",
+        "alt": "The whole team at the 2024 year-end party",
+        "width": 1200,
+        "height": 900,
+        "bytes": 147548,
+        "extra_key": ""
+    },
+    {
+        "id": 2045,
+        "file": "2026/12/team-life-02.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia Team Culture 2",
+        "excerpt": "",
+        "alt": "Team celebration in the Hanoi office",
+        "width": 1200,
+        "height": 900,
+        "bytes": 123852,
+        "extra_key": ""
+    },
+    {
+        "id": 2046,
+        "file": "2026/12/team-life-03.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia Team Culture 3",
+        "excerpt": "",
+        "alt": "The team in traditional ao dai outside the office",
+        "width": 1200,
+        "height": 900,
+        "bytes": 143044,
+        "extra_key": ""
+    },
+    {
+        "id": 2047,
+        "file": "2026/12/team-life-04.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia Team Culture 4",
+        "excerpt": "",
+        "alt": "Colleagues celebrating the holidays in the office",
+        "width": 1200,
+        "height": 900,
+        "bytes": 180058,
+        "extra_key": ""
+    },
+    {
+        "id": 2048,
+        "file": "2026/12/team-life-05.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia Team Culture 5",
+        "excerpt": "",
+        "alt": "Colleagues on a tea plantation team trip",
+        "width": 1200,
+        "height": 900,
+        "bytes": 115680,
+        "extra_key": ""
+    },
+    {
+        "id": 2049,
+        "file": "2026/12/team-life-06.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia Team Culture 6",
+        "excerpt": "",
+        "alt": "The team in the forest on a company outing",
+        "width": 1200,
+        "height": 900,
+        "bytes": 209218,
+        "extra_key": ""
+    },
+    {
+        "id": 2050,
+        "file": "2026/12/team-life-07.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia Team Culture 7",
+        "excerpt": "",
+        "alt": "The team together on a company trip",
+        "width": 1200,
+        "height": 900,
+        "bytes": 157668,
+        "extra_key": ""
+    },
+    {
+        "id": 2051,
+        "file": "2026/12/team-life-08.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia Team Culture 8",
+        "excerpt": "",
+        "alt": "The team at a training day",
+        "width": 1200,
+        "height": 900,
+        "bytes": 167898,
+        "extra_key": ""
+    },
+    {
+        "id": 2052,
+        "file": "2026/12/team-life-09.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia Team Culture 9",
+        "excerpt": "",
+        "alt": "Our consultants meeting travel partners at a trade show",
+        "width": 1200,
+        "height": 900,
+        "bytes": 130642,
+        "extra_key": ""
+    },
+    {
+        "id": 2053,
+        "file": "2026/12/how-we-work-cover.webp",
+        "mime": "image/webp",
+        "title": "How We Work – Bamboo Basket Boats in Cam Thanh Canal",
+        "excerpt": "",
+        "alt": "Traditional bamboo basket boats navigating the lush water coconut canal in Hoi An, Vietnam",
+        "width": 1440,
+        "height": 480,
+        "bytes": 194512,
+        "extra_key": ""
+    },
+    {
+        "id": 2054,
+        "file": "2027/01/contact-lotus-boat.webp",
+        "mime": "image/webp",
+        "title": "Realistic Asia Contact Us Lotus Cover",
+        "excerpt": "",
+        "alt": "",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 34340,
+        "extra_key": ""
+    },
+    {
+        "id": 2055,
+        "file": "2027/01/brochure-cover-collection.webp",
+        "mime": "image/webp",
+        "title": "The Realistic Asia Collection 2027/28 Cover",
+        "excerpt": "",
+        "alt": "",
+        "width": 848,
+        "height": 1200,
+        "bytes": 281770,
+        "extra_key": ""
+    },
+    {
+        "id": 2056,
+        "file": "2027/01/brochure-cover-hotels.webp",
+        "mime": "image/webp",
+        "title": "Hotel Collection Catalogue Cover",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 87218,
+        "extra_key": ""
+    },
+    {
+        "id": 2057,
+        "file": "2027/01/brochure-cover-luxury.webp",
+        "mime": "image/webp",
+        "title": "Luxury &amp; Special Interest Cover",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 72990,
+        "extra_key": ""
+    },
+    {
+        "id": 2058,
+        "file": "2027/01/brochure-cover-experiences.webp",
+        "mime": "image/webp",
+        "title": "Experiences Collection Cover",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 413,
+        "bytes": 43676,
+        "extra_key": ""
+    },
+    {
+        "id": 2059,
+        "file": "2027/01/brochure-guide-vietnam.webp",
+        "mime": "image/webp",
+        "title": "Vietnam Travel Guide Cover",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 426,
+        "bytes": 49898,
+        "extra_key": ""
+    },
+    {
+        "id": 2060,
+        "file": "2027/01/brochure-guide-thailand.webp",
+        "mime": "image/webp",
+        "title": "Thailand Travel Guide Cover",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 960,
+        "bytes": 144454,
+        "extra_key": ""
+    },
+    {
+        "id": 2061,
+        "file": "2027/01/brochure-guide-cambodia.webp",
+        "mime": "image/webp",
+        "title": "Cambodia Travel Guide Cover",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 469,
+        "bytes": 100476,
+        "extra_key": ""
+    },
+    {
+        "id": 2062,
+        "file": "2027/01/brochure-guide-laos.webp",
+        "mime": "image/webp",
+        "title": "Laos Travel Guide Cover",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 893,
+        "bytes": 108208,
+        "extra_key": ""
+    },
+    {
+        "id": 2063,
+        "file": "2027/01/hotel-collage-vn-1.webp",
+        "mime": "image/webp",
+        "title": "Vietnam Hotels Collage 1 — Six Senses Con Dao",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 576,
+        "bytes": 141854,
+        "extra_key": ""
+    },
+    {
+        "id": 2064,
+        "file": "2027/01/hotel-collage-vn-2.webp",
+        "mime": "image/webp",
+        "title": "Vietnam Hotels Collage 2 — Topas Ecolodge",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 739,
+        "bytes": 144564,
+        "extra_key": ""
+    },
+    {
+        "id": 2065,
+        "file": "2027/01/hotel-collage-vn-3.webp",
+        "mime": "image/webp",
+        "title": "Vietnam Hotels Collage 3 — Azerai Can Tho",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 682,
+        "bytes": 66800,
+        "extra_key": ""
+    },
+    {
+        "id": 2066,
+        "file": "2027/01/hotel-collage-th-1.webp",
+        "mime": "image/webp",
+        "title": "Thailand Hotels Collage 1 — Chiva-Som",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 683,
+        "bytes": 54424,
+        "extra_key": ""
+    },
+    {
+        "id": 2067,
+        "file": "2027/01/hotel-collage-th-2.webp",
+        "mime": "image/webp",
+        "title": "Thailand Hotels Collage 2 — Four Seasons Chiang Mai",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 576,
+        "bytes": 104082,
+        "extra_key": ""
+    },
+    {
+        "id": 2068,
+        "file": "2027/01/hotel-collage-th-3.webp",
+        "mime": "image/webp",
+        "title": "Thailand Hotels Collage 3 — Trisara",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 674,
+        "bytes": 101246,
+        "extra_key": ""
+    },
+    {
+        "id": 2069,
+        "file": "2027/01/hotel-collage-kh-1.webp",
+        "mime": "image/webp",
+        "title": "Cambodia Hotels Collage 1 — Angkor Village Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 540,
+        "bytes": 140138,
+        "extra_key": ""
+    },
+    {
+        "id": 2070,
+        "file": "2027/01/hotel-collage-kh-2.webp",
+        "mime": "image/webp",
+        "title": "Cambodia Hotels Collage 2 — FCC Angkor",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 576,
+        "bytes": 130686,
+        "extra_key": ""
+    },
+    {
+        "id": 2071,
+        "file": "2027/01/hotel-collage-kh-3.webp",
+        "mime": "image/webp",
+        "title": "Cambodia Hotels Collage 3 — Raffles Grand Hotel d Angkor",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 768,
+        "bytes": 96944,
+        "extra_key": ""
+    },
+    {
+        "id": 2072,
+        "file": "2027/01/hotel-collage-la-1.webp",
+        "mime": "image/webp",
+        "title": "Laos Hotels Collage 1 — Riverside Boutique Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 681,
+        "bytes": 137080,
+        "extra_key": ""
+    },
+    {
+        "id": 2073,
+        "file": "2027/01/hotel-collage-la-2.webp",
+        "mime": "image/webp",
+        "title": "Laos Hotels Collage 2 — La Folie Lodge",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 686,
+        "bytes": 101862,
+        "extra_key": ""
+    },
+    {
+        "id": 2074,
+        "file": "2027/01/hotel-collage-la-3.webp",
+        "mime": "image/webp",
+        "title": "Laos Hotels Collage 3 — Satri House",
+        "excerpt": "",
+        "alt": "",
+        "width": 1024,
+        "height": 768,
+        "bytes": 204772,
+        "extra_key": ""
+    },
+    {
+        "id": 2075,
+        "file": "2027/01/hotel-sofitel-metropole-hanoi.webp",
+        "mime": "image/webp",
+        "title": "Sofitel Legend Metropole Hanoi",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 426,
+        "bytes": 37274,
+        "extra_key": ""
+    },
+    {
+        "id": 2076,
+        "file": "2027/01/hotel-topas-ecolodge.webp",
+        "mime": "image/webp",
+        "title": "Topas Ecolodge",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 462,
+        "bytes": 58174,
+        "extra_key": ""
+    },
+    {
+        "id": 2077,
+        "file": "2027/01/hotel-panhou-retreat.webp",
+        "mime": "image/webp",
+        "title": "Panhou Retreat",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 32966,
+        "extra_key": ""
+    },
+    {
+        "id": 2078,
+        "file": "2027/01/hotel-mai-chau-ecolodge.webp",
+        "mime": "image/webp",
+        "title": "Mai Chau Ecolodge",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 363,
+        "bytes": 42412,
+        "extra_key": ""
+    },
+    {
+        "id": 2079,
+        "file": "2027/01/hotel-pu-luong-retreat.webp",
+        "mime": "image/webp",
+        "title": "Pu Luong Retreat",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 366,
+        "bytes": 34470,
+        "extra_key": ""
+    },
+    {
+        "id": 2080,
+        "file": "2027/01/hotel-tam-coc-garden.webp",
+        "mime": "image/webp",
+        "title": "Tam Coc Garden",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 41918,
+        "extra_key": ""
+    },
+    {
+        "id": 2081,
+        "file": "2027/01/hotel-pilgrimage-village.webp",
+        "mime": "image/webp",
+        "title": "Pilgrimage Village Boutique Resort &amp; Spa",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 387,
+        "bytes": 49548,
+        "extra_key": ""
+    },
+    {
+        "id": 2082,
+        "file": "2027/01/hotel-hue-ecolodge.webp",
+        "mime": "image/webp",
+        "title": "Hue Ecolodge",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 34576,
+        "extra_key": ""
+    },
+    {
+        "id": 2083,
+        "file": "2027/01/hotel-azerai-la-residence-hue.webp",
+        "mime": "image/webp",
+        "title": "Azerai La Residence Hue",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 457,
+        "bytes": 39122,
+        "extra_key": ""
+    },
+    {
+        "id": 2084,
+        "file": "2027/01/hotel-vedana-lagoon.webp",
+        "mime": "image/webp",
+        "title": "Vedana Lagoon Resort &amp; Spa",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 387,
+        "bytes": 41762,
+        "extra_key": ""
+    },
+    {
+        "id": 2085,
+        "file": "2027/01/hotel-banyan-tree-lang-co.webp",
+        "mime": "image/webp",
+        "title": "Banyan Tree Lang Co",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 479,
+        "bytes": 56752,
+        "extra_key": ""
+    },
+    {
+        "id": 2086,
+        "file": "2027/01/hotel-intercontinental-danang.webp",
+        "mime": "image/webp",
+        "title": "InterContinental Danang Sun Peninsula Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 75660,
+        "extra_key": ""
+    },
+    {
+        "id": 2087,
+        "file": "2027/01/hotel-anantara-hoi-an.webp",
+        "mime": "image/webp",
+        "title": "Anantara Hoi An Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 42582,
+        "extra_key": ""
+    },
+    {
+        "id": 2088,
+        "file": "2027/01/hotel-four-seasons-nam-hai.webp",
+        "mime": "image/webp",
+        "title": "Four Seasons Resort The Nam Hai",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 52464,
+        "extra_key": ""
+    },
+    {
+        "id": 2089,
+        "file": "2027/01/hotel-zannier-bai-san-ho.webp",
+        "mime": "image/webp",
+        "title": "Zannier Hotels Bai San Ho",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 479,
+        "bytes": 74784,
+        "extra_key": ""
+    },
+    {
+        "id": 2090,
+        "file": "2027/01/hotel-mia-resort-nha-trang.webp",
+        "mime": "image/webp",
+        "title": "Mia Resort Nha Trang",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 36774,
+        "extra_key": ""
+    },
+    {
+        "id": 2091,
+        "file": "2027/01/hotel-six-senses-ninh-van-bay.webp",
+        "mime": "image/webp",
+        "title": "Six Senses Ninh Van Bay",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 40778,
+        "extra_key": ""
+    },
+    {
+        "id": 2092,
+        "file": "2027/01/hotel-an-lam-ninh-van-bay.webp",
+        "mime": "image/webp",
+        "title": "An Lam Retreats Ninh Van Bay",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 33838,
+        "extra_key": ""
+    },
+    {
+        "id": 2093,
+        "file": "2027/01/hotel-fusion-resort-cam-ranh.webp",
+        "mime": "image/webp",
+        "title": "Fusion Resort Cam Ranh",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 37368,
+        "extra_key": ""
+    },
+    {
+        "id": 2094,
+        "file": "2027/01/hotel-anam-cam-ranh.webp",
+        "mime": "image/webp",
+        "title": "The Anam Cam Ranh",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 41312,
+        "extra_key": ""
+    },
+    {
+        "id": 2095,
+        "file": "2027/01/hotel-amanoi.webp",
+        "mime": "image/webp",
+        "title": "Amanoi",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 395,
+        "bytes": 18946,
+        "extra_key": ""
+    },
+    {
+        "id": 2096,
+        "file": "2027/01/hotel-anantara-mui-ne.webp",
+        "mime": "image/webp",
+        "title": "Anantara Mui Ne Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 345,
+        "bytes": 28896,
+        "extra_key": ""
+    },
+    {
+        "id": 2097,
+        "file": "2027/01/hotel-sailing-club-mui-ne.webp",
+        "mime": "image/webp",
+        "title": "Sailing Club Resort Mui Ne",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 67212,
+        "extra_key": ""
+    },
+    {
+        "id": 2098,
+        "file": "2027/01/hotel-an-lam-saigon-river.webp",
+        "mime": "image/webp",
+        "title": "An Lam Retreats Saigon River",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 426,
+        "bytes": 51184,
+        "extra_key": ""
+    },
+    {
+        "id": 2099,
+        "file": "2027/01/hotel-reverie-saigon.webp",
+        "mime": "image/webp",
+        "title": "The Reverie Saigon",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 53738,
+        "extra_key": ""
+    },
+    {
+        "id": 2100,
+        "file": "2027/01/hotel-azerai-can-tho.webp",
+        "mime": "image/webp",
+        "title": "Azerai Can Tho",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 426,
+        "bytes": 33124,
+        "extra_key": ""
+    },
+    {
+        "id": 2101,
+        "file": "2027/01/hotel-coco-riverside-lodge.webp",
+        "mime": "image/webp",
+        "title": "Coco Riverside Lodge",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 63512,
+        "extra_key": ""
+    },
+    {
+        "id": 2102,
+        "file": "2027/01/hotel-mekong-riverside.webp",
+        "mime": "image/webp",
+        "title": "Mekong Riverside Boutique Resort &amp; Spa",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 50244,
+        "extra_key": ""
+    },
+    {
+        "id": 2103,
+        "file": "2027/01/hotel-mango-bay.webp",
+        "mime": "image/webp",
+        "title": "Mango Bay Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 359,
+        "bytes": 71168,
+        "extra_key": ""
+    },
+    {
+        "id": 2104,
+        "file": "2027/01/hotel-fusion-resort-phu-quoc.webp",
+        "mime": "image/webp",
+        "title": "Fusion Resort Phu Quoc",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 57834,
+        "extra_key": ""
+    },
+    {
+        "id": 2105,
+        "file": "2027/01/hotel-jw-marriott-phu-quoc.webp",
+        "mime": "image/webp",
+        "title": "JW Marriott Phu Quoc Emerald Bay",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 70400,
+        "extra_key": ""
+    },
+    {
+        "id": 2106,
+        "file": "2027/01/hotel-six-senses-con-dao.webp",
+        "mime": "image/webp",
+        "title": "Six Senses Con Dao",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 54022,
+        "extra_key": ""
+    },
+    {
+        "id": 2107,
+        "file": "2027/01/hotel-heritage-line-ylang.webp",
+        "mime": "image/webp",
+        "title": "Heritage Line Ylang Cruise",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 37840,
+        "extra_key": ""
+    },
+    {
+        "id": 2108,
+        "file": "2027/01/hotel-stellar-of-the-seas.webp",
+        "mime": "image/webp",
+        "title": "Stellar of the Seas Cruise",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 46406,
+        "extra_key": ""
+    },
+    {
+        "id": 2109,
+        "file": "2027/01/hotel-four-seasons-bangkok.webp",
+        "mime": "image/webp",
+        "title": "Four Seasons Hotel Bangkok at Chao Phraya River",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 35064,
+        "extra_key": ""
+    },
+    {
+        "id": 2110,
+        "file": "2027/01/hotel-st-regis-bangkok.webp",
+        "mime": "image/webp",
+        "title": "The St. Regis Bangkok",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 35782,
+        "extra_key": ""
+    },
+    {
+        "id": 2111,
+        "file": "2027/01/hotel-siam-kempinski.webp",
+        "mime": "image/webp",
+        "title": "Siam Kempinski Hotel Bangkok",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 402,
+        "bytes": 42326,
+        "extra_key": ""
+    },
+    {
+        "id": 2112,
+        "file": "2027/01/hotel-sindhorn-kempinski.webp",
+        "mime": "image/webp",
+        "title": "Sindhorn Kempinski Hotel Bangkok",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 60362,
+        "extra_key": ""
+    },
+    {
+        "id": 2113,
+        "file": "2027/01/hotel-rakxa.webp",
+        "mime": "image/webp",
+        "title": "RAKxa Wellness &amp; Medical Retreat",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 57596,
+        "extra_key": ""
+    },
+    {
+        "id": 2114,
+        "file": "2027/01/hotel-float-house-river-kwai.webp",
+        "mime": "image/webp",
+        "title": "The Float House River Kwai",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 426,
+        "bytes": 58682,
+        "extra_key": ""
+    },
+    {
+        "id": 2115,
+        "file": "2027/01/hotel-chiva-som.webp",
+        "mime": "image/webp",
+        "title": "Chiva-Som International Health Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 24988,
+        "extra_key": ""
+    },
+    {
+        "id": 2116,
+        "file": "2027/01/hotel-legend-chiang-rai.webp",
+        "mime": "image/webp",
+        "title": "The Legend Chiang Rai Boutique River Resort &amp; Spa",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 65618,
+        "extra_key": ""
+    },
+    {
+        "id": 2117,
+        "file": "2027/01/hotel-137-pillars-chiang-mai.webp",
+        "mime": "image/webp",
+        "title": "137 Pillars House Chiang Mai",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 38276,
+        "extra_key": ""
+    },
+    {
+        "id": 2118,
+        "file": "2027/01/hotel-raya-heritage.webp",
+        "mime": "image/webp",
+        "title": "Raya Heritage",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 55822,
+        "extra_key": ""
+    },
+    {
+        "id": 2119,
+        "file": "2027/01/hotel-four-seasons-chiang-mai.webp",
+        "mime": "image/webp",
+        "title": "Four Seasons Resort Chiang Mai",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 42122,
+        "extra_key": ""
+    },
+    {
+        "id": 2120,
+        "file": "2027/01/hotel-amanpuri.webp",
+        "mime": "image/webp",
+        "title": "Amanpuri",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 397,
+        "bytes": 46376,
+        "extra_key": ""
+    },
+    {
+        "id": 2121,
+        "file": "2027/01/hotel-trisara.webp",
+        "mime": "image/webp",
+        "title": "Trisara",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 421,
+        "bytes": 42076,
+        "extra_key": ""
+    },
+    {
+        "id": 2122,
+        "file": "2027/01/hotel-banyan-tree-phuket.webp",
+        "mime": "image/webp",
+        "title": "Banyan Tree Phuket",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 40660,
+        "extra_key": ""
+    },
+    {
+        "id": 2123,
+        "file": "2027/01/hotel-sala-phuket-mai-khao.webp",
+        "mime": "image/webp",
+        "title": "SALA Phuket Mai Khao Beach Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 43140,
+        "extra_key": ""
+    },
+    {
+        "id": 2124,
+        "file": "2027/01/hotel-four-seasons-koh-samui.webp",
+        "mime": "image/webp",
+        "title": "Four Seasons Resort Koh Samui",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 36546,
+        "extra_key": ""
+    },
+    {
+        "id": 2125,
+        "file": "2027/01/hotel-w-koh-samui.webp",
+        "mime": "image/webp",
+        "title": "W Koh Samui",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 22924,
+        "extra_key": ""
+    },
+    {
+        "id": 2126,
+        "file": "2027/01/hotel-sala-samui-chaweng.webp",
+        "mime": "image/webp",
+        "title": "SALA Samui Chaweng Beach Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 52530,
+        "extra_key": ""
+    },
+    {
+        "id": 2127,
+        "file": "2027/01/hotel-park-hyatt-siem-reap.webp",
+        "mime": "image/webp",
+        "title": "Park Hyatt Siem Reap",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 505,
+        "bytes": 42882,
+        "extra_key": ""
+    },
+    {
+        "id": 2128,
+        "file": "2027/01/hotel-raffles-angkor.webp",
+        "mime": "image/webp",
+        "title": "Raffles Grand Hotel d'Angkor",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 41926,
+        "extra_key": ""
+    },
+    {
+        "id": 2129,
+        "file": "2027/01/hotel-shinta-mani-angkor.webp",
+        "mime": "image/webp",
+        "title": "Shinta Mani Angkor &amp; Bensley Collection Pool Villas",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 349,
+        "bytes": 57338,
+        "extra_key": ""
+    },
+    {
+        "id": 2130,
+        "file": "2027/01/hotel-zannier-phum-baitang.webp",
+        "mime": "image/webp",
+        "title": "Zannier Hotels Phum Baitang",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 20196,
+        "extra_key": ""
+    },
+    {
+        "id": 2131,
+        "file": "2027/01/hotel-anantara-angkor.webp",
+        "mime": "image/webp",
+        "title": "Anantara Angkor Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 428,
+        "bytes": 46236,
+        "extra_key": ""
+    },
+    {
+        "id": 2132,
+        "file": "2027/01/hotel-viroths-hotel.webp",
+        "mime": "image/webp",
+        "title": "Viroth's Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 59208,
+        "extra_key": ""
+    },
+    {
+        "id": 2133,
+        "file": "2027/01/hotel-treeline-urban-resort.webp",
+        "mime": "image/webp",
+        "title": "Treeline Urban Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 64024,
+        "extra_key": ""
+    },
+    {
+        "id": 2134,
+        "file": "2027/01/hotel-lotus-blanc.webp",
+        "mime": "image/webp",
+        "title": "Lotus Blanc Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 80564,
+        "extra_key": ""
+    },
+    {
+        "id": 2135,
+        "file": "2027/01/hotel-angkor-village-hotel.webp",
+        "mime": "image/webp",
+        "title": "Angkor Village Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 337,
+        "bytes": 56316,
+        "extra_key": ""
+    },
+    {
+        "id": 2136,
+        "file": "2027/01/hotel-aviary-hotel.webp",
+        "mime": "image/webp",
+        "title": "The Aviary Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 400,
+        "bytes": 28306,
+        "extra_key": ""
+    },
+    {
+        "id": 2137,
+        "file": "2027/01/hotel-anjali-by-syphon.webp",
+        "mime": "image/webp",
+        "title": "Anjali by Syphon",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 64240,
+        "extra_key": ""
+    },
+    {
+        "id": 2138,
+        "file": "2027/01/hotel-fcc-angkor.webp",
+        "mime": "image/webp",
+        "title": "FCC Angkor by Avani",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 50906,
+        "extra_key": ""
+    },
+    {
+        "id": 2139,
+        "file": "2027/01/hotel-templation-angkor.webp",
+        "mime": "image/webp",
+        "title": "Templation Angkor Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 400,
+        "bytes": 72988,
+        "extra_key": ""
+    },
+    {
+        "id": 2140,
+        "file": "2027/01/hotel-sofitel-angkor-phokeethra.webp",
+        "mime": "image/webp",
+        "title": "Sofitel Angkor Phokeethra Golf &amp; Spa Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 68564,
+        "extra_key": ""
+    },
+    {
+        "id": 2141,
+        "file": "2027/01/hotel-heritage-suites.webp",
+        "mime": "image/webp",
+        "title": "Heritage Suites Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 69742,
+        "extra_key": ""
+    },
+    {
+        "id": 2142,
+        "file": "2027/01/hotel-amansara.webp",
+        "mime": "image/webp",
+        "title": "Amansara",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 395,
+        "bytes": 78060,
+        "extra_key": ""
+    },
+    {
+        "id": 2143,
+        "file": "2027/01/hotel-jaya-house-river-park.webp",
+        "mime": "image/webp",
+        "title": "Jaya House River Park",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 44308,
+        "extra_key": ""
+    },
+    {
+        "id": 2144,
+        "file": "2027/01/hotel-raffles-le-royal.webp",
+        "mime": "image/webp",
+        "title": "Raffles Hotel Le Royal",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 41056,
+        "extra_key": ""
+    },
+    {
+        "id": 2145,
+        "file": "2027/01/hotel-rosewood-phnom-penh.webp",
+        "mime": "image/webp",
+        "title": "Rosewood Phnom Penh",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 27526,
+        "extra_key": ""
+    },
+    {
+        "id": 2146,
+        "file": "2027/01/hotel-hyatt-regency-phnom-penh.webp",
+        "mime": "image/webp",
+        "title": "Hyatt Regency Phnom Penh",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 443,
+        "bytes": 36568,
+        "extra_key": ""
+    },
+    {
+        "id": 2147,
+        "file": "2027/01/hotel-hotel-kvl.webp",
+        "mime": "image/webp",
+        "title": "Hôtel KVL",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 371,
+        "bytes": 29560,
+        "extra_key": ""
+    },
+    {
+        "id": 2148,
+        "file": "2027/01/hotel-sofitel-phnom-penh-phokeethra.webp",
+        "mime": "image/webp",
+        "title": "Sofitel Phnom Penh Phokeethra",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 53832,
+        "extra_key": ""
+    },
+    {
+        "id": 2149,
+        "file": "2027/01/hotel-la-seine-hotel.webp",
+        "mime": "image/webp",
+        "title": "La Seine Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 22640,
+        "extra_key": ""
+    },
+    {
+        "id": 2150,
+        "file": "2027/01/hotel-green-park-boutique.webp",
+        "mime": "image/webp",
+        "title": "Green Park Boutique Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 70144,
+        "extra_key": ""
+    },
+    {
+        "id": 2151,
+        "file": "2027/01/hotel-salana-boutique.webp",
+        "mime": "image/webp",
+        "title": "Salana Boutique Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 353,
+        "bytes": 39218,
+        "extra_key": ""
+    },
+    {
+        "id": 2152,
+        "file": "2027/01/hotel-crowne-plaza-vientiane.webp",
+        "mime": "image/webp",
+        "title": "Crowne Plaza Vientiane",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 50372,
+        "extra_key": ""
+    },
+    {
+        "id": 2153,
+        "file": "2027/01/hotel-tmark-vang-vieng.webp",
+        "mime": "image/webp",
+        "title": "Tmark Resort Vang Vieng",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 424,
+        "bytes": 30224,
+        "extra_key": ""
+    },
+    {
+        "id": 2154,
+        "file": "2027/01/hotel-riverside-boutique-resort.webp",
+        "mime": "image/webp",
+        "title": "Riverside Boutique Resort",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 426,
+        "bytes": 57694,
+        "extra_key": ""
+    },
+    {
+        "id": 2155,
+        "file": "2027/01/hotel-inthira-vang-vieng.webp",
+        "mime": "image/webp",
+        "title": "Inthira Vang Vieng",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 47102,
+        "extra_key": ""
+    },
+    {
+        "id": 2156,
+        "file": "2027/01/hotel-amari-vang-vieng.webp",
+        "mime": "image/webp",
+        "title": "Amari Vang Vieng",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 36828,
+        "extra_key": ""
+    },
+    {
+        "id": 2157,
+        "file": "2027/01/hotel-champasak-grand.webp",
+        "mime": "image/webp",
+        "title": "Champasak Grand Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 364,
+        "bytes": 45192,
+        "extra_key": ""
+    },
+    {
+        "id": 2158,
+        "file": "2027/01/hotel-la-folie-lodge.webp",
+        "mime": "image/webp",
+        "title": "La Folie Lodge",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 429,
+        "bytes": 43768,
+        "extra_key": ""
+    },
+    {
+        "id": 2159,
+        "file": "2027/01/hotel-sofitel-luang-prabang.webp",
+        "mime": "image/webp",
+        "title": "Sofitel Luang Prabang",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 55550,
+        "extra_key": ""
+    },
+    {
+        "id": 2160,
+        "file": "2027/01/hotel-3-nagas-luang-prabang.webp",
+        "mime": "image/webp",
+        "title": "3 Nagas Luang Prabang – MGallery",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 39654,
+        "extra_key": ""
+    },
+    {
+        "id": 2161,
+        "file": "2027/01/hotel-burasari-heritage.webp",
+        "mime": "image/webp",
+        "title": "Burasari Heritage Luang Prabang",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 22704,
+        "extra_key": ""
+    },
+    {
+        "id": 2162,
+        "file": "2027/01/hotel-satri-house.webp",
+        "mime": "image/webp",
+        "title": "Satri House",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 85676,
+        "extra_key": ""
+    },
+    {
+        "id": 2163,
+        "file": "2027/01/hotel-rosewood-luang-prabang.webp",
+        "mime": "image/webp",
+        "title": "Rosewood Luang Prabang",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 46056,
+        "extra_key": ""
+    },
+    {
+        "id": 2164,
+        "file": "2027/01/hotel-la-residence-phou-vao.webp",
+        "mime": "image/webp",
+        "title": "La Résidence Phou Vao",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 502,
+        "bytes": 61918,
+        "extra_key": ""
+    },
+    {
+        "id": 2165,
+        "file": "2027/01/hotel-avani-luang-prabang.webp",
+        "mime": "image/webp",
+        "title": "Avani+ Luang Prabang",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 360,
+        "bytes": 33092,
+        "extra_key": ""
+    },
+    {
+        "id": 2166,
+        "file": "2027/01/hotel-luang-say-residence.webp",
+        "mime": "image/webp",
+        "title": "The Luang Say Residence",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 29610,
+        "extra_key": ""
+    },
+    {
+        "id": 2167,
+        "file": "2027/01/hotel-kiridara.webp",
+        "mime": "image/webp",
+        "title": "Kiridara Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 437,
+        "bytes": 33168,
+        "extra_key": ""
+    },
+    {
+        "id": 2168,
+        "file": "2027/01/hotel-victoria-xiengthong.webp",
+        "mime": "image/webp",
+        "title": "Victoria Xiengthong Palace",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 427,
+        "bytes": 34374,
+        "extra_key": ""
+    },
+    {
+        "id": 2169,
+        "file": "2027/01/hotel-villa-maly.webp",
+        "mime": "image/webp",
+        "title": "Villa Maly Boutique Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 480,
+        "bytes": 77326,
+        "extra_key": ""
+    },
+    {
+        "id": 2170,
+        "file": "2027/01/hotel-mekong-riverview.webp",
+        "mime": "image/webp",
+        "title": "Mekong Riverview Hotel",
+        "excerpt": "",
+        "alt": "",
+        "width": 640,
+        "height": 425,
+        "bytes": 45736,
+        "extra_key": ""
     }
 ]
